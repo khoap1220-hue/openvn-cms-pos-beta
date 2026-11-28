@@ -807,6 +807,7 @@ export default function Home() {
     if (
       [
         'channel.updated',
+        'channel.product_linked',
         'channel.session_lost',
         'channel.session_restored',
         'channel.link_lost',

@@ -4,6 +4,7 @@ import { logLedger } from '@/lib/ledger'
 import { broadcast, getApiCache, invalidateApiCache, patchProductInApiCache, setApiCache } from '@/lib/realtime'
 import { DEFAULT_SHOPEE_SHOP_BINDING } from '@/lib/shopee-extension-bundle'
 import { getInventorySyncPolicy, resolveMarketplaceTargetStock } from '@/lib/inventory-policy'
+import { reconcileAndAutoHealLiveShopeeCatalog } from '@/lib/shopee-link-auto-healer'
 import { readShopeeSessionVaultMetadata } from '@/lib/shopee-session-vault'
 
 export const dynamic = 'force-dynamic'
@@ -138,11 +139,8 @@ async function buildAsyncQueueSnapshot() {
   const username = String(daemon?.username || configuredUsername)
   const shopeeChannelEnabled = Boolean(shopeeChannel?.connected ?? true)
   const daemonOnline = Boolean(daemon)
-  const sessionAlive = Boolean(
-    daemon?.alive ||
-      daemon?.dryRun ||
-      (daemon?.standbyYieldedToLocal && vaultMeta.hasEncryptedSession && vaultMeta.verifiedLive)
-  )
+  const vaultSessionAlive = Boolean(vaultMeta.hasEncryptedSession && vaultMeta.verifiedLive)
+  const sessionAlive = Boolean(daemon?.alive || daemon?.dryRun || vaultSessionAlive)
 
   const connectionState: 'CONNECTED' | 'SESSION_EXPIRED' | 'DAEMON_OFFLINE' | 'CHANNEL_DISABLED' =
     !shopeeChannelEnabled
@@ -437,7 +435,18 @@ export async function GET() {
     if (cached) {
       return NextResponse.json(cached)
     }
-    const snapshot = await buildAsyncQueueSnapshot()
+    let snapshot = await buildAsyncQueueSnapshot()
+    // TỰ ĐỘNG HÓA 100%: Khi phiên Shopee đang trực tuyến mà phát hiện còn mã hàng báo BROKEN_LINK,
+    // tự động đối soát danh mục trực tiếp với Shopee Seller Center để tự hàn gắn Model/Item mới
+    // hoặc tự gỡ sạch phân loại đã ngừng bán trên Sàn mà không cần người vận hành bấm thủ công!
+    if (snapshot.summary.brokenLinkCount > 0 && snapshot.connection.sessionAlive) {
+      const healRes = await reconcileAndAutoHealLiveShopeeCatalog({
+        triggerSource: 'ASYNC_QUEUE_AUTO_CHECK',
+      }).catch(() => null)
+      if (healRes && healRes.affectedSkus.length > 0) {
+        snapshot = await buildAsyncQueueSnapshot()
+      }
+    }
     setApiCache('channels:async-queue', snapshot, 60_000)
     return NextResponse.json(snapshot)
   } catch (error) {
@@ -451,14 +460,38 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    invalidateApiCache('channels:async-queue')
+    invalidateApiCache('channels:product-links')
     const body = (await req.json().catch(() => ({}))) as {
-      action?: 'FLUSH_NOW' | 'RETRY_FAILED' | 'CANCEL_ITEM'
+      action?: 'FLUSH_NOW' | 'RETRY_FAILED' | 'CANCEL_ITEM' | 'AUTO_HEAL_LINKS'
       productId?: string
     }
     const action = body.action || 'FLUSH_NOW'
     const bridgePort = process.env.SHOPEE_SYNC_PORT || '51898'
 
+    if (action === 'AUTO_HEAL_LINKS') {
+      const healRes = await reconcileAndAutoHealLiveShopeeCatalog({
+        triggerSource: 'ASYNC_QUEUE_MANUAL_AUTO_HEAL',
+        force: true,
+      })
+      invalidateApiCache('channels:async-queue')
+      const snapshot = await buildAsyncQueueSnapshot()
+      setApiCache('channels:async-queue', snapshot, 60_000)
+      return NextResponse.json({
+        ...snapshot,
+        autoHeal: healRes,
+        message:
+          healRes.affectedSkus.length > 0
+            ? `Đã tự động đồng bộ & xử lý ${healRes.affectedSkus.length} mã liên kết Sàn [${healRes.affectedSkus.join(', ')}]!`
+            : 'Toàn bộ liên kết mã hàng Shopee hiện đã đồng bộ chuẩn xác.',
+      })
+    }
+
     if (action === 'FLUSH_NOW') {
+      await reconcileAndAutoHealLiveShopeeCatalog({
+        triggerSource: 'ASYNC_QUEUE_FLUSH_NOW',
+        force: true,
+      }).catch(() => null)
       await db.ledgerEntry.updateMany({
         where: {
           scope: 'CHANNEL',
@@ -494,8 +527,18 @@ export async function POST(req: NextRequest) {
 
     if (action === 'RETRY_FAILED') {
       const targetProductId = body.productId ? String(body.productId).trim() : undefined
-      const daemon = await fetchBridgeStatus(bridgePort)
-      const sessionAlive = Boolean(daemon?.alive || daemon?.dryRun)
+      // Tự động đối soát & hàn gắn mã Sàn trước khi xếp lại hàng đợi để không đẩy lặp vào Model ID cũ đã xóa
+      await reconcileAndAutoHealLiveShopeeCatalog({
+        triggerSource: 'ASYNC_QUEUE_RETRY_FAILED',
+        force: true,
+      }).catch(() => null)
+      const [daemon, vaultMeta] = await Promise.all([
+        fetchBridgeStatus(bridgePort),
+        readShopeeSessionVaultMetadata(),
+      ])
+      const sessionAlive = Boolean(
+        daemon?.alive || daemon?.dryRun || (vaultMeta.hasEncryptedSession && vaultMeta.verifiedLive)
+      )
 
       const targetEntries = await db.ledgerEntry.findMany({
         where: {
@@ -576,10 +619,12 @@ export async function POST(req: NextRequest) {
       }
 
       invalidateApiCache('channels:product-links')
+      invalidateApiCache('channels:async-queue')
       invalidateApiCache('products')
       broadcast('outbox.updated', { action: 'RETRY_FAILED', count: affectedProductIds.size })
 
       const snapshot = await buildAsyncQueueSnapshot()
+      setApiCache('channels:async-queue', snapshot, 60_000)
       return NextResponse.json({
         ...snapshot,
         retriedCount: affectedProductIds.size,
@@ -669,10 +714,12 @@ export async function POST(req: NextRequest) {
       ])
       patchProductInApiCache(prod.id, { attributes: nextJson })
       invalidateApiCache('channels:product-links')
+      invalidateApiCache('channels:async-queue')
       invalidateApiCache('products')
       broadcast('outbox.updated', { action: 'CANCEL_ITEM', productId: prod.id, sku: prod.sku })
 
       const snapshot = await buildAsyncQueueSnapshot()
+      setApiCache('channels:async-queue', snapshot, 60_000)
       return NextResponse.json({
         ...snapshot,
         cancelledSku: prod.sku,

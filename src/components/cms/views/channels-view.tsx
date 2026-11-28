@@ -2982,7 +2982,7 @@ export function ChannelsView({
           if (nextStatus) {
             setShopeeSession(nextStatus)
           }
-          void load(true)
+          void Promise.all([load(true), loadAsyncQueue(), loadLinks(true)])
         }}
       />
 

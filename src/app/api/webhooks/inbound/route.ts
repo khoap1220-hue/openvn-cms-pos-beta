@@ -1301,20 +1301,39 @@ export async function POST(req: NextRequest) {
           }
         })
 
-        // Tầng 2: Nếu chưa có liên kết theo Model ID, tìm sản phẩm CMS có cùng mã SKU
-        // Hỗ trợ Auto-Heal Model ID: nếu cùng shopeeItemId và trùng khớp SKU hoàn toàn (do Sàn Shopee vừa đổi/gộp model_id khi sửa phân loại), tự động hàn gắn sang Model ID mới!
+        // Tầng 2: Nếu chưa có liên kết theo Model ID, tìm sản phẩm CMS có cùng mã SKU (hoặc parentSku với SP đơn)
+        // Hỗ trợ Auto-Heal Model ID & cả Item ID mới: nếu Sàn Shopee vừa đổi/gộp model_id hoặc đăng lại thành Item mới cùng SKU, tự động hàn gắn!
         let autoHealedOldModelId = ''
-        if (!existing && (rawModelSku || rawSku)) {
-          const candidateSku = (rawModelSku || rawSku).toUpperCase()
+        const rawParentForSingle = !isRealModelId
+          ? String(d.parentSku || d.attributes?.parentSku || '').trim()
+          : ''
+        const effectiveIncomingSku = rawModelSku || rawSku || rawParentForSingle
+        if (!existing && effectiveIncomingSku) {
+          const candidateSku = effectiveIncomingSku.toUpperCase()
           existing = allActiveProducts.find((p) => {
-            if (p.sku.toUpperCase() !== candidateSku) return false
+            if (p.sku.toUpperCase() !== candidateSku) {
+              if (!p.attributes) return false
+              try {
+                const pa = JSON.parse(p.attributes) as Record<string, unknown>
+                const prevModelSku = String(pa.shopeeModelSku || '').trim().toUpperCase()
+                if (!prevModelSku || prevModelSku !== candidateSku) return false
+              } catch {
+                return false
+              }
+            }
             if (!p.attributes) return true
             try {
               const a = JSON.parse(p.attributes) as Record<string, unknown>
               const linkedItem = String(a.shopeeItemId || '').trim()
               const linkedModel = String(a.shopeeModelId || '').trim()
               const linkedModelNorm = linkedModel && linkedModel !== '0' ? linkedModel : '0'
-              if (linkedItem && linkedItem !== shopeeItemIdStr) return false
+              if (linkedItem && linkedItem !== shopeeItemIdStr) {
+                if (a.brokenMarketplaceLink === true) {
+                  autoHealedOldModelId = `${linkedItem}/${linkedModel || '0'}`
+                  return true
+                }
+                return false
+              }
               if (linkedModel && linkedModelNorm !== normalizedModelId) {
                 // Nếu cùng shopeeItemId và trùng SKU 100%, cho phép Auto-Heal Model ID mới (kể cả gộp về model_id = 0)
                 if (linkedItem && linkedItem === shopeeItemIdStr) {
@@ -3858,6 +3877,7 @@ export async function POST(req: NextRequest) {
         })
 
         invalidateApiCache('channels:product-links')
+        invalidateApiCache('channels:async-queue')
         invalidateApiCache('products')
         broadcast('channel.link_lost', {
           productId: product.id,

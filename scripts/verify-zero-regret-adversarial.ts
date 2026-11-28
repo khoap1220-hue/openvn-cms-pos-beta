@@ -24,6 +24,8 @@ import { db } from '../src/lib/db'
 import { signSessionToken } from '../src/lib/auth'
 import { invalidateApiCache } from '../src/lib/realtime'
 import { cancelOrder } from '../src/lib/order-service'
+import { reconcileAndAutoHealLiveShopeeCatalog } from '../src/lib/shopee-link-auto-healer'
+import { GET as asyncQueueGet } from '../src/app/api/channels/async-queue/route'
 import { POST as inboundWebhookPost } from '../src/app/api/webhooks/inbound/route'
 import { GET as productLinksGet, POST as productLinksPost } from '../src/app/api/channels/product-links/route'
 import {
@@ -989,6 +991,175 @@ print("ZR05_PYTHON_GUARDS_OK")
       'ZR-11B',
       `Bản sao lưu đủ ${tableKeys.length} bảng, khớp SHA-256 (${computedSha.slice(0, 12)}...) & 0 lộ Cookie thô`
     )
+
+    // =========================================================================
+    // ZR-13: Tự động hàn gắn mã Sàn đứt (đổi Model/Item ID) & Tự thu hồi phân loại đã gỡ hẳn
+    // =========================================================================
+    console.log('\n--- [ZR-13] Tự động hóa 100% xử lý Đứt Mã Sàn (Auto-Heal + Auto-Detach + Re-Link) ---')
+    const skuHealNewItem = `TEST-ZR-HEAL-${ts}`
+    const skuRetiredVar = `TEST-ZR-RETIRED-${ts}`
+    const prodHeal = await db.product.create({
+      data: {
+        sku: skuHealNewItem,
+        name: `[${tag}] SP Đăng Lại Item Mới Trên Shopee`,
+        categoryId: category!.id,
+        ownerWarehouseId: defaultWh!.id,
+        costPrice: 20000,
+        sellPrice: 65000,
+        stock: 0,
+        status: 'ACTIVE',
+        attributes: JSON.stringify({
+          shopeeItemId: `111000${ts}`,
+          shopeeModelId: `222000${ts}`,
+          shopeeModelSku: skuHealNewItem,
+          brokenMarketplaceLink: true,
+          brokenLinkReason: 'Item cũ đã xóa để đăng mới',
+          outboxState: 'BROKEN_LINK',
+        }),
+      },
+    })
+    const prodRetired = await db.product.create({
+      data: {
+        sku: skuRetiredVar,
+        name: `[${tag}] Phân Loại Đã Ngừng Bán Trên Shopee`,
+        categoryId: category!.id,
+        ownerWarehouseId: defaultWh!.id,
+        costPrice: 20000,
+        sellPrice: 45000,
+        stock: 5,
+        status: 'ACTIVE',
+        attributes: JSON.stringify({
+          shopeeItemId: `333000${ts}`,
+          shopeeModelId: `444000${ts}`,
+          shopeeModelSku: skuRetiredVar,
+          shopeeModelName: 'Màu Đã Ngừng Bán',
+          brokenMarketplaceLink: true,
+          brokenLinkReason: 'Phân loại đã xóa khỏi Shopee',
+          outboxState: 'BROKEN_LINK',
+        }),
+      },
+    })
+    await db.channelListing.createMany({
+      data: [
+        { productId: prodHeal.id, channelId: shopeeCh!.id, price: 65000, status: 'ACTIVE' },
+        { productId: prodRetired.id, channelId: shopeeCh!.id, price: 45000, status: 'ACTIVE' },
+        { productId: prodRetired.id, channelId: posCh!.id, price: 45000, status: 'ACTIVE' },
+      ],
+    })
+
+    // Xây dựng snapshot giả lập bao gồm các SP thật hiện có (để không đụng SP thật) + Item mới của prodHeal (không có prodRetired)
+    const existingRealForSnap = await db.product.findMany({
+      where: { sku: { in: Array.from(PROTECTED_REAL_SKUS) } },
+      select: { sku: true, sellPrice: true, attributes: true },
+    })
+    const mockLiveModels = existingRealForSnap
+      .map((rp) => {
+        try {
+          const ra = JSON.parse(rp.attributes || '{}') as Record<string, unknown>
+          const iid = String(ra.shopeeItemId || '').trim()
+          const mid = String(ra.shopeeModelId || '0').trim() || '0'
+          if (!iid) return null
+          return {
+            itemId: iid,
+            modelId: mid,
+            parentSku: rp.sku,
+            modelSku: String(ra.shopeeModelSku || rp.sku),
+            itemName: rp.sku,
+            modelName: String(ra.shopeeModelName || ''),
+            price: Number(ra.lastSyncedShopeePrice || rp.sellPrice || 50000),
+            stock: Number(ra.liveShopeeStock || 10),
+            isUnlisted: false,
+            isSingleModelItem: false,
+          }
+        } catch {
+          return null
+        }
+      })
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+
+    mockLiveModels.push({
+      itemId: `888999${ts}`,
+      modelId: `999888${ts}`,
+      parentSku: skuHealNewItem,
+      modelSku: skuHealNewItem,
+      itemName: `[${tag}] SP Đăng Lại Item Mới Trên Shopee`,
+      modelName: 'Bản Mới',
+      price: 68000,
+      stock: 25,
+      isUnlisted: false,
+      isSingleModelItem: true,
+    })
+
+    const healRun = await reconcileAndAutoHealLiveShopeeCatalog({
+      triggerSource: 'ZR13_TEST',
+      force: true,
+      catalogSnapshot: {
+        shopId: '197195817',
+        models: mockLiveModels,
+        itemIds: new Set(mockLiveModels.map((m) => m.itemId)),
+      },
+    })
+    assert(
+      healRun.ok && healRun.healedReboundCount >= 1 && healRun.detachedRetiredCount >= 1,
+      'ZR-13A',
+      `Auto-Healer tự động hàn gắn ${healRun.healedReboundCount} mã đổi Item/Model & tự gỡ ${healRun.detachedRetiredCount} phân loại ngừng bán`
+    )
+
+    const [healedProdAfter, retiredProdAfter, retiredShopeeListing] = await Promise.all([
+      db.product.findUnique({ where: { id: prodHeal.id } }),
+      db.product.findUnique({ where: { id: prodRetired.id } }),
+      db.channelListing.findUnique({
+        where: { productId_channelId: { productId: prodRetired.id, channelId: shopeeCh!.id } },
+      }),
+    ])
+    const healedAttrsAfter = JSON.parse(healedProdAfter?.attributes || '{}') as Record<string, unknown>
+    const retiredAttrsAfter = JSON.parse(retiredProdAfter?.attributes || '{}') as Record<string, unknown>
+
+    assert(
+      healedAttrsAfter.shopeeItemId === `888999${ts}` &&
+        healedAttrsAfter.shopeeModelId === `999888${ts}` &&
+        !healedAttrsAfter.brokenMarketplaceLink,
+      'ZR-13B',
+      'SP đăng lại thành Item ID mới trên Shopee được tự động nối sang Item/Model mới & xóa cờ đứt mã'
+    )
+    assert(
+      !retiredAttrsAfter.shopeeItemId &&
+        !retiredAttrsAfter.brokenMarketplaceLink &&
+        Boolean(retiredAttrsAfter.lastRetiredShopeeLink) &&
+        retiredShopeeListing?.status === 'INACTIVE' &&
+        retiredProdAfter?.stock === 5,
+      'ZR-13C',
+      'Phân loại đã xóa hẳn trên Shopee được tự động gỡ liên kết chết, chuyển kênh Shopee sang INACTIVE & bảo toàn tồn kho POS=5'
+    )
+
+    // Nếu sau này chủ shop đăng bán lại đúng mã skuRetiredVar lên Shopee -> Inbound tự nối lại 100%!
+    const relinkInbound = await callInbound({
+      event: 'INBOUND_SHOPEE_PRODUCT_SYNC',
+      data: {
+        sku: skuRetiredVar,
+        modelSku: skuRetiredVar,
+        name: `[${tag}] Phân Loại Mở Bán Lại Trên Shopee`,
+        sellPrice: 49000,
+        stock: 15,
+        isUnlisted: false,
+        shopeeItemId: `777666${ts}`,
+        shopeeModelId: `555444${ts}`,
+      },
+    })
+    const [relinkedProd, relinkedShopeeListing] = await Promise.all([
+      db.product.findUnique({ where: { id: prodRetired.id } }),
+      db.channelListing.findUnique({
+        where: { productId_channelId: { productId: prodRetired.id, channelId: shopeeCh!.id } },
+      }),
+    ])
+    const relinkedAttrs = JSON.parse(relinkedProd?.attributes || '{}') as Record<string, unknown>
+    assert(
+      relinkInbound.ok &&
+        relinkedAttrs.shopeeItemId === `777666${ts}` &&
+        relinkedShopeeListing?.status === 'ACTIVE',
+      'ZR-13D',
+      'Khi đăng bán lại cùng SKU trên Shopee sau này, hệ thống tự động nối lại liên kết & bật ACTIVE kênh Shopee'
+    )
   } finally {
     await new Promise((r) => setTimeout(r, 350))
     await cleanupSyntheticTestArtifacts(tag)
@@ -1047,6 +1218,21 @@ print("ZR05_PYTHON_GUARDS_OK")
 
   const linksCheckRes = await productLinksGet()
   assert(linksCheckRes.ok, 'ZR-12C', 'API /api/channels/product-links phản hồi ổn định sau kiểm thử')
+
+  invalidateApiCache('channels:async-queue')
+  const asyncQueueRes = await asyncQueueGet()
+  const asyncQueueJson = (await asyncQueueRes.json()) as {
+    ok?: boolean
+    connection?: { sessionAlive?: boolean }
+    summary?: { brokenLinkCount?: number }
+  }
+  assert(
+    asyncQueueRes.ok &&
+      asyncQueueJson.ok === true &&
+      (asyncQueueJson.summary?.brokenLinkCount ?? -1) === 0,
+    'ZR-12D',
+    `GET /api/channels/async-queue xác nhận brokenLinkCount = 0 (0 cảnh báo đứt mã Sàn, sessionAlive=${String(asyncQueueJson.connection?.sessionAlive)})`
+  )
 
   console.log(`\n🎉 ZERO-REGRET ADVERSARIAL SUITE HOÀN TẤT: ${passed}/${passed} BẤT BIẾN ĐẠT 100%!`)
 }

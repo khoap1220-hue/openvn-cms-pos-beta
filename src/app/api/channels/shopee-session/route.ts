@@ -11,6 +11,7 @@ import {
   DEFAULT_SHOPEE_SHOP_BINDING,
   generateShopeeExtensionFiles,
 } from '@/lib/shopee-extension-bundle'
+import { reconcileAndAutoHealLiveShopeeCatalog } from '@/lib/shopee-link-auto-healer'
 import {
   hasNonLoopbackForwardedClient,
   isCloudRenderRuntime,
@@ -889,7 +890,19 @@ export async function POST(req: NextRequest) {
         originSource: 'MANUAL_ADMIN',
       })
 
+      await reconcileAndAutoHealLiveShopeeCatalog({
+        triggerSource: 'CDP_SYNC_RESTORED',
+        force: true,
+        overrideSession: {
+          cookies: directCheck.cookies,
+          spcCds: extracted.spc_cds || '',
+          csrfToken: extracted.csrf_token || '',
+          shopId: directCheck.shopId || binding.shopId,
+        },
+      }).catch(() => null)
+
       invalidateApiCache('channels:product-links')
+      invalidateApiCache('channels:async-queue')
       broadcast('channel.session_restored', {
         key: 'SHOPEE',
         shopId: directCheck.shopId || binding.shopId,
@@ -1040,7 +1053,19 @@ export async function POST(req: NextRequest) {
                 updatedByRole: 'LOCAL_VN',
                 verifiedLive: true,
               }).catch(() => null)
+              await reconcileAndAutoHealLiveShopeeCatalog({
+                triggerSource: 'CDP_AUTO_CHECK_RESTORED',
+                force: true,
+                overrideSession: {
+                  cookies: cdpDirect.cookies,
+                  spcCds: cdpExtracted.spc_cds || '',
+                  csrfToken: cdpExtracted.csrf_token || '',
+                  shopId: cdpDirect.shopId || binding.shopId,
+                },
+              }).catch(() => null)
+
               invalidateApiCache('channels:product-links')
+              invalidateApiCache('channels:async-queue')
               broadcast('channel.session_restored', {
                 key: 'SHOPEE',
                 shopId: cdpDirect.shopId || binding.shopId,
@@ -1245,7 +1270,20 @@ export async function POST(req: NextRequest) {
       originSource: 'MANUAL_ADMIN',
     })
 
+    // 4.4 Tự động đối soát & hàn gắn ngay mọi mã Sàn bị đứt (hoặc thu hồi mã đã gỡ khỏi Sàn) ngay khi nạp lại phiên
+    const autoHealSummary = await reconcileAndAutoHealLiveShopeeCatalog({
+      triggerSource: 'SESSION_CURL_IMPORT_RESTORED',
+      force: true,
+      overrideSession: {
+        cookies: finalCookies,
+        spcCds,
+        csrfToken,
+        shopId: detectedShopId || binding.shopId,
+      },
+    }).catch(() => null)
+
     invalidateApiCache('channels:product-links')
+    invalidateApiCache('channels:async-queue')
     broadcast('channel.session_restored', {
       key: 'SHOPEE',
       shopId: detectedShopId,
@@ -1272,7 +1310,8 @@ export async function POST(req: NextRequest) {
         verifiedLive,
         format: parsed.format,
         requeuedOutboxCount: requeuedRes.count,
-        message: `Đã xác thực & lưu Kho Phiên Mã Hóa AES-256-GCM trên Supabase (${Object.keys(finalCookies).length} Cookie) cho shop ${detectedUsername} (#${detectedShopId})! Cloud Render Singapore sẽ tự động nuôi phiên khi bạn tắt máy.`,
+        autoHealedSkus: autoHealSummary?.affectedSkus ?? [],
+        message: `Đã xác thực & lưu Kho Phiên Mã Hóa AES-256-GCM trên Supabase (${Object.keys(finalCookies).length} Cookie) cho shop ${detectedUsername} (#${detectedShopId})!${autoHealSummary && autoHealSummary.affectedSkus.length > 0 ? ` Đã tự động xử lý ${autoHealSummary.affectedSkus.length} liên kết mã Sàn.` : ' Cloud Render Singapore sẽ tự động nuôi phiên khi bạn tắt máy.'}`,
       },
       { headers: corsHeaders }
     )

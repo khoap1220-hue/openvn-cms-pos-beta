@@ -729,6 +729,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     invalidateApiCache('channels:product-links')
+    invalidateApiCache('channels:async-queue')
     const body = (await req.json()) as {
       action:
         | 'LINK_TO_EXISTING'
