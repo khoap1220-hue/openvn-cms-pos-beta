@@ -5,9 +5,34 @@ import { broadcast, getApiCache, invalidateApiCache, patchProductInApiCache, set
 import { DEFAULT_SHOPEE_SHOP_BINDING } from '@/lib/shopee-extension-bundle'
 import { getInventorySyncPolicy, resolveMarketplaceTargetStock } from '@/lib/inventory-policy'
 import { reconcileAndAutoHealLiveShopeeCatalog } from '@/lib/shopee-link-auto-healer'
-import { readShopeeSessionVaultMetadata } from '@/lib/shopee-session-vault'
+import {
+  isTrustedShopeeCloudBridgeOrigin,
+  readShopeeSessionVaultMetadata,
+} from '@/lib/shopee-session-vault'
 
 export const dynamic = 'force-dynamic'
+
+function buildAsyncQueueCorsHeaders(req?: NextRequest): Record<string, string> {
+  const origin = req?.headers.get('origin')?.trim().replace(/\/+$/, '') || ''
+  if (origin && isTrustedShopeeCloudBridgeOrigin(origin)) {
+    return {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Accept, X-API-Key',
+      'Access-Control-Max-Age': '86400',
+      'Cache-Control': 'no-store',
+      Vary: 'Origin',
+    }
+  }
+  return { 'Cache-Control': 'no-store' }
+}
+
+export async function OPTIONS(req: NextRequest) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: buildAsyncQueueCorsHeaders(req),
+  })
+}
 
 export type AsyncQueueItemStatus =
   | 'PENDING'
@@ -429,11 +454,12 @@ async function buildAsyncQueueSnapshot() {
   }
 }
 
-export async function GET() {
+export async function GET(req?: NextRequest) {
+  const corsHeaders = buildAsyncQueueCorsHeaders(req)
   try {
     const cached = getApiCache<Record<string, unknown>>('channels:async-queue')
     if (cached) {
-      return NextResponse.json(cached)
+      return NextResponse.json(cached, { headers: corsHeaders })
     }
     let snapshot = await buildAsyncQueueSnapshot()
     // TỰ ĐỘNG HÓA 100%: Khi phiên Shopee đang trực tuyến mà phát hiện còn mã hàng báo BROKEN_LINK,
@@ -448,12 +474,12 @@ export async function GET() {
       }
     }
     setApiCache('channels:async-queue', snapshot, 60_000)
-    return NextResponse.json(snapshot)
+    return NextResponse.json(snapshot, { headers: corsHeaders })
   } catch (error) {
     console.error('GET /api/channels/async-queue error:', error)
     return NextResponse.json(
       { ok: false, error: 'Không thể tải trạng thái Hàng đợi Bất đồng bộ' },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     )
   }
 }

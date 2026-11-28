@@ -337,6 +337,22 @@ export function ChannelsView({
 
   const loadAsyncQueue = useCallback(async () => {
     try {
+      if (isStaticBetaRuntime()) {
+        const cloudOrigin = (
+          process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL || 'https://openvn-cms-pos-backend.onrender.com'
+        ).replace(/\/+$/, '')
+        const cloudRes = await fetch(`${cloudOrigin}/api/channels/async-queue`, {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(15000),
+        }).catch(() => null)
+        if (cloudRes?.ok) {
+          const cloudJson = (await cloudRes.json().catch(() => null)) as AsyncQueueSnapshot | null
+          if (cloudJson?.ok) {
+            setAsyncQueueSnapshot(cloudJson)
+            return
+          }
+        }
+      }
       const res = await apiGet<AsyncQueueSnapshot>('/api/channels/async-queue')
       if (res?.ok) {
         setAsyncQueueSnapshot(res)

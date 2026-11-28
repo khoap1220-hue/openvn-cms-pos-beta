@@ -767,9 +767,28 @@ export default function Home() {
 
   const refreshChannelHealth = useCallback(async () => {
     try {
-      const res = await fetch('/api/channels/async-queue', { cache: 'no-store' })
-      if (!res.ok) return
-      const json = await res.json()
+      const host = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : ''
+      const isStaticHost =
+        host === 'khoaphan.dev' || host === 'www.khoaphan.dev' || host.endsWith('.github.io')
+      const cloudOrigin = (
+        process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL || 'https://openvn-cms-pos-backend.onrender.com'
+      ).replace(/\/+$/, '')
+
+      let json: Record<string, any> | null = null
+      if (isStaticHost) {
+        const cloudRes = await fetch(`${cloudOrigin}/api/channels/async-queue`, {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(15000),
+        }).catch(() => null)
+        if (cloudRes?.ok) {
+          json = await cloudRes.json().catch(() => null)
+        }
+      }
+      if (!json) {
+        const res = await fetch('/api/channels/async-queue', { cache: 'no-store' })
+        if (!res.ok) return
+        json = await res.json().catch(() => null)
+      }
       if (json?.ok && json.connection && json.summary) {
         setChannelHealth({
           connection: json.connection,

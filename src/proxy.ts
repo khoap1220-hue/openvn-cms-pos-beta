@@ -387,7 +387,8 @@ export async function proxy(req: NextRequest, event: NextFetchEvent) {
     STATIC_PUBLIC_ASSET_RE.test(pathname) ||
     req.nextUrl.searchParams.has('EIO') ||
     (pathname === '/api' && req.method === 'GET') ||
-    (pathname === '/api/channels/shopee-session' && req.method.toUpperCase() === 'OPTIONS')
+    ((pathname === '/api/channels/shopee-session' || pathname === '/api/channels/async-queue') &&
+      req.method.toUpperCase() === 'OPTIONS')
   ) {
     return NextResponse.next()
   }
@@ -777,10 +778,13 @@ export async function proxy(req: NextRequest, event: NextFetchEvent) {
     return NextResponse.next({ request: { headers: openHeaders } })
   }
 
-  // Cho phép Trang Beta chính chủ (khoaphan.dev / github.io), Chrome Extension và GET telemetry đọc/đẩy phiên Shopee an toàn trên Cloud
+  // Cho phép Trang Beta chính chủ (khoaphan.dev / github.io), Chrome Extension và GET telemetry đọc/đẩy phiên & trạng thái hàng đợi Shopee an toàn trên Cloud
   if (
-    pathname === '/api/channels/shopee-session' &&
-    (req.method.toUpperCase() === 'GET' ||
+    (pathname === '/api/channels/shopee-session' &&
+      (req.method.toUpperCase() === 'GET' ||
+        isTrustedShopeeCloudBridgeOrigin(req.headers.get('origin')))) ||
+    (pathname === '/api/channels/async-queue' &&
+      req.method.toUpperCase() === 'GET' &&
       isTrustedShopeeCloudBridgeOrigin(req.headers.get('origin')))
   ) {
     const bridgeHeaders = buildSanitizedRequestHeaders(req)
