@@ -534,6 +534,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
             data: { price: nextSellPrice },
           })
         : Promise.resolve(),
+      outboxLogInput ? logLedger(outboxLogInput) : Promise.resolve(),
     ])
 
     // Cập nhật tức thì bộ nhớ đệm L1 (Surgical In-Place Patch) trước khi trả về response
@@ -569,7 +570,6 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         }
 
         if (outboxLogInput) {
-          bgTasks.push(logLedger(outboxLogInput))
           if (req.headers.get('x-test-suppress-daemon-trigger') !== '1') {
             fetch(`${process.env.SHOPEE_SYNC_PORT ? `http://127.0.0.1:${process.env.SHOPEE_SYNC_PORT}` : 'http://127.0.0.1:51898'}/shopee/trigger-sync`, { method: 'POST' }).catch(() => null)
           }
@@ -764,23 +764,56 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
 export const PATCH = PUT
 
-export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
-    const [orderItemCount, purchaseItemCount, salesItemCount, parentCombos] = await Promise.all([
-      db.orderItem.count({ where: { productId: id } }),
-      db.purchaseInvoiceItem.count({ where: { productId: id } }),
-      db.salesInvoiceItem.count({ where: { productId: id } }),
-      db.bomComponent.findMany({
-        where: { componentProductId: id, product: { type: 'COMBO' } },
-        select: { productId: true },
-      }),
-    ])
+    const [existingProd, orderItemCount, purchaseItemCount, salesItemCount, parentCombos] =
+      await Promise.all([
+        db.product.findUnique({
+          where: { id },
+          select: { id: true, sku: true, attributes: true },
+        }),
+        db.orderItem.count({ where: { productId: id } }),
+        db.purchaseInvoiceItem.count({ where: { productId: id } }),
+        db.salesInvoiceItem.count({ where: { productId: id } }),
+        db.bomComponent.findMany({
+          where: { componentProductId: id, product: { type: 'COMBO' } },
+          select: { productId: true },
+        }),
+      ])
+    if (!existingProd) {
+      return NextResponse.json({ error: 'Không tìm thấy sản phẩm' }, { status: 404 })
+    }
     if (orderItemCount + purchaseItemCount + salesItemCount > 0) {
       return NextResponse.json(
         { error: 'Sản phẩm đã có đơn hàng hoặc chứng từ mua/bán, chỉ có thể chuyển sang trạng thái "Ngừng bán"' },
         { status: 409 }
       )
+    }
+    const isSyntheticTestProduct = /^(?:TEST|SYNTH|MOCK|DEMO|TMP|AUDIT|SIM|FAKE|VERIFY|BENCH|QA|E2E|CHAOS|ZR)[-_]/i.test(
+      existingProd.sku
+    )
+    if (!isSyntheticTestProduct && existingProd.attributes) {
+      try {
+        const attrs = JSON.parse(existingProd.attributes) as Record<string, unknown>
+        const linkedShopeeItemId = String(attrs.shopeeItemId || '').trim()
+        if (
+          linkedShopeeItemId &&
+          linkedShopeeItemId !== '0' &&
+          req.nextUrl.searchParams.get('confirmDeleteLinked') !== '1'
+        ) {
+          return NextResponse.json(
+            {
+              error:
+                'Sản phẩm đang liên kết trực tiếp với gian hàng Shopee (Item #' +
+                linkedShopeeItemId +
+                '). Vui lòng hủy liên kết kênh hoặc chuyển sang "Ngừng bán" để bảo vệ cấu hình giá sỉ/lẻ.',
+              code: 'SHOPEE_LINKED_PRODUCT_PROTECTED',
+            },
+            { status: 409 }
+          )
+        }
+      } catch {}
     }
     await db.product.delete({ where: { id } })
     for (const row of parentCombos) {

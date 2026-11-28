@@ -561,15 +561,16 @@ function LoginContent() {
 
             <Button
               type="submit"
-              className="h-10.5 w-full gap-2 bg-[#005BB5] text-sm font-semibold text-white hover:bg-[#004A94]"
+              className="h-10.5 w-full gap-2 px-3 bg-[#005BB5] text-sm font-semibold text-white hover:bg-[#004A94]"
               disabled={loading}
             >
               {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
               ) : (
-                <UserCheck className="h-4 w-4" />
+                <UserCheck className="h-4 w-4 shrink-0" />
               )}
-              Đăng nhập vào không gian được phân quyền
+              <span className="sm:hidden">Đăng nhập Ca trực</span>
+              <span className="hidden sm:inline">Đăng nhập vào không gian được phân quyền</span>
             </Button>
 
             <p className="text-center text-[10.5px] leading-snug text-muted-foreground">

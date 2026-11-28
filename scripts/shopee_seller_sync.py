@@ -864,43 +864,10 @@ def update_shopee_product_stock(cookies, spc_cds, csrf_token, item_id, model_id,
             ]
         else:
             for m in existing_models:
-                mid = int(m.get("id") or 0)
-                if mid <= 0:
+                if int(m.get("id") or 0) <= 0:
                     return False, f"UNINITIALIZED_VARIATION_GUARD: Item {item_id} có phân loại chưa khởi tạo (id=0) trên Shopee, chặn gửi update_product_stock riêng lẻ."
-                if mid == req_mid:
-                    target_matched = True
-                    full_model_list.append({
-                        "id": mid,
-                        "stock_setting_list": [
-                            {
-                                "location_id": str(location_id or "VNZ"),
-                                "sellable_stock": max(0, int(sellable_stock))
-                            }
-                        ]
-                    })
-                else:
-                    seller_stocks = (m.get("stock_detail") or {}).get("seller_stock_info") or m.get("stock_setting_list") or []
-                    if seller_stocks:
-                        sibling_stock_list = [
-                            {
-                                "location_id": str(s.get("location_id") or location_id or "VNZ"),
-                                "sellable_stock": max(0, int(s.get("sellable_stock") or 0))
-                            }
-                            for s in seller_stocks
-                        ]
-                    else:
-                        fallback_stk = int((m.get("stock_detail") or {}).get("total_seller_stock") or 0)
-                        sibling_stock_list = [
-                            {
-                                "location_id": str(location_id or "VNZ"),
-                                "sellable_stock": max(0, fallback_stk)
-                            }
-                        ]
-                    full_model_list.append({
-                        "id": mid,
-                        "stock_setting_list": sibling_stock_list
-                    })
-            if not target_matched:
+            has_exact_target = any(int(m.get("id") or 0) == req_mid for m in existing_models)
+            if not has_exact_target:
                 if len(existing_models) == 1 and not has_tiers and req_mid <= 0:
                     only_mid = int(existing_models[0].get("id") or 0)
                     full_model_list = [
@@ -916,6 +883,53 @@ def update_shopee_product_stock(cookies, spc_cds, csrf_token, item_id, model_id,
                     ]
                 else:
                     return False, f"MODEL_ID_MISMATCH_GUARD: Model {model_id} không khớp với danh sách phân loại của Item {item_id}, chặn cập nhật để bảo vệ các phân loại khác."
+            else:
+                for m in existing_models:
+                    mid = int(m.get("id") or 0)
+                    if mid == req_mid:
+                        target_matched = True
+                        full_model_list.append({
+                            "id": mid,
+                            "stock_setting_list": [
+                                {
+                                    "location_id": str(location_id or "VNZ"),
+                                    "sellable_stock": max(0, int(sellable_stock))
+                                }
+                            ]
+                        })
+                    else:
+                        seller_stocks = (m.get("stock_detail") or {}).get("seller_stock_info") or m.get("stock_setting_list") or []
+                        if seller_stocks:
+                            sibling_stock_list = [
+                                {
+                                    "location_id": str(s.get("location_id") or location_id or "VNZ"),
+                                    "sellable_stock": max(0, int(s.get("sellable_stock") or 0))
+                                }
+                                for s in seller_stocks
+                            ]
+                        else:
+                            sd = m.get("stock_detail") or {}
+                            raw_fb = sd.get("total_seller_stock")
+                            if raw_fb is None:
+                                raw_fb = sd.get("total_available_stock")
+                            if raw_fb is None:
+                                raw_fb = sd.get("TotalAvailableStock")
+                            if raw_fb is None:
+                                return False, f"SIBLING_STOCK_MISSING_GUARD: Phân loại {mid} của Item {item_id} thiếu dữ liệu tồn kho trên Shopee, chặn cập nhật riêng lẻ để bảo vệ tồn kho các phân loại anh em."
+                            try:
+                                fallback_stk = int(raw_fb)
+                            except Exception:
+                                return False, f"SIBLING_STOCK_MISSING_GUARD: Phân loại {mid} của Item {item_id} có dữ liệu tồn kho không hợp lệ ({raw_fb!r}), chặn cập nhật riêng lẻ."
+                            sibling_stock_list = [
+                                {
+                                    "location_id": str(location_id or "VNZ"),
+                                    "sellable_stock": max(0, fallback_stk)
+                                }
+                            ]
+                        full_model_list.append({
+                            "id": mid,
+                            "stock_setting_list": sibling_stock_list
+                        })
     elif not has_tiers and req_mid <= 0:
         full_model_list = [
             {
@@ -1008,33 +1022,10 @@ def update_shopee_product_price(cookies, spc_cds, csrf_token, item_id, model_id,
             ]
         else:
             for m in existing_models:
-                mid = int(m.get("id") or 0)
-                if mid <= 0:
+                if int(m.get("id") or 0) <= 0:
                     return False, f"UNINITIALIZED_VARIATION_GUARD: Item {item_id} có phân loại chưa khởi tạo (id=0) trên Shopee, chặn gửi update_product_price riêng lẻ."
-                if mid == req_mid:
-                    target_matched = True
-                    full_model_list.append({
-                        "id": mid,
-                        "price": str(max(1000, int(price)))
-                    })
-                else:
-                    p_info = m.get("price_info") or {}
-                    sib_price_raw = (
-                        p_info.get("input_normal_price")
-                        or m.get("price")
-                        or p_info.get("normal_price")
-                    )
-                    try:
-                        sib_price_val = int(float(sib_price_raw)) if sib_price_raw else 0
-                    except Exception:
-                        sib_price_val = 0
-                    if sib_price_val <= 0:
-                        return False, f"SIBLING_PRICE_MISSING_GUARD: Phân loại {mid} của Item {item_id} chưa có giá hợp lệ trên Shopee, chặn cập nhật riêng lẻ."
-                    full_model_list.append({
-                        "id": mid,
-                        "price": str(sib_price_val)
-                    })
-            if not target_matched:
+            has_exact_target = any(int(m.get("id") or 0) == req_mid for m in existing_models)
+            if not has_exact_target:
                 if len(existing_models) == 1 and not has_tiers and req_mid <= 0:
                     only_mid = int(existing_models[0].get("id") or 0)
                     full_model_list = [
@@ -1045,6 +1036,32 @@ def update_shopee_product_price(cookies, spc_cds, csrf_token, item_id, model_id,
                     ]
                 else:
                     return False, f"MODEL_ID_MISMATCH_GUARD: Model {model_id} không khớp với danh sách phân loại của Item {item_id}, chặn cập nhật để bảo vệ giá các phân loại khác."
+            else:
+                for m in existing_models:
+                    mid = int(m.get("id") or 0)
+                    if mid == req_mid:
+                        target_matched = True
+                        full_model_list.append({
+                            "id": mid,
+                            "price": str(max(1000, int(price)))
+                        })
+                    else:
+                        p_info = m.get("price_info") or {}
+                        sib_price_raw = (
+                            p_info.get("input_normal_price")
+                            or m.get("price")
+                            or p_info.get("normal_price")
+                        )
+                        try:
+                            sib_price_val = int(float(sib_price_raw)) if sib_price_raw else 0
+                        except Exception:
+                            sib_price_val = 0
+                        if sib_price_val <= 0:
+                            return False, f"SIBLING_PRICE_MISSING_GUARD: Phân loại {mid} của Item {item_id} chưa có giá hợp lệ trên Shopee, chặn cập nhật riêng lẻ."
+                        full_model_list.append({
+                            "id": mid,
+                            "price": str(sib_price_val)
+                        })
     elif not has_tiers and req_mid <= 0:
         full_model_list = [
             {

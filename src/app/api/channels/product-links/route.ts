@@ -745,6 +745,8 @@ export async function POST(req: NextRequest) {
       productIds?: string[]
       virtualStockQty?: number
       confirmRealPhysicalStock?: boolean
+      confirmZeroOutMarketplace?: boolean
+      applyToAllChannels?: boolean
       resolveMode?:
         | 'TAKE_OPENING_FROM_MARKETPLACE'
         | 'KEEP_WAREHOUSE_AND_PUSH'
@@ -757,6 +759,7 @@ export async function POST(req: NextRequest) {
         | 'SET_ACTIVE'
         | 'SET_UNLISTED'
         | 'UPDATE_PRICE_AND_STOCK'
+        | 'BULK_PRICE_OR_STOCK_EDIT'
         | 'ASSIGN_CATEGORY'
         | 'SET_CMS_STATUS'
         | 'UNLINK'
@@ -1539,7 +1542,25 @@ export async function POST(req: NextRequest) {
         ? product.listings.find((l) => l.channelId === channelId)
         : product.listings.find((l) => l.channel?.key === 'SHOPEE')
       const targetPrice = listing?.price ?? product.sellPrice
-      const targetStock = Math.max(0, product.stock)
+      const liveOrSyncedStock =
+        typeof attrs.liveShopeeStock === 'number'
+          ? attrs.liveShopeeStock
+          : typeof attrs.lastSyncedShopeeStock === 'number'
+            ? attrs.lastSyncedShopeeStock
+            : -1
+      // BẤT BIẾN CHỐNG XÓA NHẦM TỒN KHO SHOPEE VỀ 0 TRONG CHẾ ĐỘ KHO ẢO:
+      // Khi đang bật VIRTUAL_ALWAYS_IN_STOCK và kho vật lý CMS đang để 0 (chưa nhập kho thật),
+      // thao tác bấm "Đẩy Tồn & Giá" tuyệt đối KHÔNG được ghi đè tồn Shopee (8..100) thành 0 (Hết hàng)
+      // trừ khi có cờ xác nhận tường minh confirmZeroOutMarketplace === true.
+      const shouldShieldVirtualZeroOut =
+        inventoryPolicy.syncMode === 'VIRTUAL_ALWAYS_IN_STOCK' &&
+        product.stock <= 0 &&
+        body.confirmZeroOutMarketplace !== true
+      const targetStock = shouldShieldVirtualZeroOut
+        ? liveOrSyncedStock > 0
+          ? liveOrSyncedStock
+          : Math.max(1, inventoryPolicy.virtualStockQty)
+        : Math.max(0, product.stock)
 
       const bridgeState = await probeShopeeDaemonAlive()
 
@@ -1828,10 +1849,25 @@ export async function POST(req: NextRequest) {
 
             const shListing = p.listings.find((l) => l.channel.key === 'SHOPEE')
             const targetPrice = shListing?.price ?? p.sellPrice
-            const targetStock = Math.max(0, p.stock)
+            const liveOrSyncedStock =
+              typeof attrs.liveShopeeStock === 'number'
+                ? attrs.liveShopeeStock
+                : typeof attrs.lastSyncedShopeeStock === 'number'
+                  ? attrs.lastSyncedShopeeStock
+                  : -1
+            const shouldShieldVirtualZeroOut =
+              inventoryPolicy.syncMode === 'VIRTUAL_ALWAYS_IN_STOCK' &&
+              p.stock <= 0 &&
+              body.confirmZeroOutMarketplace !== true
+            const targetStock = shouldShieldVirtualZeroOut
+              ? liveOrSyncedStock > 0
+                ? liveOrSyncedStock
+                : Math.max(1, inventoryPolicy.virtualStockQty)
+              : Math.max(0, p.stock)
 
             attrs.pendingOutboxSync = true
             attrs.cmsTargetStock = targetStock
+            attrs.cmsTargetStockOrigin = 'MANUAL_OVERRIDE'
             attrs.cmsTargetPrice = targetPrice
             delete attrs.cmsTargetUnlisted
             attrs.lastOutboxSyncAt = nowIso
@@ -1998,7 +2034,7 @@ export async function POST(req: NextRequest) {
       }
 
       // 6C. Cập nhật Giá bán & Tồn kho hàng loạt (kèm đẩy tự động lên Sàn Shopee)
-      else if (bulkType === 'UPDATE_PRICE_AND_STOCK') {
+      else if (bulkType === 'UPDATE_PRICE_AND_STOCK' || bulkType === 'BULK_PRICE_OR_STOCK_EDIT') {
         const priceMode = body.priceMode || 'NONE'
         const priceVal = Number(body.priceValue) || 0
         const stockMode = body.stockMode || 'NONE'
@@ -2078,10 +2114,28 @@ export async function POST(req: NextRequest) {
           }
 
           if (priceChanged) {
-            await db.channelListing.updateMany({
-              where: { productId: p.id },
-              data: { price: nextPrice },
-            })
+            if (body.applyToAllChannels === true) {
+              await db.channelListing.updateMany({
+                where: { productId: p.id },
+                data: { price: nextPrice },
+              })
+            } else {
+              // Bảo toàn giá riêng của các kênh không phải Shopee đang có mức giá phân tách độc lập
+              const updatableListingIds = p.listings
+                .filter(
+                  (l) =>
+                    l.channel.key === 'SHOPEE' ||
+                    l.price === null ||
+                    l.price === p.sellPrice
+                )
+                .map((l) => l.id)
+              if (updatableListingIds.length > 0) {
+                await db.channelListing.updateMany({
+                  where: { id: { in: updatableListingIds } },
+                  data: { price: nextPrice },
+                })
+              }
+            }
           }
 
           if (sItemId && (shouldPushBulkStock || priceChanged)) {

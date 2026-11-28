@@ -6,6 +6,7 @@ import {
   writeBaocao1State,
 } from '@/lib/baocao1-bomoc'
 import { db } from '@/lib/db'
+import { resolveRequestStaffContext } from '@/lib/behavior-server'
 import { syncComboStock } from '@/lib/combo'
 import { logLedger } from '@/lib/ledger'
 import { broadcast } from '@/lib/realtime'
@@ -15,16 +16,59 @@ export const dynamic = 'force-dynamic'
 // POST /api/system/reset — Làm sạch dữ liệu giao dịch mẫu để bắt đầu vận hành thực tế (Go-Live)
 export async function POST(req: NextRequest) {
   try {
+    const staffCtx = await resolveRequestStaffContext(req)
+    if (staffCtx.authRequired && (!staffCtx.authenticated || staffCtx.user?.role !== 'ADMIN')) {
+      return NextResponse.json(
+        {
+          error: 'Chỉ Quản trị viên (ADMIN) đã đăng nhập mới được phép thực hiện Go-Live Reset.',
+          code: 'FORBIDDEN_ADMIN_ONLY',
+        },
+        { status: staffCtx.authenticated ? 403 : 401 },
+      )
+    }
+
     const body = (await req.json().catch(() => ({}))) as {
       confirmCode?: string
       clearCustomers?: boolean
       resetStockZero?: boolean
+      forceWipeProductionOrders?: string
     }
 
     if (String(body.confirmCode ?? '').trim().toUpperCase() !== 'GO-LIVE') {
       return NextResponse.json(
         { error: 'Mã xác nhận không đúng. Vui lòng nhập chính xác chữ GO-LIVE để xác nhận.' },
         { status: 400 },
+      )
+    }
+
+    // CHỐT CHẶN BẢO VỆ DỮ LIỆU THẬT (PRODUCTION WIPEOUT SHIELD):
+    // Khi cửa hàng đã tắt simulation_mode hoặc đã có đơn hàng thật từ Shopee / Website (không phải mã TEST-/DEMO-),
+    // chặn xóa trắng toàn bộ bảng đơn hàng nếu không có khóa xác nhận kép tường minh.
+    const [simSetting, realProtectedOrderCount] = await Promise.all([
+      db.automationSetting.findUnique({ where: { key: 'simulation_mode' } }),
+      db.order.count({
+        where: {
+          NOT: [
+            { code: { startsWith: 'TEST-' } },
+            { code: { startsWith: 'DEMO-' } },
+            { code: { startsWith: 'SIM-' } },
+            { note: { contains: 'TEST-ZR-' } },
+          ],
+        },
+      }),
+    ])
+    const isAlreadyLiveProduction = simSetting?.enabled === false && realProtectedOrderCount > 0
+    if (
+      isAlreadyLiveProduction &&
+      String(body.forceWipeProductionOrders ?? '').trim() !== 'XAC_NHAN_XOA_DON_THAT'
+    ) {
+      return NextResponse.json(
+        {
+          error: `Chốt chặn an toàn: Hệ thống đang ở Chế độ Vận hành Thực tế và đang lưu trữ ${realProtectedOrderCount} đơn hàng thật. Đã chặn lệnh Go-Live Reset để bảo vệ dữ liệu kinh doanh.`,
+          code: 'PRODUCTION_DATA_PROTECTED',
+          protectedOrderCount: realProtectedOrderCount,
+        },
+        { status: 409 },
       )
     }
 

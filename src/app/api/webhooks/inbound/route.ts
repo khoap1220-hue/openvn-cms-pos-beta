@@ -3268,6 +3268,7 @@ export async function POST(req: NextRequest) {
         'MANUAL_PRODUCT_LINK_SYNC',
         'MANUAL_TOGGLE_VISIBILITY_FROM_CMS',
         'BULK_TOGGLE_VISIBILITY_FROM_CMS',
+        'MANUAL_OR_POS_TRIGGER',
       ])
       const explicitByProductId = new Map<string, string>()
       const explicitPriceByProductId = new Set<string>()
@@ -3935,30 +3936,68 @@ export async function POST(req: NextRequest) {
     // ===== 15. OUTBOX_ENQUEUE: Đưa yêu cầu đồng bộ tồn kho/giá từ CMS vào hàng đợi Outbox bất đồng bộ =====
     if (event === 'OUTBOX_ENQUEUE') {
       const d = (data ?? {}) as { sku?: string; productId?: string; all?: boolean; reason?: string }
-      const targets = d.all
-        ? await db.product.findMany({ where: { status: { not: 'INACTIVE' } } })
-        : d.productId
-          ? await db.product.findMany({ where: { id: d.productId } })
-          : d.sku
-            ? await db.product.findMany({ where: { sku: d.sku } })
-            : []
+      const [targets, inventoryPolicy] = await Promise.all([
+        d.all
+          ? db.product.findMany({
+              where: { status: { not: 'INACTIVE' } },
+              include: { listings: { include: { channel: { select: { key: true } } } } },
+            })
+          : d.productId
+            ? db.product.findMany({
+                where: { id: d.productId },
+                include: { listings: { include: { channel: { select: { key: true } } } } },
+              })
+            : d.sku
+              ? db.product.findMany({
+                  where: { sku: d.sku },
+                  include: { listings: { include: { channel: { select: { key: true } } } } },
+                })
+              : Promise.resolve([]),
+        getInventorySyncPolicy(),
+      ])
 
       const enqueued: string[] = []
       for (const p of targets) {
+        let attrs: Record<string, unknown> = {}
+        try {
+          if (p.attributes) attrs = JSON.parse(p.attributes)
+        } catch {}
+        const shopeeListing = p.listings.find((l) => l.channel.key === 'SHOPEE')
+        const safeShopeePrice =
+          typeof attrs.cmsTargetPrice === 'number'
+            ? attrs.cmsTargetPrice
+            : shopeeListing?.price ?? p.sellPrice
+        const lastSyncedStock =
+          typeof attrs.lastSyncedShopeeStock === 'number'
+            ? attrs.lastSyncedShopeeStock
+            : typeof attrs.liveShopeeStock === 'number'
+              ? attrs.liveShopeeStock
+              : -1
+        const stockRes = resolveMarketplaceTargetStock({
+          policy: inventoryPolicy,
+          cmsRealStock: p.stock,
+          lastSyncedStock,
+          cmsExplicitTargetStock:
+            typeof attrs.cmsTargetStock === 'number' ? attrs.cmsTargetStock : undefined,
+          cmsTargetStockOrigin:
+            typeof attrs.cmsTargetStockOrigin === 'string' ? attrs.cmsTargetStockOrigin : undefined,
+          hasExplicitOutbox: true,
+          isUnlistedOnShopee: Boolean(attrs.isUnlistedOnShopee),
+        })
         await logLedger({
           scope: 'CHANNEL',
           action: 'OUTBOX_PENDING',
           entityType: 'Product',
           entityId: p.id,
           entityCode: p.sku,
-          title: `[CMS ➔ SÀN SHOPEE] Hàng đợi Outbox: Đẩy tồn kho [${p.sku}] (${p.stock}) từ CMS lên Shopee`,
+          title: `[CMS ➔ SÀN SHOPEE] Hàng đợi Outbox: Đẩy tồn kho [${p.sku}] (${stockRes.targetStock}) từ CMS lên Shopee`,
           detail: {
             direction: 'CMS_TO_SHOPEE',
             source: 'OPENVN_CMS',
             target: 'SHOPEE_SELLER_CENTER',
             sku: p.sku,
-            targetStock: p.stock,
-            targetPrice: p.sellPrice,
+            targetStock: stockRes.targetStock,
+            targetPrice: safeShopeePrice,
             reason: d.reason || 'MANUAL_OR_POS_TRIGGER',
           },
           actor: 'SYSTEM',

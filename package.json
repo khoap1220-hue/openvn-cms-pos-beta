@@ -22,6 +22,8 @@
     "test:baocao1": "npx tsx scripts/verify-baocao1-export.ts",
     "test:e2e": "node --experimental-strip-types scripts/verify-e2e-suite.ts",
     "test:master": "npx tsx scripts/verify-master-production-suite.ts",
+    "test:shopee-audit": "npx tsx scripts/verify-shopee-sync-audit-remediation.ts",
+    "test:zero-regret": "npx tsx scripts/verify-zero-regret-adversarial.ts",
     "verify": "tsc --noEmit && npm run lint && npm run test:chain && npm run test:scenarios && npm run test:autosocial && npm run test:loyalty && npm run test:baocao",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
