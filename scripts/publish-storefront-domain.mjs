@@ -717,6 +717,22 @@ async function buildCmsStorefrontSnapshot() {
       contact,
       bankTransfer: savedBank,
       banners: normalizeSnapshotBanners(savedSf.banners, isEnabled),
+      counterDevId:
+        savedSf.counterDevId === ''
+          ? ''
+          : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+                String(savedSf.counterDevId || process.env.NEXT_PUBLIC_COUNTER_DEV_ID || '').trim()
+              )
+            ? String(savedSf.counterDevId || process.env.NEXT_PUBLIC_COUNTER_DEV_ID)
+                .trim()
+                .toLowerCase()
+            : customDomain === 'bomocdecor.vn' || customDomain.endsWith('.bomocdecor.vn')
+              ? '3b1708c7-4d79-4e25-ae15-eb63a3c45224'
+              : '',
+      counterUtcOffset:
+        savedSf.counterUtcOffset !== undefined && Number.isFinite(Number(savedSf.counterUtcOffset))
+          ? Math.max(-12, Math.min(14, Math.trunc(Number(savedSf.counterUtcOffset))))
+          : 7,
     },
     bankTransfer: resolvedBankTransfer,
     categories,
@@ -1253,6 +1269,28 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     ? `<p id="footerHotline">Hotline / Zalo: ${escapeHtml(cleanHotlineLd)}</p>`
     : `<p id="footerHotline"><button type="button" class="link-btn" onclick="switchTab('CONTACT')">Nhắn tin tư vấn trực tuyến 24/7 →</button></p>`
 
+  const sfCfg = snapshot.config || {}
+  const rawCounterId =
+    sfCfg.counterDevId === ''
+      ? ''
+      : typeof sfCfg.counterDevId === 'string' && sfCfg.counterDevId.trim()
+        ? sfCfg.counterDevId.trim()
+        : domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')
+          ? '3b1708c7-4d79-4e25-ae15-eb63a3c45224'
+          : ''
+  const safeCounterDevId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    rawCounterId
+  )
+    ? rawCounterId.toLowerCase()
+    : ''
+  const safeCounterUtcOffset =
+    sfCfg.counterUtcOffset !== undefined && Number.isFinite(Number(sfCfg.counterUtcOffset))
+      ? Math.max(-12, Math.min(14, Math.trunc(Number(sfCfg.counterUtcOffset))))
+      : 7
+  const counterDevHeadScript = safeCounterDevId
+    ? `<script src="https://cdn.counter.dev/script.js" data-id="${safeCounterDevId}" data-utcoffset="${safeCounterUtcOffset}"></script>`
+    : ''
+
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -1274,6 +1312,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   <meta name="twitter:description" content="${heroSub}" />
   ${ogBannerImg ? `<meta name="twitter:image" content="${ogBannerImg}" />` : ''}
   <script type="application/ld+json">${structuredData}</script>
+  ${counterDevHeadScript}
   <style>
     :root {
       --bg: #faf8f5;

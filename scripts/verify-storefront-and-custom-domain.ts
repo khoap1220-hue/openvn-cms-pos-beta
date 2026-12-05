@@ -69,10 +69,12 @@ import {
   getContinuityShieldStatus,
 } from '../src/lib/continuity-shield'
 import {
+  DEFAULT_COUNTER_DEV_ID,
   DEFAULT_STOREFRONT_CONFIG,
   computeWholesaleUnitPrice,
   getStorefrontConfigForCurrentCms,
   matchesCollectionBannerProduct,
+  sanitizeCounterDevId,
   sanitizeSafeBannerUrl,
   sanitizeStorefrontBanners,
   saveStorefrontConfigForCurrentCms,
@@ -2103,6 +2105,17 @@ async function main() {
       'Đủ type="tel" inputmode="tel" trên các biểu mẫu, chuẩn WAI-ARIA Dialog + prefers-reduced-motion, /api/auth trả đúng thương hiệu CMS & khóa hộp mật khẩu Demo trên môi trường production'
     )
 
+    assert(
+      liveStandaloneHtml.includes(
+        `<script src="https://cdn.counter.dev/script.js" data-id="${DEFAULT_COUNTER_DEV_ID}" data-utcoffset="7"></script>`
+      ) &&
+        !nonCandleTwoItemHtml.includes(DEFAULT_COUNTER_DEV_ID) &&
+        sanitizeCounterDevId(DEFAULT_COUNTER_DEV_ID) === DEFAULT_COUNTER_DEV_ID &&
+        sanitizeCounterDevId('3b1708c7"><script>alert(1)</script>') === '',
+      'S9-COUNTER-DEV-ANALYTICS-TAG-AND-MULTI-CMS-ISOLATION',
+      'Nhúng chuẩn xác Counter.dev (UTC+7) vào <head> của bomocdecor.vn, cô lập hoàn toàn CMS khác (annhientra.vn) & chặn XSS trên counterDevId'
+    )
+
     // Suite 8: Always-On Continuity Shield (LKG Snapshot, Failover Order Spool, Idempotent Replay & 24-Table Cloud Backup)
     const testFailoverCode = 'BM-WEB-261128-9901'
     try {
@@ -2306,15 +2319,53 @@ async function main() {
     createdActivityIds.push(...acts.map((a) => a.id))
     createdLedgerIds.push(...ledgers.map((l) => l.id))
   } finally {
-    if (createdMsgIds.length > 0) {
-      await db.directMessage.deleteMany({ where: { id: { in: createdMsgIds } } })
-    }
-    if (createdActivityIds.length > 0) {
-      await db.agentActivity.deleteMany({ where: { id: { in: createdActivityIds } } })
-    }
-    if (createdLedgerIds.length > 0) {
-      await db.ledgerEntry.deleteMany({ where: { id: { in: createdLedgerIds } } })
-    }
+    await Promise.all([
+      db.directMessage.deleteMany({
+        where: {
+          OR: [
+            ...(createdMsgIds.length > 0 ? [{ id: { in: createdMsgIds } }] : []),
+            { relatedOrderId: { in: ['web:0938123987', 'web:0938123988', 'web:0938123989'] } },
+          ],
+        },
+      }),
+      db.agentActivity.deleteMany({
+        where: {
+          OR: [
+            ...(createdActivityIds.length > 0 ? [{ id: { in: createdActivityIds } }] : []),
+            { createdAt: { gte: suiteStartedAt }, message: { contains: 'Chị Lan Hương' } },
+            { createdAt: { gte: suiteStartedAt }, message: { contains: 'Anh Minh Quân' } },
+            { createdAt: { gte: suiteStartedAt }, message: { contains: 'Anh Minh Dự Phòng' } },
+            { targetLabel: 'BM-WEB-261128-9901' },
+          ],
+        },
+      }),
+      db.ledgerEntry.deleteMany({
+        where: {
+          OR: [
+            ...(createdLedgerIds.length > 0 ? [{ id: { in: createdLedgerIds } }] : []),
+            { title: { contains: 'annhienthach.vn' } },
+            { title: { contains: '(/store)' } },
+            {
+              action: {
+                in: [
+                  'STOREFRONT_CONFIG_UPDATED',
+                  'STOREFRONT_SHOPEE_BANNERS_SYNCED',
+                  'SETTINGS_UPDATED',
+                  'OPERATOR_REPLY',
+                  'DB_BACKUP_DOWNLOADED',
+                  'CREDENTIAL_SAVED',
+                  'CREDENTIAL_TESTED',
+                  'WEB_STOREFRONT_ORDER',
+                  'WEB_WHOLESALE_INQUIRY',
+                  'WEB_CONTACT_MESSAGE',
+                ],
+              },
+              createdAt: { gte: suiteStartedAt },
+            },
+          ],
+        },
+      }),
+    ])
     if (origWebCred) {
       await db.integrationCredential.update({
         where: { provider: 'WEBSITE' },

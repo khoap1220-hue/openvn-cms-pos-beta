@@ -4,7 +4,12 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/cms/theme-provider";
 import { ShopProfileProvider, type ShopProfileConfig } from "@/lib/shop-profile";
-import { getStorefrontConfigForCurrentCms } from "@/lib/storefront-config";
+import {
+  DEFAULT_COUNTER_DEV_ID,
+  DEFAULT_COUNTER_UTC_OFFSET,
+  getStorefrontConfigForCurrentCms,
+  sanitizeCounterDevId,
+} from "@/lib/storefront-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,37 +53,54 @@ const NEUTRAL_FALLBACK_PROFILE: ShopProfileConfig = {
   storefrontUrl: "/store",
 };
 
-async function resolveInitialShopProfileServer(): Promise<ShopProfileConfig> {
+async function resolveInitialLayoutContextServer(): Promise<{
+  profile: ShopProfileConfig;
+  counterDevId: string;
+  counterUtcOffset: number;
+}> {
+  const envCounterId = sanitizeCounterDevId(process.env.NEXT_PUBLIC_COUNTER_DEV_ID);
   try {
-    const { brandProfile } = await getStorefrontConfigForCurrentCms();
+    const { brandProfile, config } = await getStorefrontConfigForCurrentCms();
     const cleanedName =
       brandProfile.brandName && !brandProfile.brandName.includes("Ưu Đàm")
         ? brandProfile.brandName
         : brandProfile.brandName || NEUTRAL_FALLBACK_PROFILE.brandName;
+    const resolvedCounterId =
+      config.counterDevId !== undefined
+        ? sanitizeCounterDevId(config.counterDevId)
+        : envCounterId || DEFAULT_COUNTER_DEV_ID;
     return {
-      brandName: cleanedName,
-      brandShortName: brandProfile.brandShortName || NEUTRAL_FALLBACK_PROFILE.brandShortName,
-      brandBadge: brandProfile.brandBadge,
-      brandSubtitle: brandProfile.brandSubtitle || NEUTRAL_FALLBACK_PROFILE.brandSubtitle,
-      brandFooterTagline:
-        brandProfile.brandFooterTagline || NEUTRAL_FALLBACK_PROFILE.brandFooterTagline,
-      defaultWorkshopName:
-        brandProfile.defaultWorkshopName || NEUTRAL_FALLBACK_PROFILE.defaultWorkshopName,
-      workshopPresets:
-        brandProfile.workshopPresets?.length > 0
-          ? brandProfile.workshopPresets
-          : NEUTRAL_FALLBACK_PROFILE.workshopPresets,
-      defaultWarehouseLabel:
-        brandProfile.defaultWarehouseLabel || NEUTRAL_FALLBACK_PROFILE.defaultWarehouseLabel,
-      storefrontUrl: brandProfile.storefrontUrl || NEUTRAL_FALLBACK_PROFILE.storefrontUrl,
+      profile: {
+        brandName: cleanedName,
+        brandShortName: brandProfile.brandShortName || NEUTRAL_FALLBACK_PROFILE.brandShortName,
+        brandBadge: brandProfile.brandBadge,
+        brandSubtitle: brandProfile.brandSubtitle || NEUTRAL_FALLBACK_PROFILE.brandSubtitle,
+        brandFooterTagline:
+          brandProfile.brandFooterTagline || NEUTRAL_FALLBACK_PROFILE.brandFooterTagline,
+        defaultWorkshopName:
+          brandProfile.defaultWorkshopName || NEUTRAL_FALLBACK_PROFILE.defaultWorkshopName,
+        workshopPresets:
+          brandProfile.workshopPresets?.length > 0
+            ? brandProfile.workshopPresets
+            : NEUTRAL_FALLBACK_PROFILE.workshopPresets,
+        defaultWarehouseLabel:
+          brandProfile.defaultWarehouseLabel || NEUTRAL_FALLBACK_PROFILE.defaultWarehouseLabel,
+        storefrontUrl: brandProfile.storefrontUrl || NEUTRAL_FALLBACK_PROFILE.storefrontUrl,
+      },
+      counterDevId: resolvedCounterId,
+      counterUtcOffset: config.counterUtcOffset ?? DEFAULT_COUNTER_UTC_OFFSET,
     };
   } catch {
-    return NEUTRAL_FALLBACK_PROFILE;
+    return {
+      profile: NEUTRAL_FALLBACK_PROFILE,
+      counterDevId: envCounterId || DEFAULT_COUNTER_DEV_ID,
+      counterUtcOffset: DEFAULT_COUNTER_UTC_OFFSET,
+    };
   }
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const initialProfile = await resolveInitialShopProfileServer();
+  const { profile: initialProfile } = await resolveInitialLayoutContextServer();
   const appTitle = `${initialProfile.brandShortName} POS`;
   return {
     applicationName: appTitle,
@@ -120,9 +142,23 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialProfile = await resolveInitialShopProfileServer();
+  const {
+    profile: initialProfile,
+    counterDevId,
+    counterUtcOffset,
+  } = await resolveInitialLayoutContextServer();
   return (
     <html lang="vi" suppressHydrationWarning>
+      <head>
+        {counterDevId ? (
+          <script
+            src="https://cdn.counter.dev/script.js"
+            data-id={counterDevId}
+            data-utcoffset={String(counterUtcOffset)}
+            defer
+          />
+        ) : null}
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${loraSerif.variable} antialiased bg-background text-foreground`}
       >

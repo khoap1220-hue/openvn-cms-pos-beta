@@ -139,7 +139,21 @@ export interface StorefrontCmsConfig {
   contact: StorefrontContactConfig
   bankTransfer: StorefrontBankTransferConfig | null
   banners: StorefrontBannersConfig
+  counterDevId?: string
+  counterUtcOffset?: number
   updatedAt: string | null
+}
+
+export const DEFAULT_COUNTER_DEV_ID = '3b1708c7-4d79-4e25-ae15-eb63a3c45224'
+export const DEFAULT_COUNTER_UTC_OFFSET = 7
+
+const COUNTER_DEV_UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export function sanitizeCounterDevId(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  const trimmed = raw.trim()
+  return COUNTER_DEV_UUID_RE.test(trimmed) ? trimmed.toLowerCase() : ''
 }
 
 export const DEFAULT_WHOLESALE_TIERS: WholesaleTierConfig[] = [
@@ -204,6 +218,8 @@ export const DEFAULT_STOREFRONT_CONFIG: StorefrontCmsConfig = {
   },
   bankTransfer: null,
   banners: DEFAULT_STOREFRONT_BANNERS,
+  counterDevId: DEFAULT_COUNTER_DEV_ID,
+  counterUtcOffset: DEFAULT_COUNTER_UTC_OFFSET,
   updatedAt: null,
 }
 
@@ -452,6 +468,22 @@ export function normalizeStorefrontCmsConfig(
     },
     bankTransfer: sanitizeBankTransferConfig(rawInput.bankTransfer, base.bankTransfer),
     banners: sanitizeStorefrontBanners(rawInput.banners, base.banners),
+    counterDevId:
+      rawInput.counterDevId === ''
+        ? ''
+        : sanitizeCounterDevId(rawInput.counterDevId) ||
+          (rawDomain && rawDomain !== 'bomocdecor.vn' && !rawDomain.endsWith('.bomocdecor.vn')
+            ? sanitizeCounterDevId(process.env.NEXT_PUBLIC_COUNTER_DEV_ID)
+            : sanitizeCounterDevId(process.env.NEXT_PUBLIC_COUNTER_DEV_ID) ||
+              base.counterDevId ||
+              DEFAULT_COUNTER_DEV_ID),
+    counterUtcOffset: clampNum(
+      rawInput.counterUtcOffset,
+      base.counterUtcOffset ?? DEFAULT_COUNTER_UTC_OFFSET,
+      -12,
+      14,
+      true
+    ),
     updatedAt: typeof rawInput.updatedAt === 'string' ? rawInput.updatedAt : base.updatedAt,
   }
 }

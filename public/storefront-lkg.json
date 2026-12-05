@@ -2,7 +2,7 @@
   "ok": true,
   "storefrontClosed": false,
   "cmsInstanceId": "cms_69966b123b91",
-  "generatedAt": "2026-12-05T05:01:14.118Z",
+  "generatedAt": "2026-12-05T10:45:19.873Z",
   "brand": {
     "brandName": "Bơ Mộc Decor",
     "brandShortName": "BƠ MỘC",
@@ -197,7 +197,9 @@
       "sourceShopUsername": "bomocdecor",
       "sourceDraftId": "13977721:32368686",
       "syncedAt": "2026-11-27T08:13:53.487Z"
-    }
+    },
+    "counterDevId": "3b1708c7-4d79-4e25-ae15-eb63a3c45224",
+    "counterUtcOffset": 7
   },
   "bankTransfer": null,
   "categories": [

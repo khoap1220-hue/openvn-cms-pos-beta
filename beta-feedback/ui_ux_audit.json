@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-05T05:03:46Z",
+  "updated_at": "2026-12-05T10:49:31Z",
   "agent": {
     "contract_id": "CONTRACT-UIUX-PRO-WORKSPAC-15VIEWS",
     "agent_id": "UIUX-AGENT-PRO",
@@ -13,8 +13,8 @@
       "design-system"
     ],
     "status": "SIGNED_AND_ENFORCED",
-    "digital_signature_hmac_sha256": "SIG-UIUX-AGENT-PRO-445425E78EAEC8698998",
-    "signed_at": "2026-12-05T05:03:46Z",
+    "digital_signature_hmac_sha256": "SIG-UIUX-AGENT-PRO-49EAC532A07FF02A0A67",
+    "signed_at": "2026-12-05T10:49:31Z",
     "pre_fix_acceptance": {
       "status": "PRE_FIX_BASELINE_LOCKED",
       "screens_inspected": 15,
