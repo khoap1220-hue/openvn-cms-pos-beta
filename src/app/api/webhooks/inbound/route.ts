@@ -4118,7 +4118,34 @@ export async function POST(req: NextRequest) {
         })
         requeuedCount = rq.count
       } else {
-        await markVaultSessionExpiredInMeta(d.reason || 'Phiên Cookie Shopee đã hết hạn')
+        const [vaultMetaBefore, latestSessionLedger] = await Promise.all([
+          readShopeeSessionVaultMetadata(),
+          db.ledgerEntry.findFirst({
+            where: {
+              scope: 'CHANNEL',
+              action: { in: ['SHOPEE_SESSION_LOST', 'SHOPEE_SESSION_RESTORED'] },
+            },
+            orderBy: { createdAt: 'desc' },
+            select: { action: true },
+          }),
+        ])
+        const transitionedToExpired = await markVaultSessionExpiredInMeta(
+          d.reason || 'Phiên Cookie Shopee đã hết hạn'
+        )
+        // Chống ghi trùng lặp SHOPEE_SESSION_LOST mỗi lần container Cloud Render ngủ đông rồi thức dậy
+        if (
+          !transitionedToExpired &&
+          !vaultMetaBefore.verifiedLive &&
+          latestSessionLedger?.action === 'SHOPEE_SESSION_LOST'
+        ) {
+          invalidateApiCache('channels:async-queue')
+          return NextResponse.json({
+            ok: true,
+            alertType,
+            requeuedCount: 0,
+            deduplicated: true,
+          })
+        }
       }
 
       await logLedger({

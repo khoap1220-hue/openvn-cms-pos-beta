@@ -567,6 +567,8 @@ export async function OPTIONS(req: NextRequest) {
   })
 }
 
+export async function GET(): Promise<NextResponse>
+export async function GET(req: NextRequest): Promise<NextResponse>
 export async function GET(req?: NextRequest) {
   const payload = await buildCombinedStatusPayload()
   return NextResponse.json(payload, {

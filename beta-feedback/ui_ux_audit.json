@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-11-24T11:39:45Z",
+  "updated_at": "2026-12-05T01:52:24Z",
   "agent": {
     "contract_id": "CONTRACT-UIUX-PRO-WORKSPAC-15VIEWS",
     "agent_id": "UIUX-AGENT-PRO",
@@ -13,8 +13,8 @@
       "design-system"
     ],
     "status": "SIGNED_AND_ENFORCED",
-    "digital_signature_hmac_sha256": "SIG-UIUX-AGENT-PRO-DDA0878F3209C2D41F6C",
-    "signed_at": "2026-11-24T11:39:45Z",
+    "digital_signature_hmac_sha256": "SIG-UIUX-AGENT-PRO-98C99C585FD6CA2EA458",
+    "signed_at": "2026-12-05T01:52:24Z",
     "pre_fix_acceptance": {
       "status": "PRE_FIX_BASELINE_LOCKED",
       "screens_inspected": 15,
@@ -105,7 +105,7 @@
     {
       "view_key": "dashboard",
       "tsx_file": "src/components/cms/views/dashboard-view.tsx",
-      "sha256_before": "3c6e82790cafe448",
+      "sha256_before": "1eee3bf2d755895b",
       "metrics": {
         "cards": 7,
         "tables": 0,
@@ -136,14 +136,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/dashboard/route.ts",
-      "backend_sha256_before": "12b2f4f02200ff91",
-      "backend_sha256_after": "12b2f4f02200ff91",
+      "backend_sha256_before": "90567ef690741860",
+      "backend_sha256_after": "90567ef690741860",
       "api_invariant_verified": true
     },
     {
       "view_key": "orders",
       "tsx_file": "src/components/cms/views/orders-view.tsx",
-      "sha256_before": "bd5bb4e152105b66",
+      "sha256_before": "da3439a08ad56967",
       "metrics": {
         "cards": 1,
         "tables": 3,
@@ -176,14 +176,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/orders/route.ts",
-      "backend_sha256_before": "52aef42bb0621b1c",
-      "backend_sha256_after": "52aef42bb0621b1c",
+      "backend_sha256_before": "87e01489ad46ddb3",
+      "backend_sha256_after": "87e01489ad46ddb3",
       "api_invariant_verified": true
     },
     {
       "view_key": "products",
       "tsx_file": "src/components/cms/views/products-view.tsx",
-      "sha256_before": "33f241739ed1f248",
+      "sha256_before": "60d6a2d1e54c997b",
       "metrics": {
         "cards": 0,
         "tables": 4,
@@ -216,14 +216,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/products/route.ts",
-      "backend_sha256_before": "8e42037fbe19d4ba",
-      "backend_sha256_after": "8e42037fbe19d4ba",
+      "backend_sha256_before": "651334d560a02099",
+      "backend_sha256_after": "651334d560a02099",
       "api_invariant_verified": true
     },
     {
       "view_key": "inventory",
       "tsx_file": "src/components/cms/views/inventory-view.tsx",
-      "sha256_before": "5bf876e78386e23c",
+      "sha256_before": "184672cc311eb560",
       "metrics": {
         "cards": 11,
         "tables": 4,
@@ -256,14 +256,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/inventory/route.ts",
-      "backend_sha256_before": "291fed4363889b7e",
-      "backend_sha256_after": "291fed4363889b7e",
+      "backend_sha256_before": "a89dd82bc620f35c",
+      "backend_sha256_after": "a89dd82bc620f35c",
       "api_invariant_verified": true
     },
     {
       "view_key": "bom",
       "tsx_file": "src/components/cms/views/bom-view.tsx",
-      "sha256_before": "b4d7a7c9c06a4679",
+      "sha256_before": "400778dab6392cf7",
       "metrics": {
         "cards": 3,
         "tables": 2,
@@ -296,14 +296,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/bom/route.ts",
-      "backend_sha256_before": "505db8bbb51e93b4",
-      "backend_sha256_after": "505db8bbb51e93b4",
+      "backend_sha256_before": "9a9ec38ebfb9f926",
+      "backend_sha256_after": "9a9ec38ebfb9f926",
       "api_invariant_verified": true
     },
     {
       "view_key": "pos",
       "tsx_file": "src/components/cms/views/pos-view.tsx",
-      "sha256_before": "38004e57553ea34b",
+      "sha256_before": "770a4e93defe4262",
       "metrics": {
         "cards": 3,
         "tables": 0,
@@ -336,14 +336,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/orders/route.ts",
-      "backend_sha256_before": "52aef42bb0621b1c",
-      "backend_sha256_after": "52aef42bb0621b1c",
+      "backend_sha256_before": "87e01489ad46ddb3",
+      "backend_sha256_after": "87e01489ad46ddb3",
       "api_invariant_verified": true
     },
     {
       "view_key": "purchase",
       "tsx_file": "src/components/cms/views/purchase-view.tsx",
-      "sha256_before": "cbc25e31997051e9",
+      "sha256_before": "64111416c0a8620a",
       "metrics": {
         "cards": 1,
         "tables": 3,
@@ -376,14 +376,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/purchase-invoices/route.ts",
-      "backend_sha256_before": "f52e56386f86fde1",
-      "backend_sha256_after": "f52e56386f86fde1",
+      "backend_sha256_before": "a9c9ff71b4f4c929",
+      "backend_sha256_after": "a9c9ff71b4f4c929",
       "api_invariant_verified": true
     },
     {
       "view_key": "sales",
       "tsx_file": "src/components/cms/views/sales-view.tsx",
-      "sha256_before": "f57083df21731b35",
+      "sha256_before": "7b1a6a1a3ee98cf5",
       "metrics": {
         "cards": 1,
         "tables": 2,
@@ -416,14 +416,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/orders/route.ts",
-      "backend_sha256_before": "52aef42bb0621b1c",
-      "backend_sha256_after": "52aef42bb0621b1c",
+      "backend_sha256_before": "87e01489ad46ddb3",
+      "backend_sha256_after": "87e01489ad46ddb3",
       "api_invariant_verified": true
     },
     {
       "view_key": "shipments",
       "tsx_file": "src/components/cms/views/shipments-view.tsx",
-      "sha256_before": "ae919a830e93af7a",
+      "sha256_before": "f72d41a369bbf2bd",
       "metrics": {
         "cards": 1,
         "tables": 1,
@@ -456,14 +456,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/shipments/route.ts",
-      "backend_sha256_before": "a9a1efd8d05db7f5",
-      "backend_sha256_after": "a9a1efd8d05db7f5",
+      "backend_sha256_before": "971e438462c3f733",
+      "backend_sha256_after": "971e438462c3f733",
       "api_invariant_verified": true
     },
     {
       "view_key": "partners",
       "tsx_file": "src/components/cms/views/partners-view.tsx",
-      "sha256_before": "8befe4ae011696d3",
+      "sha256_before": "db4d8039290d9dce",
       "metrics": {
         "cards": 1,
         "tables": 1,
@@ -496,14 +496,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/partners/route.ts",
-      "backend_sha256_before": "47531c8ffd05de99",
-      "backend_sha256_after": "47531c8ffd05de99",
+      "backend_sha256_before": "cde0d2ad98876a53",
+      "backend_sha256_after": "cde0d2ad98876a53",
       "api_invariant_verified": true
     },
     {
       "view_key": "campaigns",
       "tsx_file": "src/components/cms/views/campaigns-view.tsx",
-      "sha256_before": "5a3f028267eab664",
+      "sha256_before": "adac4a7db73829b5",
       "metrics": {
         "cards": 1,
         "tables": 1,
@@ -538,14 +538,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/campaigns/route.ts",
-      "backend_sha256_before": "fc6a98925ea844ea",
-      "backend_sha256_after": "fc6a98925ea844ea",
+      "backend_sha256_before": "a5323235a518d7c0",
+      "backend_sha256_after": "a5323235a518d7c0",
       "api_invariant_verified": true
     },
     {
       "view_key": "reports",
       "tsx_file": "src/components/cms/views/reports-view.tsx",
-      "sha256_before": "3d233aa3608d2243",
+      "sha256_before": "6b8c25c60ea5b9d9",
       "metrics": {
         "cards": 5,
         "tables": 2,
@@ -578,14 +578,14 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/reports/route.ts",
-      "backend_sha256_before": "b867c588047358a8",
-      "backend_sha256_after": "b867c588047358a8",
+      "backend_sha256_before": "cfc6e4bd39e23a5f",
+      "backend_sha256_after": "cfc6e4bd39e23a5f",
       "api_invariant_verified": true
     },
     {
       "view_key": "ledger",
       "tsx_file": "src/components/cms/views/ledger-view.tsx",
-      "sha256_before": "af361b4a5536d516",
+      "sha256_before": "a1028e179a11120f",
       "metrics": {
         "cards": 2,
         "tables": 3,
@@ -627,7 +627,7 @@
     {
       "view_key": "iam",
       "tsx_file": "src/components/cms/views/iam-view.tsx",
-      "sha256_before": "7c2c81b171bd7b63",
+      "sha256_before": "9a8134a9fe6d775a",
       "metrics": {
         "cards": 8,
         "tables": 4,
@@ -667,7 +667,7 @@
     {
       "view_key": "system",
       "tsx_file": "src/components/cms/views/system-view.tsx",
-      "sha256_before": "8acf68c79302fc92",
+      "sha256_before": "d2e4721fb78557a8",
       "metrics": {
         "cards": 9,
         "tables": 1,
@@ -702,8 +702,8 @@
         "G5_QA_Verified": "PASS"
       },
       "backend_api": "src/app/api/settings/route.ts",
-      "backend_sha256_before": "99492921b36f92eb",
-      "backend_sha256_after": "99492921b36f92eb",
+      "backend_sha256_before": "490a5dcf729a8212",
+      "backend_sha256_after": "490a5dcf729a8212",
       "api_invariant_verified": true
     }
   ]

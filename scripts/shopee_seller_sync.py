@@ -39,6 +39,21 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
+def _ensure_loopback_no_proxy():
+    """Đảm bảo giao tiếp IPC nội bộ (127.0.0.1 / localhost) không bị đẩy nhầm qua HTTP_PROXY trên Windows."""
+    for env_key in ("NO_PROXY", "no_proxy"):
+        raw = os.environ.get(env_key, "")
+        tokens = [t.strip() for t in raw.split(",") if t.strip()]
+        changed = False
+        for host in ("127.0.0.1", "localhost", "::1"):
+            if host not in tokens:
+                tokens.append(host)
+                changed = True
+        if changed:
+            os.environ[env_key] = ",".join(tokens)
+
+_ensure_loopback_no_proxy()
+
 try:
     import websockets
     HAS_WEBSOCKETS = True
@@ -180,6 +195,7 @@ GLOBAL_STATE = {
     "vaultVersion": 0,
     "vaultUpdatedAtMs": 0,
     "lastCheckedVaultUpdatedAtMs": 0,
+    "vaultVerifiedLive": None,
     "justHydratedFromVault": False,
     "cmsBridgeOnline": False,
     "lastAlertedLost": False,
@@ -3060,17 +3076,21 @@ def sync_vault_and_lease(action="ACQUIRE_OR_RENEW", ttl_ms=None, timeout=8):
         GLOBAL_STATE["standbyYieldedToLocal"] = not lease_granted and action != "RELEASE"
         GLOBAL_STATE["justHydratedFromVault"] = False
 
+        if vault.get("hasSession"):
+            GLOBAL_STATE["vaultVerifiedLive"] = bool(vault.get("verifiedLive"))
+
         if vault.get("hasSession") and isinstance(vault.get("cookies"), dict) and vault["cookies"]:
             vault_ms = int(vault.get("updatedAtMs") or 0)
             curr_ms = int(GLOBAL_STATE.get("vaultUpdatedAtMs") or 0)
             last_checked_ms = int(GLOBAL_STATE.get("lastCheckedVaultUpdatedAtMs") or 0)
             has_local_cookies = bool(GLOBAL_STATE.get("cookies"))
             curr_alive = bool(GLOBAL_STATE.get("alive"))
+            vault_is_live = bool(vault.get("verifiedLive"))
 
             is_newer_vault = vault_ms > curr_ms
             is_unchecked_live_vault = (
                 (not curr_alive)
-                and bool(vault.get("verifiedLive"))
+                and vault_is_live
                 and (vault_ms > last_checked_ms)
             )
 
@@ -3083,7 +3103,9 @@ def sync_vault_and_lease(action="ACQUIRE_OR_RENEW", ttl_ms=None, timeout=8):
                 GLOBAL_STATE["csrf_token"] = v_csrf
                 GLOBAL_STATE["vaultUpdatedAtMs"] = vault_ms
                 GLOBAL_STATE["vaultVersion"] = int(vault.get("version") or 1)
-                GLOBAL_STATE["justHydratedFromVault"] = True
+                GLOBAL_STATE["justHydratedFromVault"] = vault_is_live
+                if not vault_is_live:
+                    GLOBAL_STATE["lastCheckedVaultUpdatedAtMs"] = vault_ms
                 if vault.get("shopId"):
                     GLOBAL_STATE["shopId"] = str(vault["shopId"])
                 if vault.get("username"):
@@ -3218,6 +3240,12 @@ def run_loop(interval_sec=20):
     if not lease_granted:
         holder_lbl = ((init_lease_resp or {}).get("lease") or {}).get("holderLabel") or "LOCAL_VN"
         print(f"[STANDBY CLOUD] {holder_lbl} đang hoạt động -> Trạm {NODE_ROLE} trực chiến thụ động (0 xung đột phiên).")
+    elif NODE_ROLE == "CLOUD_RENDER" and GLOBAL_STATE.get("vaultVerifiedLive") is False and not INITIAL_COOKIE_STR:
+        with GLOBAL_STATE["lock"]:
+            GLOBAL_STATE["alive"] = False
+            GLOBAL_STATE["lastAlertedLost"] = True
+            GLOBAL_STATE["lastAlertReason"] = "Phiên Cookie trong Kho Mã Hóa đã hết hạn — chờ nạp phiên mới"
+        print("[VAULT EXPIRED STANDBY] Phiên trong Kho Mã Hóa đã hết hạn từ trước -> Chờ nạp Cookie mới (0 gọi lặp Shopee / 0 spam cảnh báo).")
     else:
         alive, shopid, uname = keep_alive_ping(cookies, spc_cds, csrf_token)
         if not alive and NODE_ROLE == "LOCAL_VN":
@@ -3368,52 +3396,67 @@ def run_loop(interval_sec=20):
             if not just_restored_session and time.time() - last_ping > ping_interval:
                 with GLOBAL_STATE["lock"]:
                     was_lost_before_ping = (not bool(GLOBAL_STATE.get("alive"))) or bool(GLOBAL_STATE.get("lastAlertedLost"))
-                p_alive, sid, un = keep_alive_ping(curr_cookies, curr_spc_cds, curr_csrf)
-                recovered_in_ping = False
-                if not p_alive:
-                    if try_cdp_recovery():
-                        recovered_in_ping = True
-                        curr_cookies, curr_spc_cds, curr_csrf = load_session()
-                        p_alive, sid, un = keep_alive_ping(curr_cookies, curr_spc_cds, curr_csrf)
-                if p_alive:
-                    was_lost = False
-                    with GLOBAL_STATE["lock"]:
-                        was_lost = (
-                            was_lost_before_ping
-                            or recovered_in_ping
-                            or not bool(GLOBAL_STATE.get("alive"))
-                            or bool(GLOBAL_STATE.get("lastAlertedLost"))
+                    skip_dead_cloud_ping = (
+                        not curr_alive
+                        and NODE_ROLE == "CLOUD_RENDER"
+                        and (
+                            GLOBAL_STATE.get("vaultVerifiedLive") is False
+                            or hydrated_vault_ms <= int(GLOBAL_STATE.get("lastCheckedVaultUpdatedAtMs") or 0)
                         )
-                        GLOBAL_STATE["alive"] = True
-                        GLOBAL_STATE["cookies"] = curr_cookies
-                        GLOBAL_STATE["spc_cds"] = curr_spc_cds
-                        GLOBAL_STATE["csrf_token"] = curr_csrf
-                        GLOBAL_STATE["lastAlertedLost"] = False
-                        GLOBAL_STATE["lastAlertReason"] = ""
-                        if sid:
-                            GLOBAL_STATE["shopId"] = str(sid)
-                            shopid = str(sid)
-                        if un:
-                            GLOBAL_STATE["username"] = str(un)
-                            uname = str(un)
-                    curr_alive = True
-                    print(f"[{time.strftime('%H:%M:%S')}] [HEARTBEAT] Đã gia hạn / khôi phục phiên trượt Shopee thành công.")
-                    if was_lost:
-                        just_restored_session = True
-                        requeue_dlq_to_inbound()
-                        notify_session_alert("SESSION_RESTORED", "Đã tự động khôi phục phiên Cookie Shopee.")
+                    )
+                if skip_dead_cloud_ping:
+                    last_ping = time.time()
                 else:
-                    should_alert = False
-                    with GLOBAL_STATE["lock"]:
-                        GLOBAL_STATE["alive"] = False
-                        if not GLOBAL_STATE.get("lastAlertedLost"):
-                            GLOBAL_STATE["lastAlertedLost"] = True
-                            GLOBAL_STATE["lastAlertReason"] = "Phiên Cookie Shopee vừa hết hạn trong ca trực"
-                            should_alert = True
-                    curr_alive = False
-                    if should_alert:
-                        notify_session_alert("SESSION_LOST", "Phiên Cookie Shopee vừa hết hạn — các thay đổi từ CMS đang được xếp hàng bất đồng bộ.")
-                last_ping = time.time()
+                    p_alive, sid, un = keep_alive_ping(curr_cookies, curr_spc_cds, curr_csrf)
+                    recovered_in_ping = False
+                    if not p_alive:
+                        if try_cdp_recovery():
+                            recovered_in_ping = True
+                            curr_cookies, curr_spc_cds, curr_csrf = load_session()
+                            p_alive, sid, un = keep_alive_ping(curr_cookies, curr_spc_cds, curr_csrf)
+                    if p_alive:
+                        was_lost = False
+                        with GLOBAL_STATE["lock"]:
+                            was_lost = (
+                                was_lost_before_ping
+                                or recovered_in_ping
+                                or not bool(GLOBAL_STATE.get("alive"))
+                                or bool(GLOBAL_STATE.get("lastAlertedLost"))
+                            )
+                            GLOBAL_STATE["alive"] = True
+                            GLOBAL_STATE["cookies"] = curr_cookies
+                            GLOBAL_STATE["spc_cds"] = curr_spc_cds
+                            GLOBAL_STATE["csrf_token"] = curr_csrf
+                            GLOBAL_STATE["lastAlertedLost"] = False
+                            GLOBAL_STATE["lastAlertReason"] = ""
+                            if sid:
+                                GLOBAL_STATE["shopId"] = str(sid)
+                                shopid = str(sid)
+                            if un:
+                                GLOBAL_STATE["username"] = str(un)
+                                uname = str(un)
+                        curr_alive = True
+                        print(f"[{time.strftime('%H:%M:%S')}] [HEARTBEAT] Đã gia hạn / khôi phục phiên trượt Shopee thành công.")
+                        if was_lost:
+                            just_restored_session = True
+                            requeue_dlq_to_inbound()
+                            notify_session_alert("SESSION_RESTORED", "Đã tự động khôi phục phiên Cookie Shopee.")
+                    else:
+                        should_alert = False
+                        with GLOBAL_STATE["lock"]:
+                            GLOBAL_STATE["alive"] = False
+                            GLOBAL_STATE["lastCheckedVaultUpdatedAtMs"] = max(
+                                int(GLOBAL_STATE.get("lastCheckedVaultUpdatedAtMs") or 0),
+                                hydrated_vault_ms,
+                            )
+                            if not GLOBAL_STATE.get("lastAlertedLost"):
+                                GLOBAL_STATE["lastAlertedLost"] = True
+                                GLOBAL_STATE["lastAlertReason"] = "Phiên Cookie Shopee vừa hết hạn trong ca trực"
+                                should_alert = True
+                        curr_alive = False
+                        if should_alert:
+                            notify_session_alert("SESSION_LOST", "Phiên Cookie Shopee vừa hết hạn — các thay đổi từ CMS đang được xếp hàng bất đồng bộ.")
+                    last_ping = time.time()
 
             with PIPELINE_LOCK:
                 if just_restored_session and curr_alive:

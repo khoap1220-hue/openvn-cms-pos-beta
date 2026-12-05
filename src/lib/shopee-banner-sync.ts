@@ -682,6 +682,8 @@ async function fetchSellerCenterJson<T>(
 
 export async function syncShopeeBannersForCurrentCms(): Promise<{
   ok: boolean
+  cachedFallback?: boolean
+  warning?: string
   config: StorefrontCmsConfig
   banners: StorefrontBannersConfig
   summary: {
@@ -696,10 +698,60 @@ export async function syncShopeeBannersForCurrentCms(): Promise<{
   }
 }> {
   const current = await getStorefrontConfigForCurrentCms()
+  const existingBanners = current.config.banners
+  const hasExistingLkgBanners = Boolean(
+    existingBanners &&
+      (existingBanners.coverBannerUrl ||
+        existingBanners.carouselBanners.length > 0 ||
+        existingBanners.collectionBanners.length > 0)
+  )
+  const buildLkgFallbackResult = (
+    fallbackShopId: string,
+    fallbackUsername: string,
+    warnMsg: string
+  ) => {
+    const effShopUsername =
+      existingBanners.sourceShopUsername ||
+      (fallbackUsername && fallbackUsername !== 'thaimy1605'
+        ? fallbackUsername
+        : fallbackShopId === '197195817'
+          ? 'bomocdecor'
+          : fallbackUsername || 'bomocdecor')
+    const hotspotCount = existingBanners.spotlightBanners.reduce(
+      (sum, sb) => sum + sb.hotspots.length,
+      0
+    )
+    return {
+      ok: true,
+      cachedFallback: true,
+      warning: warnMsg,
+      config: current.config,
+      banners: existingBanners,
+      summary: {
+        shopId:
+          existingBanners.sourceShopId || fallbackShopId || current.shopeeShopId || '197195817',
+        shopUsername: effShopUsername,
+        hasLogo: Boolean(existingBanners.shopLogoUrl),
+        hasCover: Boolean(existingBanners.coverBannerUrl),
+        carouselCount: existingBanners.carouselBanners.length,
+        spotlightCount: existingBanners.spotlightBanners.length,
+        hotspotCount,
+        collectionCount: existingBanners.collectionBanners.length,
+      },
+    }
+  }
+
   const session = await readDecryptedShopeeSessionFromVault(
     current.shopeeShopId || undefined
   )
   if (!session || Object.keys(session.cookies).length === 0) {
+    if (hasExistingLkgBanners) {
+      return buildLkgFallbackResult(
+        current.shopeeShopId || '197195817',
+        'bomocdecor',
+        'Chưa có phiên Cookie Shopee trực tuyến — hệ thống đang bảo toàn bộ Banner chuẩn gần nhất (LKG).'
+      )
+    }
     throw new Error(
       'Chưa tìm thấy phiên đăng nhập Shopee hợp lệ trong Kho Phiên (Vault) của CMS này. Vui lòng kết nối tài khoản Shopee trước khi đồng bộ Banner.'
     )
@@ -792,6 +844,13 @@ export async function syncShopeeBannersForCurrentCms(): Promise<{
     mobDraftRes.status !== 200 &&
     collectionRes.status !== 200
   if (allAuthFailed) {
+    if (hasExistingLkgBanners) {
+      return buildLkgFallbackResult(
+        session.shopId,
+        session.username,
+        `Phiên Cookie Shopee đã hết hạn (HTTP ${pcDraftRes.status || profileRes.status}) — hệ thống đang giữ nguyên bộ Banner chuẩn gần nhất (LKG) mà không làm mất giao diện Cửa hàng.`
+      )
+    }
     throw new Error(
       `Không thể truy vấn dữ liệu Trang trí Shop từ Shopee Kênh Người Bán (HTTP ${pcDraftRes.status || profileRes.status}). Vui lòng làm mới phiên Shopee và thử lại.`
     )

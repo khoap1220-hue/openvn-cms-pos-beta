@@ -205,6 +205,7 @@ async function buildAsyncQueueSnapshot() {
   }
 
   const items: AsyncQueueItem[] = []
+  const linkedModelKeys = new Set<string>()
 
   for (const p of activeProducts) {
     let attrs: Record<string, unknown> = {}
@@ -221,6 +222,9 @@ async function buildAsyncQueueSnapshot() {
     const shopeeModelName = String(attrs.shopeeModelName || attrs.modelName || '').trim()
     const ledgerState = latestOutboxByProduct.get(p.id)
     const isLinked = Boolean(shopeeItemId && shopeeItemId !== '0')
+    if (isLinked) {
+      linkedModelKeys.add(`${shopeeItemId}_${shopeeModelId}`)
+    }
 
     if (!isLinked && !ledgerState) continue
 
@@ -385,7 +389,10 @@ async function buildAsyncQueueSnapshot() {
   const deadLetterCount = Math.max(itemDeadLetterCount, daemonDlqCount)
   const brokenLinkCount = items.filter((i) => i.status === 'BROKEN_LINK').length
   const inboundSpoolPending = Number(daemon?.asyncQueue?.inboundPending ?? 0)
-  const unlinkedMarketplaceCount = unlinkedModelKeys.size
+  let unlinkedMarketplaceCount = 0
+  for (const key of unlinkedModelKeys) {
+    if (!linkedModelKeys.has(key)) unlinkedMarketplaceCount++
+  }
 
   const alerts: AsyncChannelAlert[] = []
 
@@ -454,6 +461,8 @@ async function buildAsyncQueueSnapshot() {
   }
 }
 
+export async function GET(): Promise<NextResponse>
+export async function GET(req: NextRequest): Promise<NextResponse>
 export async function GET(req?: NextRequest) {
   const corsHeaders = buildAsyncQueueCorsHeaders(req)
   try {

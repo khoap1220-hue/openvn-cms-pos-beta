@@ -1160,6 +1160,81 @@ print("ZR05_PYTHON_GUARDS_OK")
       'ZR-13D',
       'Khi đăng bán lại cùng SKU trên Shopee sau này, hệ thống tự động nối lại liên kết & bật ACTIVE kênh Shopee'
     )
+
+    // =========================================================================
+    // ZR-14: Chống spam trùng lặp SHOPEE_SESSION_LOST & bảo toàn vault.updatedAtMs khi Cloud thức dậy
+    // =========================================================================
+    console.log('\n--- [ZR-14] Chống trùng lặp SHOPEE_SESSION_LOST & bảo toàn mốc thời gian Vault ---')
+    const vaultBeforeAlert = await db.integrationCredential.findUnique({ where: { provider: 'SHOPEE' } })
+    const rawVaultCfgBefore = vaultBeforeAlert?.config ? JSON.parse(vaultBeforeAlert.config) : {}
+    const vaultMsBefore = Number(rawVaultCfgBefore?.__vault_v1?.updatedAtMs || 0)
+
+    const sessionLostBeforeCount = await db.ledgerEntry.count({
+      where: { scope: 'CHANNEL', action: 'SHOPEE_SESSION_LOST' },
+    })
+
+    // Lần 1 (hoặc khi Vault đã expired sẵn): nếu Vault đang verifiedLive=false và bản ghi cuối là SHOPEE_SESSION_LOST -> deduplicated=true
+    const alertRes1 = await callInbound({
+      event: 'INBOUND_SHOPEE_SESSION_ALERT',
+      data: {
+        alertType: 'SESSION_LOST',
+        shopId: '197195817',
+        username: 'thaimy1605',
+        reason: `[${tag}] Kiểm thử container thức dậy lần 1`,
+      },
+    })
+    const alertJson1 = alertRes1.json
+
+    // Gọi lặp lần 2 liên tiếp (mô phỏng Render ngủ đông rồi thức dậy lại khi chưa nạp Cookie mới)
+    const alertRes2 = await callInbound({
+      event: 'INBOUND_SHOPEE_SESSION_ALERT',
+      data: {
+        alertType: 'SESSION_LOST',
+        shopId: '197195817',
+        username: 'thaimy1605',
+        reason: `[${tag}] Kiểm thử container thức dậy lần 2`,
+      },
+    })
+    const alertJson2 = alertRes2.json
+
+    const sessionLostAfterCount = await db.ledgerEntry.count({
+      where: { scope: 'CHANNEL', action: 'SHOPEE_SESSION_LOST' },
+    })
+    const vaultAfterAlert = await db.integrationCredential.findUnique({ where: { provider: 'SHOPEE' } })
+    const rawVaultCfgAfter = vaultAfterAlert?.config ? JSON.parse(vaultAfterAlert.config) : {}
+    const vaultMsAfter = Number(rawVaultCfgAfter?.__vault_v1?.updatedAtMs || 0)
+
+    assert(
+      alertRes1.ok &&
+        alertRes2.ok &&
+        alertJson2.deduplicated === true &&
+        sessionLostAfterCount - sessionLostBeforeCount <= 1,
+      'ZR-14A',
+      `Chặn đứng spam lặp SHOPEE_SESSION_LOST khi container thức dậy (deduplicated=${String(alertJson2.deduplicated)}, delta=${sessionLostAfterCount - sessionLostBeforeCount})`
+    )
+    assert(
+      vaultMsAfter === vaultMsBefore,
+      'ZR-14B',
+      `Bảo toàn nguyên vẹn mốc vault.updatedAtMs (${vaultMsAfter}) khi đánh dấu hết hạn phiên để không kích hoạt hydrate giả`
+    )
+
+    // Dọn nếu alertRes1 vừa ghi 1 dòng mang tag kiểm thử
+    if (alertJson1.deduplicated !== true) {
+      await db.ledgerEntry.deleteMany({
+        where: {
+          scope: 'CHANNEL',
+          action: 'SHOPEE_SESSION_LOST',
+          detail: { contains: tag },
+        },
+      })
+    }
+    // Khôi phục lại cấu hình IntegrationCredential trước test (giữ nguyên lastError gốc của ca trực thật)
+    if (vaultBeforeAlert?.config && vaultAfterAlert?.config !== vaultBeforeAlert.config) {
+      await db.integrationCredential.update({
+        where: { provider: 'SHOPEE' },
+        data: { config: vaultBeforeAlert.config },
+      })
+    }
   } finally {
     await new Promise((r) => setTimeout(r, 350))
     await cleanupSyntheticTestArtifacts(tag)

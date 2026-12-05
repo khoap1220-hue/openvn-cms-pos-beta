@@ -674,27 +674,43 @@ export async function saveEncryptedShopeeSessionToVault(input: {
   })
 }
 
-export async function markVaultSessionExpiredInMeta(reason?: string | null): Promise<void> {
+export async function markVaultSessionExpiredInMeta(reason?: string | null): Promise<boolean> {
   try {
-    await mutateShopeeCredentialConfigAtomic((currentCfg, nowMs) => {
+    return await mutateShopeeCredentialConfigAtomic<boolean>((currentCfg) => {
       const prevVault = currentCfg.__vault_v1 as EncryptedVaultEnvelopeV1 | undefined
       if (!prevVault || typeof prevVault !== 'object') {
-        return { patch: {}, result: undefined }
+        return { patch: {}, result: false }
+      }
+      const nextReason = reason ? String(reason).slice(0, 240) : 'Phiên Cookie Shopee đã hết hạn'
+      // Nếu phiên trong Vault đã được đánh dấu hết hạn từ trước: giữ nguyên updatedAt/updatedAtMs của lần nạp Cookie gốc
+      // và bỏ qua lệnh ghi SQL thừa để tránh làm trạm đồng bộ lầm tưởng vừa có phiên mới được tải lên.
+      if (prevVault.verifiedLive === false) {
+        if (prevVault.lastError === nextReason) {
+          return { patch: {}, result: false }
+        }
+        return {
+          patch: {
+            __vault_v1: {
+              ...prevVault,
+              verifiedLive: false,
+              lastError: nextReason,
+            },
+          },
+          result: false,
+        }
       }
       const nextVault: EncryptedVaultEnvelopeV1 = {
         ...prevVault,
         verifiedLive: false,
-        lastError: reason ? String(reason).slice(0, 240) : 'Phiên Cookie Shopee đã hết hạn',
-        updatedAt: new Date(nowMs).toISOString(),
-        updatedAtMs: nowMs,
+        lastError: nextReason,
       }
       return {
         patch: { __vault_v1: nextVault },
-        result: undefined,
+        result: true,
       }
     })
   } catch {
-    // Non-fatal
+    return false
   }
 }
 

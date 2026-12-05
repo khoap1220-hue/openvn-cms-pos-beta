@@ -36,8 +36,14 @@ export async function GET(req: NextRequest) {
 
   if (probeDb) {
     try {
-      // Nhịp tim siêu nhẹ (< 100 bytes) chống Supabase Free tự động Pause sau 7 ngày không hoạt động
-      await db.$queryRawUnsafe('SELECT 1 AS alive')
+      // Nhịp tim siêu nhẹ (< 100 bytes) chống Supabase Free tự động Pause sau 7 ngày không hoạt động,
+      // giới hạn tối đa 4.5s để health probe không bao giờ treo lâu khi pooler thức dậy lạnh.
+      await Promise.race([
+        db.$queryRawUnsafe('SELECT 1 AS alive'),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('DB_HEALTH_PROBE_TIMEOUT')), 4500)
+        ),
+      ])
       dbReachable = true
       const statusBefore = getContinuityShieldStatus()
       if (statusBefore.pendingFailoverCount > 0) {

@@ -6,7 +6,7 @@
 > 3. **Chặng 3 (Tự Fix CSS Động Theo Từng Báo Cáo & Hot-Reload)**: Tự động tổng hợp rule CSS riêng `/* [Auto-Fix Feedback #ID] */` khắc phục triệu chứng vừa báo, ghi vào `src/app/globals.css` + `beta-feedback/agent_auto_heal.css` và nạp nóng qua `/__beta/auto-heal.css` (`0%` tác động Database/API).
 
 ## 📊 Thống Kê Đợt Tự Chỉnh Sửa (`Self-Healing Summary`)
-- **Thời gian hoàn tất**: `2026-11-24T11:39:45Z`
+- **Thời gian hoàn tất**: `2026-12-05T01:52:23Z`
 - **Tổng số phản hồi đã xử lý**: `48`
 - **🛠️ Số mục đã Tự Động Chỉnh Sửa An Toàn (`Auto-Healed`)**: `48` (IDs: `[48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]`)
 - **⏭️ Số mục Bỏ Qua An Toàn (`Test / Blocked Arch Guard`)**: `0` (IDs: `[]`)
@@ -18,13 +18,13 @@
 
 ## 🛠️ Chi Tiết Các Hạng Mục Đã Tự Động Chỉnh Sửa & Mã CSS Sinh Tự Động
 
-### Phản hồi `#48` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB48 (0x6B02BA93…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#48)
+### Phản hồi `#48` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB48 (0x99BD008F…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#48)
 - **Màn hình**: `829x985` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 829x985
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `5c504e193531f0cb`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB48` | Master HMAC-SHA256: `0x6B02BA93954AF9AA81D9DC31194A4319` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB48` | Master HMAC-SHA256: `0x99BD008F75A0BB89F3CD2F5A06E444CE` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #48 | view=global | viewport=829x985 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -33,7 +33,7 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#47` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB47 (0x9EAAE064…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#47)
+### Phản hồi `#47` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB47 (0x5D834B99…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#47)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=liveops
 - **Nội dung phản hồi**: 1. [Vùng khoanh đỏ] Lỗi hiển thị trạng thái 'ĐIỀU HÀNH THỦ CÔNG' bị tràn viền hoặc căn lề không đồng nhất so với nhãn 'MÔI TRƯỜNG THỰC TẾ' bên cạnh, gây mất thẩm mỹ.
 2. [Vùng khoanh đỏ] Các thẻ trạng thái (badges) tại khu vực 'Công nợ COD', 'Cảnh báo tồn kho' và 'Giao dịch tại quầy' có kích thước quá nhỏ, gây khó khăn cho việc đọc thông tin nhanh.
@@ -41,9 +41,9 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 4. [Màn hình] Các nút bấm chức năng tại khu vực 'Kiểm thử Nghiệp vụ Đa kênh' có chiều cao nhỏ hơn 28px, vi phạm tiêu chuẩn UX về vùng chạm (touch target) tối thiểu cho thao tác chính xác.
 5. [Màn hình] Thiếu bộ lọc trực quan cho danh mục sản phẩm trong bảng quản lý, khiến người dùng khó khăn khi cần tra cứu nhanh dữ liệu trong hệ thống điều phối.
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Hiểu nhầm tính năng)` (60% - Đúng lỗi CSS, sai về sự tồn tại của bộ lọc)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `f29f27081b62cbf0`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB47` | Master HMAC-SHA256: `0x9EAAE06481B25EF323E122D88080009E` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB47` | Master HMAC-SHA256: `0x5D834B99B52346F1B77BD4C5AC39B803` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc + Đồng bộ viền tương tác focus-visible theo var(--ring) và giữ nguyên kích thước chuẩn shadcn/ui + Tối ưu cuộn ngang mượt cho bảng dữ liệu lớn theo đúng khung Card var(--radius) của dự án gốc**
 ```css
 /* [Auto-Fix Feedback #47 | view=liveops | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc + Đồng bộ viền tương tác focus-visible theo var(--ring) và giữ nguyên kích thước chuẩn shadcn/ui + Tối ưu cuộn ngang mượt cho bảng dữ liệu lớn theo đúng khung Card var(--radius) của dự án gốc */
@@ -61,13 +61,13 @@ main .overflow-x-auto, main div:has(> table) {
 }
 ```
 
-### Phản hồi `#46` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB46 (0x8A60B7DE…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#46)
+### Phản hồi `#46` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB46 (0xB1159A0E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#46)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=shipments
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `44fd9b33ef24e1b6`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB46` | Master HMAC-SHA256: `0x8A60B7DE44C76A6A2F954C7696630191` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB46` | Master HMAC-SHA256: `0xB1159A0E8DF66DC8A657F1902B9CAE76` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #46 | view=shipments | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -76,13 +76,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#45` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB45 (0x8A01B8F9…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#45)
+### Phản hồi `#45` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB45 (0x9FA0A1C4…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#45)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=inbox
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `79a0626f546cd22b`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB45` | Master HMAC-SHA256: `0x8A01B8F98152DE70BCF36BA4527C9C27` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB45` | Master HMAC-SHA256: `0x9FA0A1C424BC918BF7E916AC58AFD37E` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #45 | view=inbox | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -91,13 +91,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#44` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB44 (0x778F309C…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#44)
+### Phản hồi `#44` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB44 (0x922A2502…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#44)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=orders
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: bd5bb4e152105b66`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: da3439a08ad56967`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `0af521aaf451397d`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB44` | Master HMAC-SHA256: `0x778F309C531B12A1A2B01D119E32885E` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB44` | Master HMAC-SHA256: `0x922A2502A3CF16BC720B64B822D5555C` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #44 | view=orders | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -106,13 +106,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#43` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB43 (0x33C0EEC0…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#43)
+### Phản hồi `#43` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB43 (0x68AEF7A3…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#43)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=liveops
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Hệ thống Điều phối Tự động AI] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `a19840cbeb1acb81`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB43` | Master HMAC-SHA256: `0x33C0EEC0B8AEC5CD22DF86A27E4E0640` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB43` | Master HMAC-SHA256: `0x68AEF7A32480C4A0257104A32C29EF1D` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #43 | view=liveops | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -121,13 +121,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#42` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB42 (0x1DD05D57…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#42)
+### Phản hồi `#42` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB42 (0x6F44B5E8…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#42)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=stock-export
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Xuất kho & Điều chuyển nội bộ] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/stock-export-view.tsx` (`SHA-256: e3b0c44298fc1c14`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: 291fed4363889b7e`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/stock-export-view.tsx` (`SHA-256: e3b0c44298fc1c14`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: a89dd82bc620f35c`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `23fc284b9df62e58`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB42` | Master HMAC-SHA256: `0x1DD05D57B2474AE94993D7A3A423958F` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB42` | Master HMAC-SHA256: `0x6F44B5E814E7D5D9929E462B923AB923` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #42 | view=stock-export | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -138,13 +138,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#41` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB41 (0x7781937C…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#41)
+### Phản hồi `#41` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB41 (0xB54CFF84…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#41)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=products
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Quản lý Sản phẩm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả lỗi cắt chữ nhưng không rõ vị trí và nguyên nhân)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/products-view.tsx` (`SHA-256: 33f241739ed1f248`) | Target API: `src/app/api/products/route.ts` (`SHA-256: 8e42037fbe19d4ba`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/products-view.tsx` (`SHA-256: 60d6a2d1e54c997b`) | Target API: `src/app/api/products/route.ts` (`SHA-256: 651334d560a02099`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `c9c0a0b1536dceec`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB41` | Master HMAC-SHA256: `0x7781937C58BBE65C2EE207D7D25A6745` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB41` | Master HMAC-SHA256: `0xB54CFF846EA491BC309CD48E0211E5BD` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #41 | view=products | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -153,13 +153,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#40` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB40 (0x0DAB225B…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#40)
+### Phản hồi `#40` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB40 (0x53F14829…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#40)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=sales
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Xuất hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả đúng có lỗi hiển thị nhưng sai vị trí và không nhận ra tính năng đã có)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `31b5d08a2460a8f3`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB40` | Master HMAC-SHA256: `0x0DAB225B1C62591972364E41B16133BB` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB40` | Master HMAC-SHA256: `0x53F1482939DD47734FEE1BE5BFC751C4` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #40 | view=sales | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -168,13 +168,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#39` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB39 (0xAA588440…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#39)
+### Phản hồi `#39` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB39 (0x0409FDB8…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#39)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/?view=pos
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả lỗi cắt chữ, nhưng không rõ vị trí và nguyên nhân gốc rễ)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `a42ec7a46d283531`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB39` | Master HMAC-SHA256: `0xAA588440FCAFD54D39422F7980C57B6B` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB39` | Master HMAC-SHA256: `0x0409FDB890D6E3E21FC482BD57D54D07` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #39 | view=pos | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -183,13 +183,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#38` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB38 (0xE62DEFE4…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#38)
+### Phản hồi `#38` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB38 (0x83BD4605…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#38)
 - **Màn hình**: `2560x1279` | http://127.0.0.1:51897/
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả lỗi UI nhưng có thể là do hiểu nhầm tính năng)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `1a72e078ce88bdad`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB38` | Master HMAC-SHA256: `0xE62DEFE4E796B89DDC6B0668A242BDFA` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB38` | Master HMAC-SHA256: `0x83BD4605D9E944CD0A9D1911218E15FF` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #38 | view=global | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -198,13 +198,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#37` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB37 (0xEBD2DF9D…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#37)
+### Phản hồi `#37` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB37 (0xEE6A617D…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#37)
 - **Màn hình**: `1313x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=bom
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Sản xuất & Định mức (BOM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi UI/CSS (An toàn sửa nhẹ)` (90% - Đúng lỗi tràn CSS)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/bom-view.tsx` (`SHA-256: b4d7a7c9c06a4679`) | Target API: `src/app/api/bom/route.ts` (`SHA-256: 505db8bbb51e93b4`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/bom-view.tsx` (`SHA-256: 400778dab6392cf7`) | Target API: `src/app/api/bom/route.ts` (`SHA-256: 9a9ec38ebfb9f926`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `2ba40b7e0238b7d8`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB37` | Master HMAC-SHA256: `0xEBD2DF9DDC67B145279CEEDCBAD640D5` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB37` | Master HMAC-SHA256: `0xEE6A617DB93C5A8A54B7E5E56E63CE52` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #37 | view=bom | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -213,13 +213,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#36` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB36 (0x40041D9E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#36)
+### Phản hồi `#36` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB36 (0x923080BD…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#36)
 - **Màn hình**: `1313x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-balance
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Cân bằng kho & Kiểm kê thực tế] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (55% - Hiểu nhầm vị trí và bản chất lỗi)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `6777b3935edc9508`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB36` | Master HMAC-SHA256: `0x40041D9E525D8FBEF960513F0ED6F69F` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB36` | Master HMAC-SHA256: `0x923080BDD705E863E01BA5F517BD2CD5` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #36 | view=stock-balance | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -230,13 +230,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#35` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB35 (0x7E44832B…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#35)
+### Phản hồi `#35` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB35 (0xBC009DF0…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#35)
 - **Màn hình**: `1313x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả lỗi cắt chữ nhưng không rõ vị trí và nguyên nhân gốc)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `62d8dee6ecf4a2c8`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB35` | Master HMAC-SHA256: `0x7E44832B6D01924A343307EEC5640C95` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB35` | Master HMAC-SHA256: `0xBC009DF0C00C6549DF740D3EAF9C650D` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #35 | view=global | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -245,13 +245,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#34` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB34 (0x0552084D…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#34)
+### Phản hồi `#34` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB34 (0x101746BA…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#34)
 - **Màn hình**: `1313x1285` | http://127.0.0.1:51897/?view=sales
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Xuất hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả lỗi cắt chữ chưa chính xác vị trí và nguyên nhân)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `28cdace0275583b8`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB34` | Master HMAC-SHA256: `0x0552084D4D94663F2D03CD50F5F0EF52` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB34` | Master HMAC-SHA256: `0x101746BAAE1E014103B26CBA5F9D3817` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #34 | view=sales | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -260,13 +260,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#33` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB33 (0xE26D1ACF…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#33)
+### Phản hồi `#33` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB33 (0xD9FC2984…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#33)
 - **Màn hình**: `1313x1285` | http://127.0.0.1:51897/?view=pos
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `⚠️ Mô tả chưa sát thực tế (Giữ nguyên cấu trúc)` (60% - Mô tả lỗi cắt chữ nhưng không rõ vị trí và nguyên nhân)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `0479c23897ae6110`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB33` | Master HMAC-SHA256: `0xE26D1ACF6F54FF8644DFA8EAACC1D3F1` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB33` | Master HMAC-SHA256: `0xD9FC2984904974BC2E8460792C97D349` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #33 | view=pos | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -275,13 +275,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#32` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB32 (0x507329F7…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#32)
+### Phản hồi `#32` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB32 (0x744CC131…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#32)
 - **Màn hình**: `1313x1285` | http://127.0.0.1:51897/
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi UI/CSS (An toàn sửa nhẹ)` (95% - Đúng lỗi tràn văn bản (text-overflow))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 3c6e82790cafe448`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 12b2f4f02200ff91`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/dashboard-view.tsx` (`SHA-256: 1eee3bf2d755895b`) | Target API: `src/app/api/dashboard/route.ts` (`SHA-256: 90567ef690741860`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `7e749b5c70158160`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB32` | Master HMAC-SHA256: `0x507329F72A708F809FAABBBF41AB59CD` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB32` | Master HMAC-SHA256: `0x744CC131EC4D8808476DF0FC749F7F9D` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #32 | view=global | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -290,13 +290,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#31` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB31 (0xA6922A48…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#31)
+### Phản hồi `#31` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB31 (0x10F10C06…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#31)
 - **Màn hình**: `1313x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inventory
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Quản lý Tồn kho & Sổ Thẻ kho] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1313x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi UI/CSS (An toàn sửa nhẹ)` (95% - Xác nhận lỗi tràn chữ tại các thành phần hiển thị danh mục/tên sản phẩm)
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/inventory-view.tsx` (`SHA-256: 5bf876e78386e23c`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: 291fed4363889b7e`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/inventory-view.tsx` (`SHA-256: 184672cc311eb560`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: a89dd82bc620f35c`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `6066cf7683a55c9c`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB31` | Master HMAC-SHA256: `0xA6922A48474E802B0F66FFD646476FD6` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB31` | Master HMAC-SHA256: `0x10F10C06C6967F16824241403EBB79D0` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #31 | view=inventory | viewport=1313x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -307,13 +307,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#30` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB30 (0x6DA6983E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#30)
+### Phản hồi `#30` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB30 (0x16C8945E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#30)
 - **Màn hình**: `2560x1279` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-export
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Xuất kho & Điều chuyển nội bộ] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `b0fe6ec2270ca738`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB30` | Master HMAC-SHA256: `0x6DA6983E16CF4BDDA67C96FDF375C6A7` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB30` | Master HMAC-SHA256: `0x16C8945E49B6A3453B5F29855BB42446` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #30 | view=stock-export | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -324,13 +324,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#29` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB29 (0x04377221…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#29)
+### Phản hồi `#29` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB29 (0xA4352A57…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#29)
 - **Màn hình**: `2560x1279` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inbox
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `894a5c72a006ef5e`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB29` | Master HMAC-SHA256: `0x04377221B0CFC63CC1CFBEB15AA82CA9` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB29` | Master HMAC-SHA256: `0xA4352A57884020A860D6292D3ABE744E` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #29 | view=inbox | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -339,13 +339,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#28` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB28 (0xDEDB4C91…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#28)
+### Phản hồi `#28` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB28 (0x20BC411C…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#28)
 - **Màn hình**: `2560x1279` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=liveops
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Hệ thống Điều phối Tự động AI] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `5025a34eb6741d10`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB28` | Master HMAC-SHA256: `0xDEDB4C91B498A590EDC3820FFC14EBF6` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB28` | Master HMAC-SHA256: `0x20BC411C5F8BFBFFA42C39C39F14B1E2` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #28 | view=liveops | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -354,13 +354,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#27` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB27 (0x56FC81AE…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#27)
+### Phản hồi `#27` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB27 (0x119350C0…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#27)
 - **Màn hình**: `2560x1279` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=orders
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: bd5bb4e152105b66`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: da3439a08ad56967`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `639665430bdfffe8`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB27` | Master HMAC-SHA256: `0x56FC81AEEE3095A3A3EB7EA46F989A8F` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB27` | Master HMAC-SHA256: `0x119350C0996E330123DC4E73FEAEDD55` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #27 | view=orders | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -369,13 +369,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#26` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB26 (0x8B89414D…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#26)
+### Phản hồi `#26` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB26 (0x01BDFBAC…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#26)
 - **Màn hình**: `2560x1279` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=products
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/products-view.tsx` (`SHA-256: 33f241739ed1f248`) | Target API: `src/app/api/products/route.ts` (`SHA-256: 8e42037fbe19d4ba`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/products-view.tsx` (`SHA-256: 60d6a2d1e54c997b`) | Target API: `src/app/api/products/route.ts` (`SHA-256: 651334d560a02099`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `f8a551eaf83c18f6`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB26` | Master HMAC-SHA256: `0x8B89414D143B7417EF212EABE6AA4988` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB26` | Master HMAC-SHA256: `0x01BDFBAC1E95672604A0390DAC9F19A6` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #26 | view=products | viewport=2560x1279 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -384,13 +384,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#25` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB25 (0x4B6D3F34…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#25)
+### Phản hồi `#25` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB25 (0x4E047DD9…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#25)
 - **Màn hình**: `1654x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=auto-social
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Auto Social — Tiếp thị AI & Lịch Đăng Đa Kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1654x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `6a1d8dbda2b993d7`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB25` | Master HMAC-SHA256: `0x4B6D3F34AE25A6B459799CEC5A4E54DC` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB25` | Master HMAC-SHA256: `0x4E047DD9D88544877FBE443C0D3D9770` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #25 | view=auto-social | viewport=1654x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -399,13 +399,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#24` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB24 (0x4F78E6EF…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#24)
+### Phản hồi `#24` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB24 (0x37E73CB2…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#24)
 - **Màn hình**: `1654x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=partners
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Đối tác] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1654x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `3a8caa051d59ffb0`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB24` | Master HMAC-SHA256: `0x4F78E6EFB62D1A78194B8AF86EA3E004` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB24` | Master HMAC-SHA256: `0x37E73CB2C033100B9F0AF2E82CB80585` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #24 | view=partners | viewport=1654x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -414,13 +414,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#23` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB23 (0x0DB2F51D…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#23)
+### Phản hồi `#23` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB23 (0x43224AAC…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#23)
 - **Màn hình**: `1654x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=iam
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Nhân sự, Phân quyền & Nhật ký Hành vi] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1654x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `08b1b8d7ec68ef7e`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB23` | Master HMAC-SHA256: `0x0DB2F51D0DA6742F1F22253287E9265F` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB23` | Master HMAC-SHA256: `0x43224AAC5651050CF1671F35098602C7` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #23 | view=iam | viewport=1654x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -429,13 +429,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#22` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB22 (0xCA2594DB…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#22)
+### Phản hồi `#22` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB22 (0x7E7850B2…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#22)
 - **Màn hình**: `1486x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=system
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Trung tâm Cấu hình Hệ thống] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 1486x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `6a07d221f1df0d2f`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB22` | Master HMAC-SHA256: `0xCA2594DBC40C1BC6E9CA52184A59CF4E` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB22` | Master HMAC-SHA256: `0x7E7850B26BDDBC20A2FD57699673AB23` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #22 | view=system | viewport=1486x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -444,13 +444,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#21` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB21 (0x49A5BBB1…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#21)
+### Phản hồi `#21` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB21 (0x8CF0224A…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#21)
 - **Màn hình**: `1486x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=reports
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Báo cáo & phân tích] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1486x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `f1daf92df118e9e1`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB21` | Master HMAC-SHA256: `0x49A5BBB1EAF54376260191866D8739A1` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB21` | Master HMAC-SHA256: `0x8CF0224A9443D14CD9C4B6F11C0710CE` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #21 | view=reports | viewport=1486x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -459,13 +459,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#20` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB20 (0xC4C97B6E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#20)
+### Phản hồi `#20` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB20 (0xBFF5E39F…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#20)
 - **Màn hình**: `1486x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=campaigns
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Chương trình & Khuyến mãi (CRM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1486x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `23398a3bc3988361`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB20` | Master HMAC-SHA256: `0xC4C97B6E3A48844BC8DD34A84F2213F9` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB20` | Master HMAC-SHA256: `0xBFF5E39FAAA029B77AEAE634C59AF359` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #20 | view=campaigns | viewport=1486x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -474,13 +474,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#19` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB19 (0x9AA584F6…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#19)
+### Phản hồi `#19` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB19 (0x54AB9CC8…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#19)
 - **Màn hình**: `1486x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inventory
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Quản lý Tồn kho & Sổ Thẻ kho] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1486x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/inventory-view.tsx` (`SHA-256: 5bf876e78386e23c`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: 291fed4363889b7e`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/inventory-view.tsx` (`SHA-256: 184672cc311eb560`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: a89dd82bc620f35c`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `33fa7c74119a292c`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB19` | Master HMAC-SHA256: `0x9AA584F6106CC82156176D5E82DBFC72` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB19` | Master HMAC-SHA256: `0x54AB9CC851CA4F96B0C0B404AEF75121` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #19 | view=inventory | viewport=1486x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -491,13 +491,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#18` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB18 (0x42F4AE34…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#18)
+### Phản hồi `#18` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB18 (0xF8B4CCE0…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#18)
 - **Màn hình**: `1486x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=orders
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1486x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: bd5bb4e152105b66`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: da3439a08ad56967`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `207ee916df9b58fd`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB18` | Master HMAC-SHA256: `0x42F4AE34B0DA3B1A42D86E8C60F5C305` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB18` | Master HMAC-SHA256: `0xF8B4CCE0C5C69CAC0208C42D9556EB25` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #18 | view=orders | viewport=1486x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -506,13 +506,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#17` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB17 (0x01E9028C…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#17)
+### Phản hồi `#17` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB17 (0x42323DF9…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#17)
 - **Màn hình**: `1167x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=purchase
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Nhập kho & Hóa đơn mua hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1167x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `2ac8287cb816f1a9`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB17` | Master HMAC-SHA256: `0x01E9028CB356F4C5F825CC7AF2F74573` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB17` | Master HMAC-SHA256: `0x42323DF95CABA76817FFEAAE53567958` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #17 | view=purchase | viewport=1167x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -523,13 +523,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#16` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB16 (0xE4B5181B…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#16)
+### Phản hồi `#16` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB16 (0xBCEB7319…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#16)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-balance
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Cân bằng kho & Kiểm kê thực tế] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `aa4f857bbf274fb0`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB16` | Master HMAC-SHA256: `0xE4B5181B0AEEE6B177F282CADC3752E9` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB16` | Master HMAC-SHA256: `0xBCEB73197D6E1628C867CB5B22EE37D0` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #16 | view=stock-balance | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -540,13 +540,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#15` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB15 (0x012E712E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#15)
+### Phản hồi `#15` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB15 (0x53A99680…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#15)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=shipments
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `deec4ecbef4b5248`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB15` | Master HMAC-SHA256: `0x012E712E13893E68CBC15B628199A6C8` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB15` | Master HMAC-SHA256: `0x53A99680FD13B742626A7679C8A6E173` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #15 | view=shipments | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -555,13 +555,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#14` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB14 (0x8A194A84…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#14)
+### Phản hồi `#14` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB14 (0x29963433…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#14)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=accounting
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Bảng điều khiển hạch toán] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `094557ed15310bd9`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB14` | Master HMAC-SHA256: `0x8A194A84FBB9B25519786E956F67D691` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB14` | Master HMAC-SHA256: `0x2996343376F8E5379ACD20EE81118C02` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #14 | view=accounting | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -570,13 +570,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#13` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB13 (0xBF9A983B…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#13)
+### Phản hồi `#13` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB13 (0x6CD6CD3E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#13)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=channels
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Kênh bán] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `92c83283b3b4427f`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB13` | Master HMAC-SHA256: `0xBF9A983B8ABD0AF61F9E48077848A6E1` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB13` | Master HMAC-SHA256: `0x6CD6CD3EA0AFE6B9BE4DF469982AAB4F` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #13 | view=channels | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -585,13 +585,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#12` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB12 (0x967DBF11…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#12)
+### Phản hồi `#12` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB12 (0x50FFBC93…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#12)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=auto-social
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Auto Social — Tiếp thị AI & Lịch Đăng Đa Kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `3e9c50ef0bce2fbd`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB12` | Master HMAC-SHA256: `0x967DBF1184D3A276246A8A9B3632A795` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB12` | Master HMAC-SHA256: `0x50FFBC935312296A8D5A82C3DD6C7BB0` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #12 | view=auto-social | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -600,13 +600,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#11` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB11 (0x8C7451F4…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#11)
+### Phản hồi `#11` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB11 (0x138AF63D…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#11)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=campaigns
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Chương trình & Khuyến mãi (CRM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `9f30e7b8d543ccae`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB11` | Master HMAC-SHA256: `0x8C7451F4B9BD20287D37ACACBFE68199` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB11` | Master HMAC-SHA256: `0x138AF63D474C582F46AAA26AFF583E26` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #11 | view=campaigns | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -615,26 +615,26 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#10` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB10 (0xA636604F…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#10)
+### Phản hồi `#10` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB10 (0x27FB4A7E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#10)
 - **Màn hình**: `390x844` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=customers
 - **Nội dung phản hồi**: [🤖 Agent Auto-Review - Khách hàng & Hội
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `55b92d79068217d8`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB10` | Master HMAC-SHA256: `0xA636604F0FBF8BDB8BC6D165185B80B7` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB10` | Master HMAC-SHA256: `0x27FB4A7ED2F5D21CA4B2210532ABF152` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ tương tác dòng bảng dữ liệu màn hình `customers` theo token var(--muted) / var(--border) gốc**
 ```css
 /* [Auto-Fix Feedback #10 | view=customers | viewport=390x844 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ tương tác dòng bảng dữ liệu màn hình `customers` theo token var(--muted) / var(--border) gốc */
 main table tbody tr { transition: background-color 0.15s ease; border-color: var(--border); }
 ```
 
-### Phản hồi `#9` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB9 (0xAF02E115…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#9)
+### Phản hồi `#9` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB9 (0x233F8416…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#9)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=bom
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Sản xuất & Định mức (BOM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/bom-view.tsx` (`SHA-256: b4d7a7c9c06a4679`) | Target API: `src/app/api/bom/route.ts` (`SHA-256: 505db8bbb51e93b4`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/bom-view.tsx` (`SHA-256: 400778dab6392cf7`) | Target API: `src/app/api/bom/route.ts` (`SHA-256: 9a9ec38ebfb9f926`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `9f116438495a5ad3`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB9` | Master HMAC-SHA256: `0xAF02E115FF5F132DC5B59236AF652389` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB9` | Master HMAC-SHA256: `0x233F8416A1AA5EEA196E3C0D4226B044` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #9 | view=bom | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -643,13 +643,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#8` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB8 (0xE1AF816C…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#8)
+### Phản hồi `#8` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB8 (0x41C63A97…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#8)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-export
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Xuất kho & Điều chuyển nội bộ] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `5092228de9bf7cdb`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB8` | Master HMAC-SHA256: `0xE1AF816C584D7C27C67B130320898FB1` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB8` | Master HMAC-SHA256: `0x41C63A9711B2EBD457A9ECA9E5267603` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #8 | view=stock-export | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -660,13 +660,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#7` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB7 (0x45772262…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#7)
+### Phản hồi `#7` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB7 (0xF1866624…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#7)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inbox
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `e9c825ecae9b8599`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB7` | Master HMAC-SHA256: `0x45772262B8589DB0F591BCD1524902B7` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB7` | Master HMAC-SHA256: `0xF18666240CF8F9C65E36E58FB8B9F6CA` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #7 | view=inbox | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -675,13 +675,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#6` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB6 (0x45F8436A…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#6)
+### Phản hồi `#6` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB6 (0x1E95D461…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#6)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=sales
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Xuất hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `6d7bc10e224d3d3e`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB6` | Master HMAC-SHA256: `0x45F8436A46EF7EB036E018ABCE50E927` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB6` | Master HMAC-SHA256: `0x1E95D461E9BE3534AA07FB49D68C21E1` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #6 | view=sales | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -690,13 +690,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#5` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB5 (0x1CB0E155…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#5)
+### Phản hồi `#5` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB5 (0x3556B223…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#5)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=liveops
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Hệ thống Điều phối Tự động AI] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `6cae41fbaea2e223`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB5` | Master HMAC-SHA256: `0x1CB0E155D22E328D4AC46C85DAA8ABBF` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB5` | Master HMAC-SHA256: `0x3556B22374687226CD05FA9A8DA92A29` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #5 | view=liveops | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -705,13 +705,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#4` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB4 (0x8F66A9A3…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#4)
+### Phản hồi `#4` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB4 (0xDFEF7FCB…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#4)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inventory
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Quản lý Tồn kho & Sổ Thẻ kho] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/inventory-view.tsx` (`SHA-256: 5bf876e78386e23c`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: 291fed4363889b7e`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/inventory-view.tsx` (`SHA-256: 184672cc311eb560`) | Target API: `src/app/api/inventory/route.ts` (`SHA-256: a89dd82bc620f35c`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `d3eb0430bdbe3f0c`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB4` | Master HMAC-SHA256: `0x8F66A9A3011E9C17A84908690E8BEAAC` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB4` | Master HMAC-SHA256: `0xDFEF7FCBFFF92818A0ACF1E9DE9B50AC` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #4 | view=inventory | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -722,13 +722,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#3` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB3 (0xFE1DC006…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#3)
+### Phản hồi `#3` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB3 (0xB1D93957…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#3)
 - **Màn hình**: `2560x1313` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `d6c22156309d014f`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB3` | Master HMAC-SHA256: `0xFE1DC00687E4B99C6DD9C4BC6B7D3023` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB3` | Master HMAC-SHA256: `0xB1D939571C414F8B76F90AA8A87B8611` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #3 | view=global | viewport=2560x1313 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -737,13 +737,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#2` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB2 (0x5DC27639…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#2)
+### Phản hồi `#2` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB2 (0x833B1B1E…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#2)
 - **Màn hình**: `1655x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=purchase
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Nhập kho & Hóa đơn mua hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1655x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 38004e57553ea34b`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/pos-view.tsx` (`SHA-256: 770a4e93defe4262`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `c2bd062c2a3a78e6`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB2` | Master HMAC-SHA256: `0x5DC27639C5D0050592A8414A76E88AF7` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB2` | Master HMAC-SHA256: `0x833B1B1EEBAA58EFBDB6D0A60D040358` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #2 | view=purchase | viewport=1655x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Đồng bộ hiệu ứng focus/hover thanh lọc Đa Kho & bảng Ma trận theo token var(--primary) / var(--border) gốc + Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */
@@ -754,13 +754,13 @@ main table td .truncate:hover, main table td [class*='truncate']:hover {
 }
 ```
 
-### Phản hồi `#1` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB1 (0x652BEFE5…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#1)
+### Phản hồi `#1` — 📜 Hợp Đồng Số CONTRACT-MATRIX-FS-WORKSPACE5-FB1 (0x723F1D9B…) • 6/6 Fullstack Agents Ký & Chịu Trách Nhiệm • Nghiệm Thu Trước & Sau PASS (#1)
 - **Màn hình**: `1357x1285` | https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=orders
 - **Nội dung phản hồi**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1357x1285
 - **Phán quyết Tự Review Trước**: `✅ Hợp lệ — Lỗi hiển thị UI/CSS (An toàn sửa nhẹ)` (90% (Khớp ảnh chụp & DOM))
-- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: bd5bb4e152105b66`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 52aef42bb0621b1c`) | Schema DB: `2fabbe44ea906b24`
+- **📋 Nghiệm Thu TRƯỚC Khi Sửa (`Pre-Fix Acceptance`)**: `PRE_FIX_CLEARED` — Target TSX: `src/components/cms/views/orders-view.tsx` (`SHA-256: da3439a08ad56967`) | Target API: `src/app/api/orders/route.ts` (`SHA-256: 87e01489ad46ddb3`) | Schema DB: `2fabbe44ea906b24`
 - **✅ Nghiệm Thu SAU Khi Sửa (`Post-Fix Acceptance`)**: `POST_FIX_ACCEPTANCE_PASSED` — Cân bằng ngoặc AST/CSS: `True` | Bảo toàn DB Schema: `True` | Bảo toàn API Route: `True` | Patch SHA-256: `649652a9af86313d`
-- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB1` | Master HMAC-SHA256: `0x652BEFE55EE0ED1C54D2676158DDC3E3` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
+- **📜 Hợp Đồng Số 6-Agent Fullstack (`Digital Contract`)**: `CONTRACT-MATRIX-FS-WORKSPACE5-FB1` | Master HMAC-SHA256: `0x723F1D9B5C806FDAC121B837D4F8049D` | Đồng thuận: `6/6 FULLSTACK AGENTS PASS (ratio=1.00)` ([Xem Sổ cái Hợp đồng Số](DIGITAL_CONTRACTS_LEDGER.md))
 - **Hành động Tự Fix đã thực thi**: **Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc**
 ```css
 /* [Auto-Fix Feedback #1 | view=orders | viewport=1357x1285 | tokens=--primary:oklch(0.51 0.19 252),--radius:0.5rem] Hiển thị đầy đủ văn bản bị cắt (.truncate) khi hover theo đúng token màu var(--foreground) gốc */

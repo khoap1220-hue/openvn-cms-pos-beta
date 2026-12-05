@@ -144,19 +144,23 @@ export async function POST(req: NextRequest) {
 
     const result = await syncShopeeBannersForCurrentCms()
 
-    await logLedger({
-      scope: 'SETTINGS',
-      action: 'STOREFRONT_SHOPEE_BANNERS_SYNCED',
-      entityType: 'IntegrationCredential',
-      entityCode: 'WEBSITE',
-      title: `Đồng bộ Banner trang trí từ Shopee (${result.summary.shopUsername} · #${result.summary.shopId}) về Website`,
-      detail: result.summary,
-      actor: 'OPERATOR',
-      originSource: 'MARKETPLACE_SYNC',
-    })
+    if (!result.cachedFallback) {
+      await logLedger({
+        scope: 'SETTINGS',
+        action: 'STOREFRONT_SHOPEE_BANNERS_SYNCED',
+        entityType: 'IntegrationCredential',
+        entityCode: 'WEBSITE',
+        title: `Đồng bộ Banner trang trí từ Shopee (${result.summary.shopUsername} · #${result.summary.shopId}) về Website`,
+        detail: result.summary,
+        actor: 'OPERATOR',
+        originSource: 'MARKETPLACE_SYNC',
+      })
+    }
 
     return NextResponse.json({
       ok: true,
+      cachedFallback: Boolean(result.cachedFallback),
+      warning: result.warning ?? null,
       config: result.config,
       banners: result.banners,
       summary: result.summary,

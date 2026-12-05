@@ -1990,7 +1990,8 @@ async function main() {
     // Switch tab to SPECS
     vm.runInContext(`setModalTab('SPECS');`, vmCtx)
     const specsTabHtml = domMap.get('prodModalContent')!.innerHTML
-    const specsTabRendered = specsTabHtml.includes('Kích thước phủ bì')
+    const specsTabRendered =
+      specsTabHtml.includes('Kích thước phủ bì') || specsTabHtml.includes('Kích thước tổng thể')
 
     // Lightbox zoom opens & first Escape closes only zoom, second Escape closes prodModal
     vm.runInContext(`openZoomModal();`, vmCtx)

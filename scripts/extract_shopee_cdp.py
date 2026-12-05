@@ -25,6 +25,22 @@ except ImportError:
 SESSION_FILE = os.path.join(os.path.dirname(__file__), ".shopee_session.json")
 
 
+def _ensure_loopback_no_proxy():
+    for env_key in ("NO_PROXY", "no_proxy"):
+        raw = os.environ.get(env_key, "")
+        tokens = [t.strip() for t in raw.split(",") if t.strip()]
+        changed = False
+        for host in ("127.0.0.1", "localhost", "::1"):
+            if host not in tokens:
+                tokens.append(host)
+                changed = True
+        if changed:
+            os.environ[env_key] = ",".join(tokens)
+
+
+_ensure_loopback_no_proxy()
+
+
 def _fetch_cdp_ws_url(port=9222):
     # 1. Ưu tiên Browser-level WebSocket từ /json/version:
     #    Storage.getCookies trên Browser target luôn đọc trực tiếp Cookie Jar gốc của hồ sơ

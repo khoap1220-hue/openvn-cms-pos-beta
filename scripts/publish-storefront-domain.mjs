@@ -2760,15 +2760,15 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         if (letters.length >= 4 && (c === c.toUpperCase() || uppers.length / letters.length > 0.75)) {
           var low = c.toLowerCase();
           c = low.charAt(0).toUpperCase() + low.slice(1);
-          c = c.replace(/\\btealight\\b/gi, 'Tealight').replace(/\\bwabi-sabi\\b/gi, 'Wabi-Sabi').replace(/\\boem\\b/gi, 'OEM');
+          c = c.replace(/\\btealight\\b/gi, 'Tealight').replace(/\\bwabi-sabi\\b/gi, 'Wabi-Sabi').replace(/\\bbơ\\s+mộc\\b/gi, 'Bơ Mộc').replace(/\\boem\\b/gi, 'OEM');
         }
         return c;
       }
 
       function tabForTitle(t) {
         var low = t.toLowerCase();
-        if (/thông\\s*số|kích\\s*thước|chất\\s*liệu|quy\\s*cách|trọng\\s*lượng|phân\\s*loại\\s*màu|phân\\s*loại\\s*mẫu/.test(low)) return 'SPECS';
-        if (/hướng\\s*dẫn|bảo\\s*quản|đóng\\s*gói|lưu\\s*ý|hỗ\\s*trợ|vận\\s*chuyển/.test(low)) return 'CARE';
+        if (/thông\\s*số|thông\\s*tin\\s*(?:sản\\s*phẩm|chi\\s*tiết|kỹ\\s*thuật)|chi\\s*tiết\\s*sản\\s*phẩm|kích\\s*thước|chất\\s*liệu|quy\\s*cách|trọng\\s*lượng|phân\\s*loại\\s*màu|phân\\s*loại\\s*mẫu/.test(low)) return 'SPECS';
+        if (/hướng\\s*dẫn|bảo\\s*quản|đóng\\s*gói|lưu\\s*ý|hỗ\\s*trợ|vận\\s*chuyển|đôi\\s*lời|cam\\s*kết/.test(low)) return 'CARE';
         return 'OVERVIEW';
       }
 
@@ -2781,7 +2781,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         var nxt = lines[i + 1] || '';
         var isBul = bulletRe.test(ln);
         var isNumH = !isBul && numHeadRe.test(ln) && ln.length <= 84;
-        var isUnnumH = !isBul && ln.length >= 6 && ln.length <= 68 && !/[.!?]$/.test(ln) && (ln.slice(-1) === ':' || bulletRe.test(nxt));
+        var isAllCapsSub = !isBul && curSec !== null && ln.length >= 6 && ln.length <= 48 && !/[.!?]$/.test(ln) && ln === ln.toUpperCase() && /[A-Z\u00C0-\u1EF9]{4,}/.test(ln);
+        var isUnnumH = (!isBul && ln.length >= 6 && ln.length <= 68 && !/[.!?]$/.test(ln) && (ln.slice(-1) === ':' || bulletRe.test(nxt))) || isAllCapsSub;
 
         if (isNumH || isUnnumH) {
           var normT = cleanHead(ln);
@@ -2823,7 +2824,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       sections.forEach(function(sec) {
         if (sec.tab !== 'SPECS') return;
         sec.bullets.forEach(function(b) {
-          if (!b.label || /phân\\s*loại|^hộp\\s+\\d+|^mẫu\\s+|^combo\\s+|^set\\s+/i.test(b.label)) return;
+          if (!b.label || /^tên\\s*sản\\s*phẩm|phân\\s*loại|^hộp\\s+\\d+|^mẫu\\s+|^combo\\s+|^set\\s+/i.test(b.label)) return;
           if (b.text.length > 88) return;
           var sl = b.label
             .replace(/^Kích thước lòng (?:hũ|khay)$/i, 'Lòng trong')

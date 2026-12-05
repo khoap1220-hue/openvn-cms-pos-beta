@@ -1009,11 +1009,14 @@ export default function Home() {
 
             {/* Định vị phân hệ hiện tại */}
             <nav aria-label="Định vị" className="flex min-w-0 shrink items-center gap-1.5 text-sm">
-              <span className="hidden shrink-0 font-bold text-[#0066CC] xl:inline dark:text-sky-400">
+              <span className="hidden shrink-0 font-bold text-[#0066CC] 2xl:inline dark:text-sky-400">
                 {shopProfile.brandShortName}
               </span>
-              <span className="hidden text-muted-foreground xl:inline">/</span>
-              <h2 className="max-w-[170px] truncate text-sm font-semibold text-foreground sm:max-w-[260px] lg:max-w-[380px] 2xl:max-w-none">
+              <span className="hidden text-muted-foreground 2xl:inline">/</span>
+              <h2
+                title={VIEW_LABELS[activeView]}
+                className="max-w-[165px] truncate text-sm font-semibold text-foreground sm:max-w-[230px] xl:max-w-[290px] 2xl:max-w-none"
+              >
                 {VIEW_LABELS[activeView]}
               </h2>
             </nav>
@@ -1023,16 +1026,18 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setQuickSearchOpen(true)}
-            className="mx-auto hidden h-10 min-w-[220px] max-w-md flex-1 items-center gap-2 rounded-lg border border-border/80 bg-muted/50 px-3.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted md:flex xl:max-w-lg 2xl:max-w-xl"
+            title="Tìm kiếm nhanh đơn hàng (DH...), mã SKU, SĐT khách hàng (Ctrl+K)"
+            className="mx-auto hidden h-10 min-w-[235px] max-w-md flex-1 items-center gap-2 rounded-lg border border-border/80 bg-muted/50 px-3 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted md:flex xl:max-w-md 2xl:max-w-xl 2xl:px-3.5"
           >
             <Search className="h-4 w-4 shrink-0 text-[#0066CC] dark:text-sky-400" />
-            <span className="truncate">Tìm đơn hàng (DH...), SKU, SĐT khách...</span>
+            <span className="truncate 2xl:hidden">Tìm đơn hàng, SKU, SĐT...</span>
+            <span className="hidden truncate 2xl:inline">Tìm đơn hàng (DH...), SKU, SĐT khách...</span>
             <kbd className="ml-auto shrink-0 rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
               Ctrl K
             </kbd>
           </button>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* Nút tìm kiếm cho màn hình nhỏ */}
             <Button
               variant="outline"
@@ -1059,7 +1064,7 @@ export default function Home() {
                     )
                   }
                   className={cn(
-                    'hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors lg:inline-flex',
+                    'hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors 2xl:inline-flex',
                     channelHealth.summary.brokenLinkCount > 0 ||
                       channelHealth.summary.waitingSessionCount > 0
                       ? 'border-red-300 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300'

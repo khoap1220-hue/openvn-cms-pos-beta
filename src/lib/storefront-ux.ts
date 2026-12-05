@@ -1053,6 +1053,7 @@ function normalizeSectionHeadingTitle(rawHeading: string): string {
       .replace(/\bshopee\b/gi, 'Shopee')
       .replace(/\btealight\b/gi, 'Tealight')
       .replace(/\bwabi-sabi\b/gi, 'Wabi-Sabi')
+      .replace(/\bbơ\s+mộc\b/gi, 'Bơ Mộc')
       .replace(/\boem\b/gi, 'OEM')
   }
   return clean
@@ -1060,10 +1061,14 @@ function normalizeSectionHeadingTitle(rawHeading: string): string {
 
 function classifyDescriptionSectionTab(title: string): ProductDetailTabKey {
   const lower = title.toLowerCase()
-  if (/thông\s*số|kích\s*thước|chất\s*liệu|quy\s*cách|trọng\s*lượng|phân\s*loại\s*màu|phân\s*loại\s*mẫu/.test(lower)) {
+  if (
+    /thông\s*số|thông\s*tin\s*(?:sản\s*phẩm|chi\s*tiết|kỹ\s*thuật)|chi\s*tiết\s*sản\s*phẩm|kích\s*thước|chất\s*liệu|quy\s*cách|trọng\s*lượng|phân\s*loại\s*màu|phân\s*loại\s*mẫu/.test(
+      lower
+    )
+  ) {
     return 'SPECS'
   }
-  if (/hướng\s*dẫn|bảo\s*quản|đóng\s*gói|lưu\s*ý|hỗ\s*trợ|vận\s*chuyển/.test(lower)) {
+  if (/hướng\s*dẫn|bảo\s*quản|đóng\s*gói|lưu\s*ý|hỗ\s*trợ|vận\s*chuyển|đôi\s*lời|cam\s*kết/.test(lower)) {
     return 'CARE'
   }
   return 'OVERVIEW'
@@ -1119,12 +1124,21 @@ export function parseStorefrontProductDescription(
     const isBullet = BULLET_PREFIX_RE.test(line)
     const isNumberedHeading =
       !isBullet && NUMBERED_HEADING_RE.test(line) && line.length <= 84
-    const isUnnumberedHeading =
+    const isAllCapsSectionSubhead =
       !isBullet &&
+      currentSection !== null &&
       line.length >= 6 &&
-      line.length <= 68 &&
+      line.length <= 48 &&
       !/[.!?]$/.test(line) &&
-      (line.endsWith(':') || BULLET_PREFIX_RE.test(nextLine))
+      line === line.toUpperCase() &&
+      /[A-Z\u00C0-\u1EF9]{4,}/.test(line)
+    const isUnnumberedHeading =
+      (!isBullet &&
+        line.length >= 6 &&
+        line.length <= 68 &&
+        !/[.!?]$/.test(line) &&
+        (line.endsWith(':') || BULLET_PREFIX_RE.test(nextLine))) ||
+      isAllCapsSectionSubhead
 
     if (isNumberedHeading || isUnnumberedHeading) {
       const normalizedTitle = normalizeSectionHeadingTitle(line)
@@ -1176,7 +1190,7 @@ export function parseStorefrontProductDescription(
     for (const b of sec.bullets) {
       if (!b.label) continue
       const low = b.label.toLowerCase()
-      if (/phân\s*loại|^hộp\s+\d+|^mẫu\s+|^combo\s+|^set\s+/.test(low)) continue
+      if (/^tên\s*sản\s*phẩm|phân\s*loại|^hộp\s+\d+|^mẫu\s+|^combo\s+|^set\s+/.test(low)) continue
       if (b.text.length > 88) continue
       const shortLabel = b.label
         .replace(/^Kích thước phủ bì$/i, 'Kích thước phủ bì')
