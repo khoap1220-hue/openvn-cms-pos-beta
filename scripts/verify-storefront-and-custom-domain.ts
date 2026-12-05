@@ -84,6 +84,10 @@ import { invalidateInboundSecretsCache } from '../src/lib/webhook-service'
 import { GET as inboxGet, POST as inboxPost } from '../src/app/api/inbox/route'
 import { GET as testGuardGet } from '../src/app/api/ledger/test-guard/route'
 import {
+  OPTIONS as publicAnalyticsOptions,
+  POST as publicAnalyticsPost,
+} from '../src/app/api/public/analytics/route'
+import {
   GET as publicStorefrontGet,
   OPTIONS as publicStorefrontOptions,
   POST as publicStorefrontPost,
@@ -2109,11 +2113,124 @@ async function main() {
       liveStandaloneHtml.includes(
         `<script src="https://cdn.counter.dev/script.js" data-id="${DEFAULT_COUNTER_DEV_ID}" data-utcoffset="7"></script>`
       ) &&
+        liveStandaloneHtml.includes('function initCounterAnalyticsFallbackClient(') &&
+        liveStandaloneHtml.includes('function trackStorefrontPageClient(') &&
         !nonCandleTwoItemHtml.includes(DEFAULT_COUNTER_DEV_ID) &&
         sanitizeCounterDevId(DEFAULT_COUNTER_DEV_ID) === DEFAULT_COUNTER_DEV_ID &&
         sanitizeCounterDevId('3b1708c7"><script>alert(1)</script>') === '',
       'S9-COUNTER-DEV-ANALYTICS-TAG-AND-MULTI-CMS-ISOLATION',
-      'Nhúng chuẩn xác Counter.dev (UTC+7) vào <head> của bomocdecor.vn, cô lập hoàn toàn CMS khác (annhientra.vn) & chặn XSS trên counterDevId'
+      'Nhúng chuẩn xác Counter.dev (UTC+7) + cơ chế dự phòng chống AdBlock vào bomocdecor.vn, cô lập hoàn toàn CMS khác (annhientra.vn) & chặn XSS trên counterDevId'
+    )
+
+    // Suite 9B: Counter.dev First-Party Relay (/api/public/analytics) + SPA Virtual Pageview Tracking (Zero Fake Traffic)
+    vm.runInContext(`switchTab('WHOLESALE');`, vmCtx)
+    const vmTrackedWholesalePage = vm.runInContext(`STATE.lastTrackedPage;`, vmCtx)
+    vm.runInContext(`openProdModal('${senKemProd.id}');`, vmCtx)
+    const vmTrackedProductPage = vm.runInContext(`STATE.lastTrackedPage;`, vmCtx)
+    vm.runInContext(`closeProdModal(); switchTab('PRODUCTS');`, vmCtx)
+    const vmTrackedHomeReturn = vm.runInContext(`STATE.lastTrackedPage;`, vmCtx)
+
+    const analyticsCorsOkRes = await publicAnalyticsOptions(
+      new NextRequest('https://openvn-cms-pos-backend.onrender.com/api/public/analytics', {
+        method: 'OPTIONS',
+        headers: { Origin: 'https://bomocdecor.vn' },
+      })
+    )
+    const analyticsCorsEvilRes = await publicAnalyticsOptions(
+      new NextRequest('https://openvn-cms-pos-backend.onrender.com/api/public/analytics', {
+        method: 'OPTIONS',
+        headers: { Origin: 'https://evil-tracker.example.com' },
+      })
+    )
+    const analyticsEvilPostRes = await publicAnalyticsPost(
+      new NextRequest('https://openvn-cms-pos-backend.onrender.com/api/public/analytics', {
+        method: 'POST',
+        headers: {
+          Origin: 'https://evil-tracker.example.com',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({ type: 'visit', id: DEFAULT_COUNTER_DEV_ID, dryRun: true }),
+      })
+    )
+    const analyticsForeignUuidRes = await publicAnalyticsPost(
+      new NextRequest('https://openvn-cms-pos-backend.onrender.com/api/public/analytics', {
+        method: 'POST',
+        headers: {
+          Origin: 'https://bomocdecor.vn',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({
+          type: 'visit',
+          id: '11111111-2222-3333-4444-555555555555',
+          dryRun: true,
+        }),
+      })
+    )
+    const analyticsBotSkipRes = await publicAnalyticsPost(
+      new NextRequest('https://openvn-cms-pos-backend.onrender.com/api/public/analytics', {
+        method: 'POST',
+        headers: {
+          Origin: 'https://bomocdecor.vn',
+          'User-Agent': 'Mozilla/5.0 HeadlessChrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({ type: 'visit', id: DEFAULT_COUNTER_DEV_ID }),
+      })
+    )
+    const analyticsBotSkipJson = (await analyticsBotSkipRes.json()) as {
+      ok?: boolean
+      relayed?: boolean
+      skipped?: string
+    }
+    const analyticsDryRunRes = await publicAnalyticsPost(
+      new NextRequest('https://openvn-cms-pos-backend.onrender.com/api/public/analytics', {
+        method: 'POST',
+        headers: {
+          Origin: 'https://www.bomocdecor.vn',
+          'User-Agent':
+            'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Version/17.5 Mobile/15E148 Safari/604.1',
+          'Accept-Language': 'vi-VN,vi;q=0.9',
+        },
+        body: JSON.stringify({
+          type: 'visit',
+          id: DEFAULT_COUNTER_DEV_ID,
+          utcoffset: 7,
+          page: '/product/BM-DEC-SEN-KEM?utm_source=shopee',
+          referrer: 'https://bomocdecor.vn/?tab=WHOLESALE',
+          screen: '390x844',
+          dryRun: true,
+        }),
+      })
+    )
+    const analyticsDryRunJson = (await analyticsDryRunRes.json()) as {
+      ok?: boolean
+      relayed?: boolean
+      dryRun?: boolean
+      siteOrigin?: string
+      pagePath?: string
+      utcoffset?: number
+    }
+
+    assert(
+      vmTrackedWholesalePage === '/tab/wholesale' &&
+        vmTrackedProductPage === `/product/${senKemProd.sku}` &&
+        vmTrackedHomeReturn === '/' &&
+        analyticsCorsOkRes.status === 204 &&
+        analyticsCorsOkRes.headers.get('access-control-allow-origin') === 'https://bomocdecor.vn' &&
+        analyticsCorsEvilRes.status === 403 &&
+        analyticsEvilPostRes.status === 403 &&
+        analyticsForeignUuidRes.status === 403 &&
+        analyticsBotSkipRes.status === 200 &&
+        analyticsBotSkipJson.relayed === false &&
+        analyticsBotSkipJson.skipped === 'bot_or_loopback' &&
+        analyticsDryRunRes.status === 200 &&
+        analyticsDryRunJson.ok === true &&
+        analyticsDryRunJson.relayed === false &&
+        analyticsDryRunJson.dryRun === true &&
+        analyticsDryRunJson.siteOrigin === 'https://bomocdecor.vn' &&
+        analyticsDryRunJson.pagePath === '/product/BM-DEC-SEN-KEM' &&
+        analyticsDryRunJson.utcoffset === 7,
+      'S9B-COUNTER-DEV-FIRST-PARTY-RELAY-AND-SPA-VIRTUAL-PAGEVIEWS',
+      'Relay chính chủ /api/public/analytics chặn Origin lạ & UUID lạ (403), lọc Bot/Headless (0 traffic ảo), chuẩn hóa www->bomocdecor.vn & ghi nhận đủ đường dẫn SPA (/tab/wholesale, /product/SKU)'
     )
 
     // Suite 8: Always-On Continuity Shield (LKG Snapshot, Failover Order Spool, Idempotent Replay & 24-Table Cloud Backup)

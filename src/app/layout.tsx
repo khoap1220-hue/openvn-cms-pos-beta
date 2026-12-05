@@ -3,10 +3,12 @@ import { Geist, Geist_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/cms/theme-provider";
+import { CounterAnalyticsBridge } from "@/components/cms/counter-analytics-bridge";
 import { ShopProfileProvider, type ShopProfileConfig } from "@/lib/shop-profile";
 import {
   DEFAULT_COUNTER_DEV_ID,
   DEFAULT_COUNTER_UTC_OFFSET,
+  DEFAULT_STOREFRONT_CONFIG,
   getStorefrontConfigForCurrentCms,
   sanitizeCounterDevId,
 } from "@/lib/storefront-config";
@@ -57,8 +59,12 @@ async function resolveInitialLayoutContextServer(): Promise<{
   profile: ShopProfileConfig;
   counterDevId: string;
   counterUtcOffset: number;
+  cmsBackendOrigin: string;
 }> {
   const envCounterId = sanitizeCounterDevId(process.env.NEXT_PUBLIC_COUNTER_DEV_ID);
+  const envBackendOrigin =
+    process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL?.trim() ||
+    DEFAULT_STOREFRONT_CONFIG.cmsBackendOrigin;
   try {
     const { brandProfile, config } = await getStorefrontConfigForCurrentCms();
     const cleanedName =
@@ -89,12 +95,14 @@ async function resolveInitialLayoutContextServer(): Promise<{
       },
       counterDevId: resolvedCounterId,
       counterUtcOffset: config.counterUtcOffset ?? DEFAULT_COUNTER_UTC_OFFSET,
+      cmsBackendOrigin: config.cmsBackendOrigin || envBackendOrigin,
     };
   } catch {
     return {
       profile: NEUTRAL_FALLBACK_PROFILE,
       counterDevId: envCounterId || DEFAULT_COUNTER_DEV_ID,
       counterUtcOffset: DEFAULT_COUNTER_UTC_OFFSET,
+      cmsBackendOrigin: envBackendOrigin,
     };
   }
 }
@@ -146,6 +154,7 @@ export default async function RootLayout({
     profile: initialProfile,
     counterDevId,
     counterUtcOffset,
+    cmsBackendOrigin,
   } = await resolveInitialLayoutContextServer();
   return (
     <html lang="vi" suppressHydrationWarning>
@@ -167,6 +176,13 @@ export default async function RootLayout({
             {children}
           </ShopProfileProvider>
         </ThemeProvider>
+        {counterDevId ? (
+          <CounterAnalyticsBridge
+            counterDevId={counterDevId}
+            utcOffset={counterUtcOffset}
+            backendOrigin={cmsBackendOrigin}
+          />
+        ) : null}
         <Toaster />
       </body>
     </html>

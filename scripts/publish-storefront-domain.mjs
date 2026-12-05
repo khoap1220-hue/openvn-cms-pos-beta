@@ -2470,6 +2470,9 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 
   <script>
     window.__OPENVN_STOREFRONT_BOOTSTRAP__ = ${jsonBootstrap};
+    var COUNTER_DEV_ID = '${safeCounterDevId}';
+    var COUNTER_UTC_OFFSET = ${safeCounterUtcOffset};
+    var COUNTER_BOT_RE = /headlesschrome|phantomjs|playwright|puppeteer|selenium|webdriver|cypress|lighthouse/i;
     var STATE = {
       data: window.__OPENVN_STOREFRONT_BOOTSTRAP__,
       tab: 'PRODUCTS',
@@ -2489,6 +2492,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       modalTab: 'OVERVIEW',
       zoomOpen: false,
       lastFocusedEl: null,
+      lastTrackedPage: '',
       checkoutDraft: { name: '', phone: '', addr: '', note: '' },
       completedOrder: null
     };
@@ -2525,6 +2529,143 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     function healthEndpoint() {
       var origin = (STATE.data && STATE.data.config && STATE.data.config.cmsBackendOrigin) || 'https://openvn-cms-pos-backend.onrender.com';
       return origin.replace(/\\/+$/, '') + '/api/health';
+    }
+    function analyticsEndpoint() {
+      var origin = (STATE.data && STATE.data.config && STATE.data.config.cmsBackendOrigin) || 'https://openvn-cms-pos-backend.onrender.com';
+      return origin.replace(/\\/+$/, '') + '/api/public/analytics';
+    }
+    function isRealAnalyticsVisitorClient() {
+      try {
+        if (!COUNTER_DEV_ID || typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+        if (navigator.webdriver) return false;
+        var ua = String(navigator.userAgent || '');
+        if (!ua || COUNTER_BOT_RE.test(ua)) return false;
+        var host = String((window.location && window.location.hostname) || '').toLowerCase();
+        if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.slice(-6) === '.local' || host.slice(-5) === '.test') {
+          return false;
+        }
+        if (window.localStorage && window.localStorage.getItem('doNotTrack')) return false;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function didCounterCdnLoadClient() {
+      try {
+        if (!window.performance || typeof window.performance.getEntriesByName !== 'function') return false;
+        var entries = window.performance.getEntriesByName('https://cdn.counter.dev/script.js');
+        return Boolean(entries && entries.length > 0);
+      } catch (e) {
+        return false;
+      }
+    }
+    function sendCounterRelayClient(payload, preferBeacon) {
+      try {
+        var ep = analyticsEndpoint();
+        var body = JSON.stringify(payload);
+        if (preferBeacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          if (navigator.sendBeacon(ep, body)) return;
+        }
+        if (typeof fetch === 'function') {
+          fetch(ep, { method: 'POST', body: body, keepalive: true, cache: 'no-store' }).catch(function() {});
+        }
+      } catch (e) {}
+    }
+    function trackStorefrontPageClient(rawPath) {
+      try {
+        if (!COUNTER_DEV_ID) return;
+        var base = String(rawPath || '/').split('?')[0].split('#')[0].trim() || '/';
+        var cleanPath = (base.charAt(0) === '/' ? base : '/' + base).slice(0, 160);
+        if (STATE.lastTrackedPage === cleanPath) return;
+        STATE.lastTrackedPage = cleanPath;
+        if (!isRealAnalyticsVisitorClient()) return;
+        if (didCounterCdnLoadClient() && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          try {
+            var sent = navigator.sendBeacon(
+              'https://t.counter.dev/trackpage',
+              new URLSearchParams({ id: COUNTER_DEV_ID, utcoffset: String(COUNTER_UTC_OFFSET), page: cleanPath })
+            );
+            if (sent) return;
+          } catch (e2) {}
+        }
+        sendCounterRelayClient({
+          type: 'pageview',
+          id: COUNTER_DEV_ID,
+          utcoffset: COUNTER_UTC_OFFSET,
+          page: cleanPath
+        }, false);
+      } catch (e) {}
+    }
+    function initCounterAnalyticsFallbackClient() {
+      try {
+        if (!isRealAnalyticsVisitorClient()) return;
+        var bootAt = Date.now();
+        function buildVisitPayload(alsoPv) {
+          var scr = (window.screen && window.screen.width && window.screen.height)
+            ? (window.screen.width + 'x' + window.screen.height)
+            : '';
+          return {
+            type: 'visit',
+            alsoPageview: Boolean(alsoPv),
+            id: COUNTER_DEV_ID,
+            utcoffset: COUNTER_UTC_OFFSET,
+            page: (window.location && window.location.pathname) || '/',
+            referrer: (typeof document !== 'undefined' && document.referrer) ? document.referrer : '',
+            screen: scr
+          };
+        }
+        if (!window.__cdFetchWrapped && typeof window.fetch === 'function') {
+          var origFetch = window.fetch.bind(window);
+          window.__cdFetchWrapped = true;
+          window.fetch = function(input, init) {
+            var rawUrl = typeof input === 'string' ? input : (input && input.url ? String(input.url) : '');
+            if (rawUrl.indexOf('https://t.counter.dev/track') === 0) {
+              return origFetch(input, init)
+                .then(function(res) {
+                  window.__cdTrackDelivered = true;
+                  return res;
+                })
+                .catch(function(err) {
+                  if (!window.__cdTrackDelivered) {
+                    window.__cdTrackDelivered = true;
+                    sendCounterRelayClient(buildVisitPayload(true), false);
+                  }
+                  throw err;
+                });
+            }
+            return origFetch(input, init);
+          };
+        }
+        setTimeout(function() {
+          try {
+            var swaSet = window.sessionStorage && window.sessionStorage.getItem('_swa');
+            if (!window.__cdTrackDelivered && !swaSet) {
+              if (window.sessionStorage) window.sessionStorage.setItem('_swa', '1');
+              window.__cdTrackDelivered = true;
+              sendCounterRelayClient(buildVisitPayload(!didCounterCdnLoadClient()), false);
+            }
+          } catch (e2) {}
+        }, 5200);
+        function onEarlyExit() {
+          try {
+            if (Date.now() - bootAt < 600) return;
+            var swaSet = window.sessionStorage && window.sessionStorage.getItem('_swa');
+            if (!window.__cdTrackDelivered && !swaSet) {
+              if (window.sessionStorage) window.sessionStorage.setItem('_swa', '1');
+              window.__cdTrackDelivered = true;
+              sendCounterRelayClient(buildVisitPayload(!didCounterCdnLoadClient()), true);
+            }
+          } catch (e3) {}
+        }
+        if (window.addEventListener) {
+          window.addEventListener('pagehide', onEarlyExit);
+        }
+        if (document && document.addEventListener) {
+          document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'hidden') onEarlyExit();
+          });
+        }
+      } catch (e) {}
     }
     function prewarmBackendClient() {
       try {
@@ -3161,6 +3302,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }
 
     function switchTab(tab) {
+      var prevTab = STATE.tab;
       STATE.tab = tab;
       var heroSec = document.getElementById('heroSection');
       if (heroSec) heroSec.classList.toggle('hidden', tab !== 'PRODUCTS');
@@ -3174,6 +3316,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           else btn.removeAttribute('aria-current');
         }
       });
+      if (tab === 'WHOLESALE') trackStorefrontPageClient('/tab/wholesale');
+      else if (tab === 'CONTACT') trackStorefrontPageClient('/tab/contact');
+      else if (tab === 'TRACKING') trackStorefrontPageClient('/tab/tracking');
+      else if (tab === 'PRODUCTS' && prevTab !== 'PRODUCTS') trackStorefrontPageClient('/');
       var beh = prefersReducedMotionClient() ? 'auto' : 'smooth';
       if (tab === 'PRODUCTS') {
         window.scrollTo({ top: 0, behavior: beh });
@@ -4297,6 +4443,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       syncUrlSkuParam(p.sku);
+      if (p.sku) trackStorefrontPageClient('/product/' + String(p.sku));
       syncBodyScrollLock();
       updateMobileCartBar();
       if (!switchingSibling) {
@@ -4880,6 +5027,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     renderWholesaleSection();
     renderContactSection();
     applyDeepLinkQuery();
+    initCounterAnalyticsFallbackClient();
     setInterval(function() {
       if (STATE.carouselPaused || STATE.tab !== 'PRODUCTS' || prefersReducedMotionClient()) return;
       var b = STATE.data && STATE.data.config && STATE.data.config.banners;
