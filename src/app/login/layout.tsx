@@ -10,10 +10,12 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
       title: `Đăng nhập Ca trực — ${brandName}`,
       description: `Cổng đăng nhập nhân sự & phân quyền vai trò của ${brandName}.`,
+      robots: { index: false, follow: false },
     }
   } catch {
     return {
       title: 'Đăng nhập Ca trực & Phân quyền Vai trò',
+      robots: { index: false, follow: false },
     }
   }
 }

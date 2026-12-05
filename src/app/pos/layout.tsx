@@ -10,10 +10,12 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
       title: `POS Bán hàng tại kho — ${brandName}`,
       description: `Quầy bán hàng tại kho trực tiếp (${brandName}).`,
+      robots: { index: false, follow: false },
     }
   } catch {
     return {
       title: 'POS Bán hàng tại kho',
+      robots: { index: false, follow: false },
     }
   }
 }

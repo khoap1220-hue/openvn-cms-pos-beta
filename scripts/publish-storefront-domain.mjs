@@ -18,6 +18,31 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PrismaClient } from '@prisma/client'
+import {
+  buildMerchantOfferSubgraph,
+  buildProductSeoSlug,
+  buildStorefrontFaqEntries,
+  generateCollectionSeoPageHtml,
+  generateContactSeoPageHtml,
+  generateLlmsTxt,
+  generateProductSeoPageHtml,
+  generateStorefrontRobotsTxt,
+  generateStorefrontSitemapXml,
+  generateWholesaleSeoPageHtml,
+  resolveSeoCategoryHubs,
+} from '../src/lib/storefront-seo.mjs'
+
+export {
+  buildProductSeoSlug,
+  generateCollectionSeoPageHtml,
+  generateContactSeoPageHtml,
+  generateLlmsTxt,
+  generateProductSeoPageHtml,
+  generateStorefrontRobotsTxt,
+  generateStorefrontSitemapXml,
+  generateWholesaleSeoPageHtml,
+  resolveSeoCategoryHubs,
+}
 
 let _prisma = null
 function getPrisma() {
@@ -1082,10 +1107,15 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         brandName: cleanedBrandStr,
       }),
     },
-    products: (snapshot.products || []).map((p) => ({
-      ...p,
-      cleanTitle: formatDisplayTitleMjs(p.cleanTitle || p.name, p.variantLabel) || p.cleanTitle || p.name,
-    })),
+    products: (snapshot.products || []).map((p) => {
+      const displayClean =
+        formatDisplayTitleMjs(p.cleanTitle || p.name, p.variantLabel) || p.cleanTitle || p.name
+      return {
+        ...p,
+        cleanTitle: displayClean,
+        seoSlug: buildProductSeoSlug({ ...p, cleanTitle: displayClean }),
+      }
+    }),
   }
   const jsonBootstrap = JSON.stringify(sanitizedBootstrapSnapshot).replace(/<\//g, '<\\/')
   const tiers = snapshot.config.wholesaleTiers || []
@@ -1149,7 +1179,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         heroStageInit.mobileImageUrl
           ? `<source media="(max-width: 640px)" srcset="${escapeHtml(heroStageInit.mobileImageUrl)}" />`
           : ''
-      }<img src="${escapeHtml(heroStageInit.imageUrl)}" alt="${escapeHtml(heroStageInit.alt)}" referrerpolicy="no-referrer" /></picture>${stageCaptionHtml}</button>`
+      }<img src="${escapeHtml(heroStageInit.imageUrl)}" alt="${escapeHtml(heroStageInit.alt)}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" /></picture>${stageCaptionHtml}</button>`
     : ''
   const stripColsInit = Math.min(3, Math.max(1, heroStageInit.stripProducts.length || 3))
   const heroFeaturedStripHtml =
@@ -1199,19 +1229,32 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             item: {
               '@type': 'Product',
               sku: p.sku,
-              name: p.cleanTitle || p.name,
+              name: p.variantLabel ? `${p.cleanTitle || p.name} (${p.variantLabel})` : p.cleanTitle || p.name,
               description: cleanLdDesc,
-              ...(ldImages ? { image: ldImages } : {}),
-              offers: {
-                '@type': 'Offer',
-                priceCurrency: 'VND',
-                price: Math.max(0, Math.round(Number(p.retailPrice) || 0)),
-                availability:
-                  p.availableToOrder !== false
-                    ? 'https://schema.org/InStock'
-                    : 'https://schema.org/OutOfStock',
-                url: `https://${snapshot.config.customDomain}/?sku=${encodeURIComponent(p.sku)}`,
+              mpn: p.sku,
+              brand: {
+                '@type': 'Brand',
+                name: cleanedBrandStr,
               },
+              ...(p.weightGram > 0
+                ? {
+                    weight: {
+                      '@type': 'QuantitativeValue',
+                      value: p.weightGram,
+                      unitCode: 'GRM',
+                    },
+                  }
+                : {}),
+              ...(ldImages ? { image: ldImages } : {}),
+              offers: buildMerchantOfferSubgraph(
+                snapshot.config,
+                snapshot.config.customDomain,
+                p.retailPrice,
+                p.availableToOrder !== false
+                  ? 'https://schema.org/InStock'
+                  : 'https://schema.org/OutOfStock',
+                `https://${snapshot.config.customDomain}/san-pham/${p.seoSlug || buildProductSeoSlug(p)}/`
+              ),
             },
           }
         })
@@ -1220,11 +1263,15 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   const cleanHotlineLd = String(snapshot.config.contact?.hotline || '').trim()
   const cleanEmailLd = String(snapshot.config.contact?.email || '').trim()
 
+  const seoCategoryHubs = resolveSeoCategoryHubs(sanitizedBootstrapSnapshot)
+  const seoFaqEntries = buildStorefrontFaqEntries(sanitizedBootstrapSnapshot)
+
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Store',
+        '@id': `https://${snapshot.config.customDomain}/#store`,
         name: cleanedBrandStr,
         url: `https://${snapshot.config.customDomain}/`,
         description: snapshot.config.heroSubtitle,
@@ -1243,9 +1290,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       },
       {
         '@type': 'WebSite',
+        '@id': `https://${snapshot.config.customDomain}/#website`,
         name: cleanedBrandStr,
         url: `https://${snapshot.config.customDomain}/`,
         inLanguage: 'vi-VN',
+        publisher: { '@id': `https://${snapshot.config.customDomain}/#store` },
         potentialAction: {
           '@type': 'SearchAction',
           target: `https://${snapshot.config.customDomain}/?q={search_term_string}`,
@@ -1262,8 +1311,94 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             },
           ]
         : []),
+      ...(seoFaqEntries.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: seoFaqEntries.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   }).replace(/<\//g, '<\\/')
+
+  const ssrProductCardsHtml = !isClosedInit
+    ? (sanitizedBootstrapSnapshot.products || [])
+        .map((p, idx) => {
+          const wsList = wsAllowedInit ? p.wholesalePrices || [] : []
+          const firstWs = wsList[0]
+          const bestWs = wsList[wsList.length - 1]
+          const cardTitle = p.cleanTitle || p.name
+          const slugPath = `/san-pham/${escapeHtml(p.seoSlug || buildProductSeoSlug(p))}/`
+          const retailVnd = `${Math.max(0, Math.round(Number(p.retailPrice) || 0)).toLocaleString('vi-VN')} ₫`
+          return (
+            `<article class="prod-card">` +
+            `<a href="${slugPath}" class="prod-img-wrap" aria-label="Xem nhanh ${escapeHtml(cardTitle)}" onclick="return openProdIdx(event,${idx})">` +
+            (p.image
+              ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(cardTitle)}" width="360" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+              : '') +
+            (p.variantLabel ? `<span class="badge-var">${escapeHtml(p.variantLabel)}</span>` : '') +
+            (bestWs
+              ? `<span class="badge-ws">Sỉ từ ${Math.round(bestWs.unitPrice).toLocaleString('vi-VN')} ₫</span>`
+              : '') +
+            `</a>` +
+            `<div class="prod-body">` +
+            `<div>` +
+            `<div class="sku-line"><span class="stock-ok">${escapeHtml(p.stockLabel || 'Sẵn sàng đặt')}</span></div>` +
+            `<h3 class="prod-title"><a href="${slugPath}" class="prod-title-btn" onclick="return openProdIdx(event,${idx})">${escapeHtml(cardTitle)}</a></h3>` +
+            (p.variantLabel
+              ? `<div class="prod-var-txt">Phân loại: ${escapeHtml(p.variantLabel)}</div>`
+              : '') +
+            `</div>` +
+            `<div class="price-area">` +
+            `<div><span class="retail-price">${retailVnd}</span> <small style="color:#57534e">/ ${escapeHtml(p.unit || 'SP')}</small></div>` +
+            (firstWs
+              ? `<div class="ws-hint">Giá sỉ từ ${firstWs.minQty} SP: <strong class="money">${Math.round(firstWs.unitPrice).toLocaleString('vi-VN')} ₫</strong></div>`
+              : '') +
+            `<div class="card-actions">` +
+            `<a href="${slugPath}" class="btn-sm-out" onclick="return openProdIdx(event,${idx})">Chi tiết</a>` +
+            (p.availableToOrder !== false
+              ? `<button type="button" class="btn-sm-buy" onclick="addProdIdxToCart(${idx},1)">+ Chọn mua</button>`
+              : `<button type="button" class="btn-sm-out" disabled style="opacity:0.55;cursor:not-allowed;">Tạm hết hàng</button>`) +
+            `</div>` +
+            `</div>` +
+            `</div>` +
+            `</article>`
+          )
+        })
+        .join('')
+    : ''
+
+  const seoHubLinksHtml =
+    !isClosedInit && seoCategoryHubs.length > 0
+      ? `<nav class="seo-hub-nav" aria-label="Chuyên mục sản phẩm nổi bật"><span class="seo-hub-lbl">Chuyên mục chính:</span>${seoCategoryHubs
+          .map(
+            (h) =>
+              `<a class="seo-hub-pill" href="/danh-muc/${escapeHtml(h.slug)}/">${escapeHtml(h.title)} (${h.products.length})</a>`
+          )
+          .join('')}${
+          wsAllowedInit
+            ? `<a class="seo-hub-pill ws" href="/bang-gia-si/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('WHOLESALE');}">Bảng giá sỉ &amp; Gia công OEM</a>`
+            : ''
+        }</nav>`
+      : ''
+
+  const seoFaqSectionHtml =
+    !isClosedInit && seoFaqEntries.length > 0
+      ? `<section id="seoFaqSection" class="seo-faq-wrap" aria-label="Câu hỏi thường gặp"><h2>Câu Hỏi Thường Gặp &amp; Chính Sách Tại ${brandName}</h2><div class="seo-faq-list">${seoFaqEntries
+          .map(
+            (f, idx) =>
+              `<details class="seo-faq-item"${idx === 0 ? ' open' : ''}><summary>${escapeHtml(f.question)}</summary><p>${escapeHtml(f.answer)}</p></details>`
+          )
+          .join('')}</div></section>`
+      : ''
 
   const footerHotlineHtml = cleanHotlineLd
     ? `<p id="footerHotline">Hotline / Zalo: ${escapeHtml(cleanHotlineLd)}</p>`
@@ -1298,7 +1433,12 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${brandName} — Sản phẩm Thủ công, Bảng Giá Sỉ &amp; Liên hệ Chính thức (${domain})</title>
   <meta name="description" content="${heroSub}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://${domain}/" />
+  <link rel="alternate" type="text/plain" href="https://${domain}/llms.txt" title="${brandName} — AI &amp; LLM Catalog" />
+  <link rel="preconnect" href="https://down-vn.img.susercontent.com" crossorigin />
+  <link rel="dns-prefetch" href="${escapeHtml(snapshot.config.cmsBackendOrigin)}" />
+  ${heroStageInit.hasStageImage && heroStageInit.imageUrl ? `<link rel="preload" as="image" href="${escapeHtml(heroStageInit.imageUrl)}" fetchpriority="high" />` : ''}
   ${shopLogoUrl ? `<link rel="icon" href="${shopLogoUrl}" />` : ''}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
@@ -1340,6 +1480,17 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }
     body.has-mobile-bar { padding-bottom: 86px; }
     @media (min-width: 641px) { body.has-mobile-bar { padding-bottom: 0; } }
+    .seo-hub-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .seo-hub-lbl { font-size: 12px; font-weight: 750; color: var(--muted); }
+    .seo-hub-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; color: var(--text); transition: border-color 0.15s, background 0.15s; }
+    .seo-hub-pill:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+    .seo-hub-pill.ws { border-color: #efd6b8; background: var(--brand-soft); color: var(--brand-dark); }
+    .seo-faq-wrap { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .seo-faq-wrap h2 { font-size: 17px; margin-bottom: 12px; }
+    .seo-faq-list { display: grid; gap: 9px; }
+    .seo-faq-item { border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; background: #faf8f5; }
+    .seo-faq-item summary { font-size: 13.5px; font-weight: 750; cursor: pointer; color: var(--text); }
+    .seo-faq-item p { margin-top: 7px; font-size: 13px; color: var(--muted); line-height: 1.58; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -2288,7 +2439,9 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         </div>
         <div id="catFilterRow" class="cat-filter-row"></div>
       </div>
-      <div class="prod-grid" id="productGrid"></div>
+      ${seoHubLinksHtml}
+      <div class="prod-grid" id="productGrid">${ssrProductCardsHtml}</div>
+      ${seoFaqSectionHtml}
     </section>
 
     <!-- TAB 2: WHOLESALE -->
@@ -2423,9 +2576,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       </div>
       <div>
         <h3>Dành cho Khách hàng &amp; Đối tác</h3>
-        <p id="footerWsRow" class="${snapshot.config.wholesaleEnabled === false ? 'hidden' : ''}"><a href="#wholesale" onclick="switchTab('WHOLESALE'); return false;">• Bảng giá sỉ tận xưởng (Từ ${minWsQtyInit}+ SP)</a></p>
-        <p><a href="#contact" onclick="switchTab('CONTACT'); return false;">• Đặt gia công quà tặng doanh nghiệp (OEM)</a></p>
-        <p><a href="#tracking" onclick="switchTab('TRACKING'); return false;">• Tra cứu trạng thái đơn hàng</a></p>
+        <p id="footerWsRow" class="${snapshot.config.wholesaleEnabled === false ? 'hidden' : ''}"><a href="/bang-gia-si/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('WHOLESALE');}">• Bảng giá sỉ tận xưởng (Từ ${minWsQtyInit}+ SP)</a></p>
+        <p><a href="/lien-he/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('CONTACT');}">• Đặt gia công quà tặng doanh nghiệp (OEM)</a></p>
+        <p><a href="/?tab=TRACKING" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('TRACKING');}">• Tra cứu trạng thái đơn hàng</a></p>
+        <p class="footer-note"><a href="/sitemap.xml">Sơ đồ trang (Sitemap)</a> · <a href="/llms.txt">Dữ liệu AI (llms.txt)</a></p>
       </div>
       <div>
         <h3>Kết nối Đa kênh</h3>
@@ -3977,22 +4131,23 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             (firstWs ? '<div class="ws-hint">Giá sỉ từ ' + firstWs.minQty + ' SP: <strong class="money">' + fmtVND(firstWs.unitPrice) + '</strong></div>' : '');
         }
         var addQty = (STATE.priceMode === 'WHOLESALE' && firstWs) ? firstWs.minQty : 1;
+        var pHref = '/san-pham/' + esc(p.seoSlug || p.sku || 'san-pham') + '/';
         return '<article class="prod-card">' +
-          '<button type="button" class="prod-img-wrap" aria-label="Xem nhanh ' + esc(cardTitle) + '" onclick="openProdModal(\\'' + jsAttr(p.id) + '\\')">' +
-            (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(cardTitle) + '" loading="lazy" />' : '') +
+          '<a href="' + pHref + '" class="prod-img-wrap" aria-label="Xem nhanh ' + esc(cardTitle) + '" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(p.id) + '\\');}">' +
+            (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(cardTitle) + '" width="360" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' : '') +
             (p.variantLabel ? '<span class="badge-var">' + esc(p.variantLabel) + '</span>' : '') +
             (bestWs ? '<span class="badge-ws">Sỉ từ ' + fmtVND(bestWs.unitPrice) + '</span>' : '') +
-          '</button>' +
+          '</a>' +
           '<div class="prod-body">' +
             '<div>' +
               '<div class="sku-line"><span class="stock-ok">' + esc(p.stockLabel || 'Sẵn sàng đặt') + '</span></div>' +
-              '<h3 class="prod-title"><button type="button" class="prod-title-btn" onclick="openProdModal(\\'' + jsAttr(p.id) + '\\')">' + esc(cardTitle) + '</button></h3>' +
+              '<h3 class="prod-title"><a href="' + pHref + '" class="prod-title-btn" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(p.id) + '\\');}">' + esc(cardTitle) + '</a></h3>' +
               (p.variantLabel ? '<div class="prod-var-txt">Phân loại: ' + esc(p.variantLabel) + '</div>' : '') +
             '</div>' +
             '<div class="price-area">' +
               priceHtml +
               '<div class="card-actions">' +
-                '<button type="button" class="btn-sm-out" onclick="openProdModal(\\'' + jsAttr(p.id) + '\\')">Chi tiết</button>' +
+                '<a href="' + pHref + '" class="btn-sm-out" style="display:inline-flex;align-items:center;justify-content:center;" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(p.id) + '\\');}">Chi tiết</a>' +
                 (canBuy
                   ? '<button type="button" class="btn-sm-buy" onclick="addToCart(\\'' + jsAttr(p.id) + '\\',' + addQty + ')">+ ' + (addQty > 1 ? 'Thêm ' + addQty + ' SP' : 'Chọn mua') + '</button>'
                   : '<button type="button" class="btn-sm-out" disabled style="opacity:0.55;cursor:not-allowed;">Tạm hết hàng</button>') +
@@ -4416,6 +4571,19 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           '</div>' +
         '</div>' +
         relatedHtml;
+    }
+
+    function openProdIdx(ev, idx) {
+      if (ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || (typeof ev.button === 'number' && ev.button !== 0))) return true;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var p = ((STATE.data && STATE.data.products) || [])[idx];
+      if (p && p.id) openProdModal(p.id);
+      return false;
+    }
+
+    function addProdIdxToCart(idx, qty) {
+      var p = ((STATE.data && STATE.data.products) || [])[idx];
+      if (p && p.id) addToCart(p.id, qty || 1);
     }
 
     function openProdModal(prodId) {
@@ -5049,35 +5217,6 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 `
 }
 
-export function generateStorefrontSitemapXml(snapshot) {
-  const domain = String(snapshot?.config?.customDomain || 'bomocdecor.vn').trim()
-  const isClosed = Boolean(snapshot?.storefrontClosed || snapshot?.config?.enabled === false)
-  const wsAllowed = !isClosed && snapshot?.config?.wholesaleEnabled !== false
-  const urls = [{ loc: `https://${domain}/`, changefreq: 'daily', priority: '1.0' }]
-  if (wsAllowed) {
-    urls.push({ loc: `https://${domain}/?tab=WHOLESALE`, changefreq: 'daily', priority: '0.9' })
-  }
-  urls.push({ loc: `https://${domain}/?tab=CONTACT`, changefreq: 'weekly', priority: '0.8' })
-  if (!isClosed && Array.isArray(snapshot?.products)) {
-    for (const p of snapshot.products.slice(0, 100)) {
-      if (p?.sku) {
-        urls.push({
-          loc: `https://${domain}/?sku=${encodeURIComponent(String(p.sku))}`,
-          changefreq: 'daily',
-          priority: '0.8',
-        })
-      }
-    }
-  }
-  const body = urls
-    .map(
-      (u) =>
-        `  <url><loc>${escapeHtml(u.loc)}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
-    )
-    .join('\n')
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
-}
-
 async function main() {
   const prisma = getPrisma()
   const snapshot = await buildCmsStorefrontSnapshot()
@@ -5114,9 +5253,56 @@ async function main() {
     JSON.stringify(snapshot, null, 2),
     'utf8'
   )
+
+  const isClosed = Boolean(snapshot.storefrontClosed || snapshot.config?.enabled === false)
+  const wsAllowed = !isClosed && snapshot.config?.wholesaleEnabled !== false
+  const seoHubs = resolveSeoCategoryHubs(snapshot)
+
+  if (!isClosed) {
+    for (const p of snapshot.products || []) {
+      if (!p?.sku) continue
+      const slug = buildProductSeoSlug(p)
+      const pDir = path.join(stageDir, 'san-pham', slug)
+      fs.mkdirSync(pDir, { recursive: true })
+      fs.writeFileSync(
+        path.join(pDir, 'index.html'),
+        generateProductSeoPageHtml(snapshot, p, seoHubs),
+        'utf8'
+      )
+    }
+    for (const hub of seoHubs) {
+      const hDir = path.join(stageDir, 'danh-muc', hub.slug)
+      fs.mkdirSync(hDir, { recursive: true })
+      fs.writeFileSync(
+        path.join(hDir, 'index.html'),
+        generateCollectionSeoPageHtml(snapshot, hub),
+        'utf8'
+      )
+    }
+    if (wsAllowed) {
+      const wsDir = path.join(stageDir, 'bang-gia-si')
+      fs.mkdirSync(wsDir, { recursive: true })
+      fs.writeFileSync(
+        path.join(wsDir, 'index.html'),
+        generateWholesaleSeoPageHtml(snapshot),
+        'utf8'
+      )
+    }
+  }
+
+  const contactDir = path.join(stageDir, 'lien-he')
+  fs.mkdirSync(contactDir, { recursive: true })
+  fs.writeFileSync(
+    path.join(contactDir, 'index.html'),
+    generateContactSeoPageHtml(snapshot),
+    'utf8'
+  )
+
+  fs.writeFileSync(path.join(stageDir, 'llms.txt'), generateLlmsTxt(snapshot, false), 'utf8')
+  fs.writeFileSync(path.join(stageDir, 'llms-full.txt'), generateLlmsTxt(snapshot, true), 'utf8')
   fs.writeFileSync(
     path.join(stageDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\nSitemap: https://${domain}/sitemap.xml\n`,
+    generateStorefrontRobotsTxt(domain),
     'utf8'
   )
   fs.writeFileSync(

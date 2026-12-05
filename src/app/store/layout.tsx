@@ -30,10 +30,27 @@ export async function generateMetadata(): Promise<Metadata> {
     const coverImg =
       config.banners?.coverBannerUrl || config.banners?.carouselBanners?.[0]?.imageUrl || ''
 
+    const canonicalHref = config.customDomain
+      ? `https://${config.customDomain}/`
+      : `${(config.cmsBackendOrigin || 'https://openvn-cms-pos-backend.onrender.com').replace(/\/+$/, '')}/store`
+
     return {
       applicationName: displayBrand,
       title,
       description,
+      alternates: {
+        canonical: canonicalHref,
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      },
       openGraph: {
         type: 'website',
         locale: 'vi_VN',

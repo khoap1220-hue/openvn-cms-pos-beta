@@ -25,10 +25,20 @@ import {
   selectEffectiveShopeeDraft,
 } from '../src/lib/shopee-banner-sync'
 import {
+  buildProductSeoSlug,
+  generateCollectionSeoPageHtml,
+  generateContactSeoPageHtml,
+  generateLlmsTxt,
+  generateProductSeoPageHtml,
   generateStandaloneStorefrontHtml,
+  generateStorefrontRobotsTxt,
   generateStorefrontSitemapXml,
+  generateWholesaleSeoPageHtml,
   normalizeSnapshotBanners,
+  resolveSeoCategoryHubs,
 } from './publish-storefront-domain.mjs'
+import { GET as llmsTxtGet } from '../src/app/llms.txt/route'
+import { GET as llmsFullTxtGet } from '../src/app/llms-full.txt/route'
 import {
   buildStorefrontCartStorageKey,
   buildStorefrontProductShareUrl,
@@ -920,15 +930,19 @@ async function main() {
     })
     assert(
       Array.isArray(parsedLd?.['@graph']) &&
-        parsedLd!['@graph']!.length === 3 &&
+        parsedLd!['@graph']!.length === 4 &&
+        parsedLd!['@graph']!.some((n) => n['@type'] === 'FAQPage') &&
+        JSON.stringify(parsedLd).includes('OfferShippingDetails') &&
+        JSON.stringify(parsedLd).includes('MerchantReturnPolicy') &&
         !JSON.stringify(parsedLd).includes('costPrice') &&
-        openSitemap.includes('https://bomocdecor.vn/?tab=WHOLESALE') &&
-        openSitemap.includes('https://bomocdecor.vn/?sku=BM-TEA-10') &&
-        !retailOnlySitemap.includes('tab=WHOLESALE') &&
-        !closedSitemap.includes('tab=WHOLESALE') &&
-        !closedSitemap.includes('?sku='),
+        openSitemap.includes('https://bomocdecor.vn/bang-gia-si/') &&
+        openSitemap.includes('https://bomocdecor.vn/san-pham/bm-tea-10/') &&
+        !openSitemap.includes('?sku=') &&
+        !retailOnlySitemap.includes('/bang-gia-si/') &&
+        !closedSitemap.includes('/bang-gia-si/') &&
+        !closedSitemap.includes('/san-pham/'),
       'S3-JSONLD-PRODUCT-SCHEMA-AND-SITEMAP',
-      'Xuất chuẩn JSON-LD @graph (0 costPrice) & Sitemap XML tự ẩn WHOLESALE/SP khi tắt kênh sỉ hoặc đóng cửa hàng'
+      'Xuất chuẩn JSON-LD @graph 4 nút (Store + WebSite + Merchant ItemList + FAQPage, 0 costPrice) & Image Sitemap canonical sạch (/bang-gia-si/, /san-pham/...) tự ẩn khi tắt kênh sỉ/đóng cửa hàng'
     )
 
     // Verify Hero Atelier Redesign: Diverse Showcase Selection, Dynamic Wholesale Summary & Zero Emoji Icons
@@ -2231,6 +2245,70 @@ async function main() {
         analyticsDryRunJson.utcoffset === 7,
       'S9B-COUNTER-DEV-FIRST-PARTY-RELAY-AND-SPA-VIRTUAL-PAGEVIEWS',
       'Relay chính chủ /api/public/analytics chặn Origin lạ & UUID lạ (403), lọc Bot/Headless (0 traffic ảo), chuẩn hóa www->bomocdecor.vn & ghi nhận đủ đường dẫn SPA (/tab/wholesale, /product/SKU)'
+    )
+
+    // Suite 10: Full-Stack SEO, Static SSR Product/Category/Wholesale Pages, Google Merchant Rich Schema & AI/LLM Discovery (llms.txt)
+    const seoHubsLive = resolveSeoCategoryHubs(livePubData)
+    const all18SlugsInSsrHome = livePubData.products.every((p) =>
+      liveStandaloneHtml.includes(`/san-pham/${buildProductSeoSlug(p)}/`)
+    )
+    const sampleProdPageHtml = generateProductSeoPageHtml(livePubData, senKemProd, seoHubsLive)
+    const sampleProdSlug = buildProductSeoSlug(senKemProd)
+    const sampleColPageHtml = seoHubsLive[0]
+      ? generateCollectionSeoPageHtml(livePubData, seoHubsLive[0])
+      : ''
+    const sampleWsPageHtml = generateWholesaleSeoPageHtml(livePubData)
+    const sampleContactPageHtml = generateContactSeoPageHtml(livePubData)
+    const robotsTxtLive = generateStorefrontRobotsTxt('bomocdecor.vn')
+    const sitemapLiveXml = generateStorefrontSitemapXml(livePubData)
+    const llmsSummaryRes = await llmsTxtGet(new NextRequest('http://localhost:3010/llms.txt'))
+    const llmsSummaryText = await llmsSummaryRes.text()
+    const llmsFullRes = await llmsFullTxtGet(new NextRequest('http://localhost:3010/llms-full.txt'))
+    const llmsFullText = await llmsFullRes.text()
+    const teaCmsLlmsText = generateLlmsTxt(
+      {
+        storefrontClosed: false,
+        brand: { brandName: 'An Nhiên Trà Cụ', workshopName: 'Xưởng Gốm Nghi Hưng' },
+        config: { customDomain: 'annhientra.vn', wholesaleEnabled: false, heroTitle: 'Ấm Tử Sa' },
+        products: [{ id: 't1', sku: 'TEA-01', name: 'Ấm Tử Sa Tây Thi', cleanTitle: 'Ấm Tử Sa Tây Thi', retailPrice: 450_000, unit: 'chiếc' }],
+      },
+      false
+    )
+
+    assert(
+      all18SlugsInSsrHome &&
+        seoHubsLive.length >= 3 &&
+        sampleProdPageHtml.includes(
+          `<link rel="canonical" href="https://bomocdecor.vn/san-pham/${sampleProdSlug}/" />`
+        ) &&
+        sampleProdPageHtml.includes('"@type":"BreadcrumbList"') &&
+        sampleProdPageHtml.includes('"@type":"OfferShippingDetails"') &&
+        sampleProdPageHtml.includes('"@type":"MerchantReturnPolicy"') &&
+        !sampleProdPageHtml.includes('#hubupsen') &&
+        !sampleProdPageHtml.includes('costPrice') &&
+        sampleColPageHtml.includes('"@type":"CollectionPage"') &&
+        sampleWsPageHtml.includes('<link rel="canonical" href="https://bomocdecor.vn/bang-gia-si/" />') &&
+        sampleWsPageHtml.includes('"@type":"FAQPage"') &&
+        sampleContactPageHtml.includes('<link rel="canonical" href="https://bomocdecor.vn/lien-he/" />') &&
+        robotsTxtLive.includes('User-agent: OAI-SearchBot') &&
+        robotsTxtLive.includes('User-agent: PerplexityBot') &&
+        robotsTxtLive.includes('User-agent: ClaudeBot') &&
+        robotsTxtLive.includes('User-agent: Google-Extended') &&
+        robotsTxtLive.includes('User-agent: CocCocBot') &&
+        sitemapLiveXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"') &&
+        sitemapLiveXml.includes('<image:image>') &&
+        !sitemapLiveXml.includes('?sku=') &&
+        llmsSummaryRes.status === 200 &&
+        llmsFullRes.status === 200 &&
+        livePubData.products.every(
+          (p) => llmsSummaryText.includes(p.sku) && llmsFullText.includes(p.sku)
+        ) &&
+        !llmsFullText.includes('costPrice') &&
+        teaCmsLlmsText.includes('An Nhiên Trà Cụ') &&
+        !teaCmsLlmsText.toLowerCase().includes('bơ mộc') &&
+        !teaCmsLlmsText.toLowerCase().includes('nến bơ'),
+      'S10-SEO-STATIC-PAGES-MERCHANT-SCHEMA-IMAGE-SITEMAP-AND-AI-LLMS-TXT',
+      `SEO & AI-GEO toàn diện: SSR tĩnh đủ 18/18 thẻ SP tại trang chủ, sinh riêng 18 trang SP + ${seoHubsLive.length} chuyên mục + /bang-gia-si/ + /lien-he/ có canonical độc lập, Google Merchant Schema + Image Sitemap + /llms.txt & /llms-full.txt chuẩn cho ChatGPT/Perplexity/Gemini/Claude (0 costPrice, cô lập đa CMS 100%)`
     )
 
     // Suite 8: Always-On Continuity Shield (LKG Snapshot, Failover Order Spool, Idempotent Replay & 24-Table Cloud Backup)

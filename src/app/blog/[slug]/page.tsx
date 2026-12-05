@@ -129,8 +129,35 @@ export default async function BlogPostPage({ params }: PageProps) {
     .map((p) => p.trim())
     .filter(Boolean)
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title || `Chia sẻ từ ${displayBrand}`,
+    description: post.excerpt || post.content.slice(0, 180),
+    datePublished: post.publishedAt?.toISOString() || post.createdAt.toISOString(),
+    dateModified: post.updatedAt.toISOString(),
+    author: {
+      '@type': 'Organization',
+      name: displayBrand,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: displayBrand,
+      ...(config.banners?.shopLogoUrl
+        ? { logo: { '@type': 'ImageObject', url: config.banners.shopLogoUrl } }
+        : {}),
+    },
+    ...(mediaUrls.length > 0 ? { image: mediaUrls } : {}),
+  }
+
   return (
     <div className="min-h-screen bg-[#faf8f5] text-stone-800 antialiased selection:bg-amber-100 selection:text-amber-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/<\//g, '<\\/'),
+        }}
+      />
       {/* Header thanh điều hướng */}
       <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-[#faf8f5]/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">

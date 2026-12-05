@@ -51,6 +51,9 @@ const PUBLIC_PREFIXES = [
   '/sw.js',
   '/logo.svg',
   '/robots.txt',
+  '/sitemap.xml',
+  '/llms.txt',
+  '/llms-full.txt',
   '/favicon.ico',
 ]
 
