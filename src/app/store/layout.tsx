@@ -41,6 +41,13 @@ export async function generateMetadata(): Promise<Metadata> {
       alternates: {
         canonical: canonicalHref,
       },
+      ...(config.customDomain === 'bomocdecor.vn'
+        ? {
+            verification: {
+              google: 'kNGpEvU0OrXsIAp-9D85sWamm-Eo7MfiAXthflRXAco',
+            },
+          }
+        : {}),
       robots: {
         index: true,
         follow: true,

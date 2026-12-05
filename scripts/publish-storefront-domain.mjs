@@ -1425,6 +1425,15 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   const counterDevHeadScript = safeCounterDevId
     ? `<script src="https://cdn.counter.dev/script.js" data-id="${safeCounterDevId}" data-utcoffset="${safeCounterUtcOffset}"></script>`
     : ''
+  const rawGscVerify =
+    typeof sfCfg.googleSiteVerification === 'string' && sfCfg.googleSiteVerification.trim()
+      ? sfCfg.googleSiteVerification.trim()
+      : domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')
+        ? 'kNGpEvU0OrXsIAp-9D85sWamm-Eo7MfiAXthflRXAco'
+        : ''
+  const safeGscMetaTag = /^[A-Za-z0-9_-]{16,128}$/.test(rawGscVerify)
+    ? `<meta name="google-site-verification" content="${rawGscVerify}" />`
+    : ''
 
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -1434,6 +1443,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   <title>${brandName} — Sản phẩm Thủ công, Bảng Giá Sỉ &amp; Liên hệ Chính thức (${domain})</title>
   <meta name="description" content="${heroSub}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  ${safeGscMetaTag}
   <link rel="canonical" href="https://${domain}/" />
   <link rel="alternate" type="text/plain" href="https://${domain}/llms.txt" title="${brandName} — AI &amp; LLM Catalog" />
   <link rel="preconnect" href="https://down-vn.img.susercontent.com" crossorigin />
@@ -5298,6 +5308,21 @@ async function main() {
     'utf8'
   )
 
+  if (domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')) {
+    fs.writeFileSync(
+      path.join(stageDir, 'google253f73afeff26c14.html'),
+      'google-site-verification: google253f73afeff26c14.html',
+      'utf8'
+    )
+  }
+  const indexNowKey = crypto
+    .createHash('sha256')
+    .update(`indexnow-public-domain:${domain}`)
+    .digest('hex')
+    .slice(0, 32)
+  fs.writeFileSync(path.join(stageDir, `${indexNowKey}.txt`), indexNowKey, 'utf8')
+
+  const sitemapXml = generateStorefrontSitemapXml(snapshot)
   fs.writeFileSync(path.join(stageDir, 'llms.txt'), generateLlmsTxt(snapshot, false), 'utf8')
   fs.writeFileSync(path.join(stageDir, 'llms-full.txt'), generateLlmsTxt(snapshot, true), 'utf8')
   fs.writeFileSync(
@@ -5305,11 +5330,7 @@ async function main() {
     generateStorefrontRobotsTxt(domain),
     'utf8'
   )
-  fs.writeFileSync(
-    path.join(stageDir, 'sitemap.xml'),
-    generateStorefrontSitemapXml(snapshot),
-    'utf8'
-  )
+  fs.writeFileSync(path.join(stageDir, 'sitemap.xml'), sitemapXml, 'utf8')
 
   if (isDryRun) {
     console.log(`[DRY-RUN] Staged standalone storefront at: ${stageDir}`)
@@ -5341,6 +5362,29 @@ async function main() {
       { cwd: stageDir, stdio: 'inherit' }
     )
     console.log(`✅ Published https://${domain}/ -> ${targetRepo} (gh-pages)`)
+
+    // Ping IndexNow (Bing, Copilot, ChatGPT Search, DuckDuckGo, Yandex, Naver) after key file propagates on CDN
+    const urlList = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g))
+      .map((m) => m[1])
+      .filter((u) => u.startsWith(`https://${domain}/`))
+    if (urlList.length > 0) {
+      await new Promise((r) => setTimeout(r, 4000))
+      try {
+        const inRes = await fetch('https://api.indexnow.org/indexnow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body: JSON.stringify({
+            host: domain,
+            key: indexNowKey,
+            keyLocation: `https://${domain}/${indexNowKey}.txt`,
+            urlList,
+          }),
+        })
+        console.log(`✅ IndexNow notified (${urlList.length} URLs) -> HTTP ${inRes.status}`)
+      } catch (e) {
+        console.log(`ℹ️ IndexNow ping skipped: ${e?.message || e}`)
+      }
+    }
   } finally {
     fs.rmSync(stageDir, { recursive: true, force: true })
     await prisma.$disconnect()
