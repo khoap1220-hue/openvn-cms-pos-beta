@@ -1,0 +1,104 @@
+# SEO & AI Search Discovery Policy
+# Storefront Official Domain: https://bomocdecor.vn/
+# AI Catalog Summary: https://bomocdecor.vn/llms.txt
+# AI Full Product Dossier: https://bomocdecor.vn/llms-full.txt
+
+User-agent: Googlebot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: Google-Extended
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+
+User-agent: Bingbot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: CocCocBot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: OAI-SearchBot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: ChatGPT-User
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+
+User-agent: GPTBot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: PerplexityBot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: ClaudeBot
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+User-agent: Applebot-Extended
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: *
+Allow: /store
+Allow: /blog
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /api/
+Disallow: /login
+Disallow: /pos
+
+Sitemap: https://bomocdecor.vn/sitemap.xml
