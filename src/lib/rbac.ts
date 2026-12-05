@@ -450,17 +450,20 @@ export function resolveApiRoutePermission(
     return null
   }
 
-  // Danh mục tham chiếu nền (Kho, Kênh, Danh mục, Voucher, Chính sách điểm, Kỳ kế toán GET)
+  // Danh mục tham chiếu nền (Kho, Kênh, Danh mục, Voucher, Chính sách điểm, Kỳ kế toán, Quy đổi ĐVT GET)
   // cần cho dropdown ở POS / Đơn hàng — chỉ khóa khi GHI/SỬA/XÓA
   if (
     isRead &&
     (pathname.startsWith('/api/categories') ||
-      pathname.startsWith('/api/channels') ||
+      pathname === '/api/channels' ||
+      pathname === '/api/channels/async-queue' ||
+      pathname === '/api/channels/shopee-session' ||
       pathname.startsWith('/api/warehouses') ||
       pathname.startsWith('/api/vouchers') ||
       pathname.startsWith('/api/loyalty-policy') ||
       pathname.startsWith('/api/periods') ||
-      pathname.startsWith('/api/product-attributes'))
+      pathname.startsWith('/api/product-attributes') ||
+      pathname.startsWith('/api/unit-conversions'))
   ) {
     return null
   }
@@ -614,13 +617,14 @@ export function resolveApiRoutePermission(
     }
   }
 
-  // Sản phẩm, Danh mục, BOM, Kênh bán
+  // Sản phẩm, Danh mục, BOM, Kênh bán, Quy đổi định lượng
   if (
     pathname.startsWith('/api/products') ||
     pathname.startsWith('/api/categories') ||
     pathname.startsWith('/api/bom') ||
     pathname.startsWith('/api/channels') ||
-    pathname.startsWith('/api/product-attributes')
+    pathname.startsWith('/api/product-attributes') ||
+    pathname.startsWith('/api/unit-conversions')
   ) {
     if (isRead) {
       return {
@@ -629,15 +633,21 @@ export function resolveApiRoutePermission(
           { domain: 'pos', level: 'READ' },
           { domain: 'orders', level: 'READ' },
           { domain: 'inventory', level: 'READ' },
+          { domain: 'system_iam', level: 'READ' },
         ],
-        module: 'products',
-        description: 'Tra cứu danh mục sản phẩm & tồn kho',
+        module: pathname.includes('channels') ? 'channels' : 'products',
+        description: 'Tra cứu danh mục sản phẩm, kênh bán & tồn kho',
       }
     }
     return {
-      anyOf: [{ domain: 'catalog', level: writeLevel }],
+      anyOf: [
+        { domain: 'catalog', level: writeLevel },
+        ...(pathname.startsWith('/api/unit-conversions')
+          ? [{ domain: 'inventory' as const, level: writeLevel }]
+          : []),
+      ],
       module: pathname.includes('bom') ? 'bom' : pathname.includes('channels') ? 'channels' : 'products',
-      description: 'Thêm / sửa / xóa Sản phẩm, BOM & Kênh bán',
+      description: 'Thêm / sửa / xóa Sản phẩm, Quy đổi định lượng, BOM & Kênh bán',
     }
   }
 

@@ -83,15 +83,15 @@ export const PROTECTED_STAFF_USERNAMES = new Set([
 ])
 
 // ============================================================================
-// 2. BỘ 13 SẢN PHẨM THẬT CHUẨN CỦA SHOP thaimy1605 (CANONICAL BASELINE)
-// Tổng tồn kho: 258 đơn vị (hoặc 260 đơn vị chuẩn) phân bố chính xác tại KHO-TRUNG-TAM
+// 2. BỘ 18 SẢN PHẨM THẬT CHUẨN CỦA SHOP bomocdecor / thaimy1605 (CANONICAL BASELINE)
+// Đồng bộ 100% tên & giá chuẩn từ Shopee Seller Center (#197195817) tại KHO-TRUNG-TAM
 // ============================================================================
 
 export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw4s4s5u000jvegolc1atjvl',
     sku: 'BM-TEA-10',
-    name: 'Nến Bơ Tealight Tự Nhiên Không Khói Sáp Bơ Thực Vật Thuần Chay Cúng Phật Thiền Định Spa (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 10 viên',
+    name: 'Nến Bơ Tealight Dịu Ấm Cúng Phật, Thiền Định, Thư Giãn Spa - Bơ Mộc (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 10 viên',
     costPrice: 25000,
     sellPrice: 59000,
     stock: 0,
@@ -105,7 +105,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6m4zdf0047velo5jmacnn5',
     sku: 'BM-DEC-VAT-BACAU-CAM',
-    name: 'Hũ Thạch Cao Xi Măng Trụ Trơn Có Nắp Đậy, Chịu Nhiệt Kháng Dầu Đổ Nến, Đựng Phụ Kiện, Decor - Bơ Mộc — Phân loại: Cam Đất',
+    name: 'Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc — Phân loại: Cam đất',
     costPrice: 38250,
     sellPrice: 85000,
     stock: 0,
@@ -119,7 +119,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw4rj3g6000cvez4n2geiqqc',
     sku: 'BM-TEA-50',
-    name: 'Nến Bơ Tealight Tự Nhiên Không Khói Sáp Bơ Thực Vật Thuần Chay Cúng Phật Thiền Định Spa (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 50 viên',
+    name: 'Nến Bơ Tealight Dịu Ấm Cúng Phật, Thiền Định, Thư Giãn Spa - Bơ Mộc (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 50 viên',
     costPrice: 70980,
     sellPrice: 169000,
     stock: 0,
@@ -133,7 +133,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6jt82b002hvedgdzf7wxnd',
     sku: 'BM-DEC-LAMA-LUN',
-    name: 'Hũ Thạch Cao Xi Măng Vân Sọc Có Nắp Chóp, Đựng Đồ Trang Sức, Phụ Kiện, Đổ Nến Decor - Bơ Mộc',
+    name: 'Hũ Thạch Cao Sọc Lùn Nắp Chóp Trắng Mộc 8.3cm Đựng Nến Thơm, Trang Sức, Bông Tai Decor Bàn Trang Điểm - Bơ Mộc',
     costPrice: 29250,
     sellPrice: 65000,
     stock: 0,
@@ -147,7 +147,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw4r4cks000tveqgqrz0rxlf',
     sku: 'BM-SEN-01-TRANG',
-    name: 'Chân Nến Hoa Sen Thạch Cao Xi Măng Đúc Thủ Công Chịu Nhiệt (Tặng Kèm 1 Nến Bơ Tự Nhiên Không Khói) - Bơ Mộc — Phân loại: Trắng',
+    name: 'Hũ & Khay Decor Mini Thạch Cao Trắng Mộc: Hoa Sen, Chum Sọc, Khay Trái Tim - Đựng Nến, Trang Sức - Bơ Mộc — Phân loại: Hoa sen 9cm',
     costPrice: 25000,
     sellPrice: 59000,
     stock: 0,
@@ -189,7 +189,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6m4kxi002tvelohordb5zu',
     sku: 'BM-DEC-SEN-XANHSAGE',
-    name: 'Hũ Thạch Cao Xi Măng Búp Sen Có Nắp Đài Sen Thủ Công, Chịu Nhiệt Kháng Dầu Đổ Nến Bơ, Đựng Nụ Trầm Decor - Bơ Mộc — Phân loại: Xanh Sage',
+    name: 'Hũ Búp Sen Thạch Cao Có Nắp Trắng Mộc Đựng Nến, Nhẫn, Trang Sức - Decor Phòng Ngủ, Quà Handmade - Bơ Mộc — Phân loại: Xanh sage',
     costPrice: 22500,
     sellPrice: 50000,
     stock: 0,
@@ -203,7 +203,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6m4nuf0033velo2urrcxfw',
     sku: 'BM-DEC-SEN-KEM',
-    name: 'Hũ Thạch Cao Xi Măng Búp Sen Có Nắp Đài Sen Thủ Công, Chịu Nhiệt Kháng Dầu Đổ Nến Bơ, Đựng Nụ Trầm Decor - Bơ Mộc — Phân loại: Kem Bơ',
+    name: 'Hũ Búp Sen Thạch Cao Có Nắp Trắng Mộc Đựng Nến, Nhẫn, Trang Sức - Decor Phòng Ngủ, Quà Handmade - Bơ Mộc — Phân loại: Kem bơ',
     costPrice: 22500,
     sellPrice: 50000,
     stock: 0,
@@ -217,7 +217,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6m4tk3003nvelorlzhibs2',
     sku: 'BM-DEC-VAT-BACAU-TRANG',
-    name: 'Hũ Thạch Cao Xi Măng Trụ Trơn Có Nắp Đậy, Chịu Nhiệt Kháng Dầu Đổ Nến, Đựng Phụ Kiện, Decor - Bơ Mộc — Phân loại: Trắng Mộc',
+    name: 'Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc — Phân loại: Trắng mộc',
     costPrice: 38250,
     sellPrice: 85000,
     stock: 0,
@@ -231,7 +231,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6m4wh4003xveloqlyfl619',
     sku: 'BM-DEC-VAT-BACAU-VANG',
-    name: 'Hũ Thạch Cao Xi Măng Trụ Trơn Có Nắp Đậy, Chịu Nhiệt Kháng Dầu Đổ Nến, Đựng Phụ Kiện, Decor - Bơ Mộc — Phân loại: Vàng Bơ',
+    name: 'Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc — Phân loại: Vàng bơ',
     costPrice: 38250,
     sellPrice: 85000,
     stock: 0,
@@ -245,7 +245,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw6m4qpl003dvelog1xj3oae',
     sku: 'BM-DEC-SEN-TRANG',
-    name: 'Hũ Thạch Cao Xi Măng Búp Sen Có Nắp Đài Sen Thủ Công, Chịu Nhiệt Kháng Dầu Đổ Nến Bơ, Đựng Nụ Trầm Decor - Bơ Mộc — Phân loại: Trắng mộc',
+    name: 'Hũ Búp Sen Thạch Cao Có Nắp Trắng Mộc Đựng Nến, Nhẫn, Trang Sức - Decor Phòng Ngủ, Quà Handmade - Bơ Mộc — Phân loại: Trắng mộc',
     costPrice: 22500,
     sellPrice: 50000,
     stock: 0,
@@ -259,7 +259,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw4rj5ts000nvez49mu7b1zt',
     sku: 'BM-TEA-100',
-    name: 'Nến Bơ Tealight Tự Nhiên Không Khói Sáp Bơ Thực Vật Thuần Chay Cúng Phật Thiền Định Spa (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 100 viên',
+    name: 'Nến Bơ Tealight Dịu Ấm Cúng Phật, Thiền Định, Thư Giãn Spa - Bơ Mộc (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 100 viên',
     costPrice: 121380,
     sellPrice: 289000,
     stock: 0,
@@ -273,7 +273,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmw7n6dfk0040ve74bpjhgynp',
     sku: 'BM-DEC-LAMA-CAO',
-    name: 'Hũ Thạch Cao Xi Măng Trụ Vân Sọc Có Nắp, Chịu Nhiệt Đổ Nến, Đựng Trang Sức, Tăm Bông, Decor Bàn Làm Việc - Bơ Mộc',
+    name: 'Hũ Thạch Cao Trụ Sọc Cao Có Nắp 11.8cm Trắng Mộc Đựng Nến, Tăm Bông, Cọ Trang Điểm Decor Bắc Âu - Bơ Mộc',
     costPrice: 33180,
     sellPrice: 79000,
     stock: 0,
@@ -287,7 +287,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmwbz3xj00003veqcpub40ldz',
     sku: 'BM-DEC-COC-TRON',
-    name: 'Cốc Thạch Cao Xi Măng Trụ Trơn Đa Năng, Chịu Nhiệt Đổ Nến, Cắm Bút, Cọ Trang Điểm, Decor Bàn Làm Việc - Bơ Mộc',
+    name: 'Cốc Thạch Cao Trụ Trơn Không Nắp Trắng Mộc 8.3cm Cắm Bút, Cọ Trang Điểm, Đổ Nến Thơm Decor Bàn Làm Việc - Bơ Mộc',
     costPrice: 35550,
     sellPrice: 79000,
     stock: 0,
@@ -301,7 +301,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmwbz3zw4000bveqcip1y2334',
     sku: 'BM-DEC-OVAL-DEN',
-    name: 'Khay Thạch Cao Xi Măng Bầu Dục Oval Chống Thấm, Đế Lót Nến Thơm, Đựng Đồ Trang Sức, Phụ Kiện, Decor Bàn Phấn - Bơ Mộc — Phân loại: Đen',
+    name: 'Khay Thạch Cao Oval 18cm Trắng, Be, Đen Lót Nến, Đựng Trang Sức, Mỹ Phẩm - Khay Decor Bàn Trang Điểm - Bơ Mộc — Phân loại: Đen',
     costPrice: 26550,
     sellPrice: 59000,
     stock: 0,
@@ -315,7 +315,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmwbz428a000jveqcwlq0b45c',
     sku: 'BM-DEC-OVAL-BE',
-    name: 'Khay Thạch Cao Xi Măng Bầu Dục Oval Chống Thấm, Đế Lót Nến Thơm, Đựng Đồ Trang Sức, Phụ Kiện, Decor Bàn Phấn - Bơ Mộc — Phân loại: Be',
+    name: 'Khay Thạch Cao Oval 18cm Trắng, Be, Đen Lót Nến, Đựng Trang Sức, Mỹ Phẩm - Khay Decor Bàn Trang Điểm - Bơ Mộc — Phân loại: Be',
     costPrice: 26550,
     sellPrice: 59000,
     stock: 0,
@@ -329,7 +329,7 @@ export const THAIMY1605_CANONICAL_BASELINE = [
   {
     id: 'cmwbz44k4000rveqc9zs51chz',
     sku: 'BM-DEC-OVAL-TRANG',
-    name: 'Khay Thạch Cao Xi Măng Bầu Dục Oval Chống Thấm, Đế Lót Nến Thơm, Đựng Đồ Trang Sức, Phụ Kiện, Decor Bàn Phấn - Bơ Mộc — Phân loại: Trắng',
+    name: 'Khay Thạch Cao Oval 18cm Trắng, Be, Đen Lót Nến, Đựng Trang Sức, Mỹ Phẩm - Khay Decor Bàn Trang Điểm - Bơ Mộc — Phân loại: Trắng',
     costPrice: 26550,
     sellPrice: 59000,
     stock: 0,
@@ -967,6 +967,29 @@ export async function detectSyntheticTestArtifacts() {
         OR: [
           { content: { contains: '[qa ', mode: 'insensitive' } },
           { content: { contains: '[TEST', mode: 'insensitive' } },
+          { content: { contains: 'sp kiểm thử', mode: 'insensitive' } },
+          { content: { contains: '2 trầm hương thành', mode: 'insensitive' } },
+          { content: { contains: 'Chị Lan Hương', mode: 'insensitive' } },
+          { content: { contains: 'Anh Minh Quân', mode: 'insensitive' } },
+          { content: { contains: 'Anh Minh Dự Phòng', mode: 'insensitive' } },
+          {
+            relatedOrderId: {
+              in: [
+                'web:0938123987',
+                'web:0938123988',
+                'web:0938123989',
+                'web:0938123990',
+                'web:0999888777',
+              ],
+            },
+          },
+          {
+            AND: [
+              { customerId: null },
+              { relatedOrderId: { not: null } },
+              { NOT: { relatedOrderId: { startsWith: 'web:' } } },
+            ],
+          },
           { customer: { name: { contains: 'Kiểm Định', mode: 'insensitive' } } },
           { customer: { name: { contains: 'QA Khách', mode: 'insensitive' } } },
         ],
@@ -981,6 +1004,13 @@ export async function detectSyntheticTestArtifacts() {
           { message: { contains: 'Khách Kiểm Định', mode: 'insensitive' } },
           { message: { contains: 'Thử Nghiệm', mode: 'insensitive' } },
           { message: { contains: 'Kiểm thử', mode: 'insensitive' } },
+          { message: { contains: 'trầm hương thành', mode: 'insensitive' } },
+          { message: { contains: 'Khách Voucher', mode: 'insensitive' } },
+          { message: { contains: 'Khách Hoàn Đơn', mode: 'insensitive' } },
+          { message: { contains: 'Khách Hủy Đơn', mode: 'insensitive' } },
+          { message: { contains: 'Chị Lan Hương', mode: 'insensitive' } },
+          { message: { contains: 'Anh Minh Quân', mode: 'insensitive' } },
+          { message: { contains: 'Anh Minh Dự Phòng', mode: 'insensitive' } },
           { message: { contains: 'Chị R', mode: 'insensitive' } },
           { message: { contains: '[qa', mode: 'insensitive' } },
           { message: { contains: '[test', mode: 'insensitive' } },
@@ -1019,6 +1049,9 @@ export async function detectSyntheticTestArtifacts() {
           { actor: 'TEST_RUNNER' },
           { actorName: { contains: 'Test', mode: 'insensitive' } },
           { details: { contains: 'TEST', mode: 'insensitive' } },
+          { details: { contains: 'Thử Nghiệm', mode: 'insensitive' } },
+          { details: { contains: 'Kiểm thử', mode: 'insensitive' } },
+          { details: { contains: 'Kiểm Định', mode: 'insensitive' } },
         ],
       },
       select: { id: true },
@@ -1035,9 +1068,23 @@ export async function detectSyntheticTestArtifacts() {
           { title: { contains: 'Người mua Beta', mode: 'insensitive' } },
           { title: { contains: 'Khách Test', mode: 'insensitive' } },
           { title: { contains: 'Khách Hủy', mode: 'insensitive' } },
+          { title: { contains: 'Khách Voucher', mode: 'insensitive' } },
+          { title: { contains: 'Khách Hoàn Đơn', mode: 'insensitive' } },
+          { title: { contains: 'Hội Viên Test', mode: 'insensitive' } },
+          { title: { contains: 'Khách Shopee Drill', mode: 'insensitive' } },
+          { title: { contains: 'Chị Lan Hương', mode: 'insensitive' } },
+          { title: { contains: 'Anh Minh Quân', mode: 'insensitive' } },
+          { title: { contains: 'An Yên Spa', mode: 'insensitive' } },
+          { title: { contains: 'Anh Minh Dự Phòng', mode: 'insensitive' } },
+          { title: { contains: 'annhienthach.vn', mode: 'insensitive' } },
+          { title: { contains: '(/store)', mode: 'insensitive' } },
           { title: { contains: 'SP-TEST-', mode: 'insensitive' } },
           { title: { contains: 'T-COMPA-', mode: 'insensitive' } },
+          { title: { contains: 'T-COMPB-', mode: 'insensitive' } },
           { title: { contains: 'T-COMBO-', mode: 'insensitive' } },
+          { title: { contains: 'TRA-R', mode: 'insensitive' } },
+          { title: { contains: 'DH-R', mode: 'insensitive' } },
+          { title: { contains: 'ZRTEST-', mode: 'insensitive' } },
           { title: { contains: 'CD-HE896', mode: 'insensitive' } },
           { title: { contains: 'HELLOVN254', mode: 'insensitive' } },
           { title: { contains: '#28604B', mode: 'insensitive' } },
@@ -1046,10 +1093,16 @@ export async function detectSyntheticTestArtifacts() {
           { title: { contains: 'DH261108-', mode: 'insensitive' } },
           { title: { contains: 'DH261107-', mode: 'insensitive' } },
           { title: { contains: 'TEST', mode: 'insensitive' } },
+          { title: { contains: 'Thử Nghiệm', mode: 'insensitive' } },
           { entityCode: { startsWith: 'SP-TEST-', mode: 'insensitive' } },
           { entityCode: { startsWith: 'TEST-', mode: 'insensitive' } },
+          { entityCode: { startsWith: 'ZRTEST-', mode: 'insensitive' } },
           { entityCode: { startsWith: 'T-COMPA-', mode: 'insensitive' } },
+          { entityCode: { startsWith: 'T-COMPB-', mode: 'insensitive' } },
           { entityCode: { startsWith: 'T-COMBO-', mode: 'insensitive' } },
+          { entityCode: { startsWith: 'TRA-R', mode: 'insensitive' } },
+          { entityCode: { startsWith: 'DH-R', mode: 'insensitive' } },
+          { entityCode: { startsWith: 'CP-TEST-', mode: 'insensitive' } },
           { entityCode: { startsWith: 'DH261108-', mode: 'insensitive' } },
           { entityCode: { startsWith: 'DH261107-', mode: 'insensitive' } },
         ],
@@ -1246,7 +1299,10 @@ export async function POST(req: NextRequest) {
       preserveLiveCatalog?: boolean
     }
     const action = body.action || body.mode || 'RESTORE_AND_CLEAN'
-    const preserveLiveCatalog = body.preserveLiveCatalog === true
+    const preserveLiveCatalog =
+      action === 'SNAPSHOT'
+        ? body.preserveLiveCatalog !== false
+        : body.preserveLiveCatalog === true
 
     // ------------------------------------------------------------------------
     // 1. ACTION: SNAPSHOT (Đóng băng dữ liệu nguyên trạng trước kiểm thử)
@@ -1390,19 +1446,52 @@ export async function POST(req: NextRequest) {
       } catch {}
     }
 
-    // 2.2 Phục hồi toàn bộ sản phẩm thật (ưu tiên Snapshot Vận hành Live khi preserveLiveCatalog = true, mặc định THAIMY1605_CANONICAL_BASELINE)
+    // 2.2 Phục hồi toàn bộ 18 sản phẩm thật (bảo toàn tên/giá mới nhất trên Sàn khi preserveLiveCatalog = true hoặc khi tên thực tế không bị nhiễm nhãn test)
     const defaultWh = await db.warehouse.findFirst({ where: { isDefault: true } })
     const targetWhId = defaultWh?.id || DEFAULT_CENTRAL_WAREHOUSE_ID
 
+    const currentRealProducts = await db.product.findMany({
+      where: { id: { in: THAIMY1605_CANONICAL_BASELINE.map((p) => p.id) } },
+      select: {
+        id: true,
+        name: true,
+        sellPrice: true,
+        costPrice: true,
+        stock: true,
+      },
+    })
+    const currentRealMap = new Map(currentRealProducts.map((p) => [p.id, p]))
+    const isCleanLiveName = (raw?: string | null) =>
+      Boolean(
+        raw &&
+          raw.trim() &&
+          !/\[TEST|\[QA|Kiểm Định|Thử nghiệm|Pre-Deducted/i.test(raw)
+      )
+
     const effectiveRestoreTargets = THAIMY1605_CANONICAL_BASELINE.map((sp) => {
       const liveItem = liveSnapProductMap.get(sp.id)
-      if (!liveItem) return sp
+      const currentLive = currentRealMap.get(sp.id)
+      if (liveItem) {
+        return {
+          ...sp,
+          name: typeof liveItem.name === 'string' && liveItem.name.trim() ? liveItem.name : sp.name,
+          sellPrice: typeof liveItem.sellPrice === 'number' ? liveItem.sellPrice : sp.sellPrice,
+          costPrice: typeof liveItem.costPrice === 'number' ? liveItem.costPrice : sp.costPrice,
+          stock: typeof liveItem.stock === 'number' ? liveItem.stock : sp.stock,
+        }
+      }
+      if (preserveLiveCatalog && currentLive) {
+        return {
+          ...sp,
+          name: isCleanLiveName(currentLive.name) ? currentLive.name : sp.name,
+          sellPrice: currentLive.sellPrice > 0 ? currentLive.sellPrice : sp.sellPrice,
+          costPrice: currentLive.costPrice > 0 ? currentLive.costPrice : sp.costPrice,
+          stock: currentLive.stock >= 0 ? currentLive.stock : sp.stock,
+        }
+      }
       return {
         ...sp,
-        name: typeof liveItem.name === 'string' && liveItem.name.trim() ? liveItem.name : sp.name,
-        sellPrice: typeof liveItem.sellPrice === 'number' ? liveItem.sellPrice : sp.sellPrice,
-        costPrice: typeof liveItem.costPrice === 'number' ? liveItem.costPrice : sp.costPrice,
-        stock: typeof liveItem.stock === 'number' ? liveItem.stock : sp.stock,
+        name: isCleanLiveName(currentLive?.name) ? currentLive!.name : sp.name,
       }
     })
 

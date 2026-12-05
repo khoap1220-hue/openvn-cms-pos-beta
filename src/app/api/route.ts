@@ -22,8 +22,6 @@ export async function GET() {
       partnerShopsCount,
       vouchersCount,
       channelsCount,
-      activeWebhooksCount,
-      activeApiKeysCount,
     ] = await Promise.all([
       db.product.count({ where: { status: 'ACTIVE' } }),
       db.order.count(),
@@ -31,8 +29,6 @@ export async function GET() {
       db.warehouse.count({ where: { type: 'PARTNER_SHOP', active: true } }),
       db.voucher.count({ where: { active: true } }),
       db.channel.count({ where: { connected: true } }),
-      db.webhookEndpoint.count({ where: { active: true } }),
-      db.apiKey.count({ where: { active: true } }),
     ])
 
     return NextResponse.json({
@@ -49,42 +45,8 @@ export async function GET() {
         partnerShops: partnerShopsCount,
         activeVouchers: vouchersCount,
         connectedChannels: channelsCount,
-        activeWebhookEndpoints: activeWebhooksCount,
-        activeApiKeys: activeApiKeysCount,
       },
       outboundEvents: WEBHOOK_EVENTS,
-      inboundEvents: [
-        'INBOUND_PING',
-        'INBOUND_ORDER_CREATE',
-        'INBOUND_STOCK_UPDATE',
-        'INBOUND_ALLIANCE_STOCK_SYNC',
-        'INBOUND_SHIPMENT_UPDATE',
-        'INBOUND_ZALO_MESSAGE',
-        'INBOUND_PAYMENT_CONFIRM',
-        'INBOUND_SEPAY_TRANSACTION',
-        'INBOUND_VOUCHER_VALIDATE',
-      ],
-      endpoints: {
-        dashboard: '/api/dashboard',
-        orders: '/api/orders',
-        products: '/api/products',
-        inventory: '/api/inventory',
-        warehouses: '/api/warehouses',
-        vouchers: '/api/vouchers',
-        customers: '/api/customers',
-        campaigns: '/api/campaigns',
-        socialPosts: '/api/social/posts',
-        socialTestFanpage: '/api/social/test-fanpage',
-        channels: '/api/channels',
-        shipments: '/api/shipments',
-        salesInvoices: '/api/sales-invoices',
-        purchaseInvoices: '/api/purchase-invoices',
-        reconciliation: '/api/reconciliation',
-        integrations: '/api/integrations',
-        webhooksInbound: '/api/webhooks/inbound',
-        systemBackup: '/api/system/backup',
-        systemMaintenance: '/api/system/maintenance',
-      },
     })
   } catch (error) {
     console.error('API root health check error:', error)

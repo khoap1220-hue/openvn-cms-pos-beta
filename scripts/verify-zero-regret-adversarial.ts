@@ -21,7 +21,7 @@ import path from 'node:path'
 import { execSync } from 'node:child_process'
 import { NextRequest } from 'next/server'
 import { db } from '../src/lib/db'
-import { signSessionToken } from '../src/lib/auth'
+import { SESSION_COOKIE_NAME, signSessionToken } from '../src/lib/auth'
 import { invalidateApiCache } from '../src/lib/realtime'
 import { cancelOrder } from '../src/lib/order-service'
 import { reconcileAndAutoHealLiveShopeeCatalog } from '../src/lib/shopee-link-auto-healer'
@@ -35,7 +35,14 @@ import {
 } from '../src/app/api/products/[id]/route'
 import { GET as publicStorefrontGet, POST as publicStorefrontPost } from '../src/app/api/public/storefront/route'
 import { POST as systemResetPost } from '../src/app/api/system/reset/route'
-import { PROTECTED_REAL_SKUS } from '../src/app/api/ledger/test-guard/route'
+import nextConfig from '../next.config'
+import { ROLE_DEFINITIONS, checkApiRequirement, resolveApiRoutePermission } from '../src/lib/rbac'
+import {
+  GET as testGuardGet,
+  POST as testGuardPost,
+  PROTECTED_REAL_SKUS,
+  THAIMY1605_CANONICAL_BASELINE,
+} from '../src/app/api/ledger/test-guard/route'
 
 let passed = 0
 
@@ -150,16 +157,35 @@ async function cleanupSyntheticTestArtifacts(prefixTag: string) {
   })
   const orderIds = synthOrders.map((o) => o.id)
   if (orderIds.length > 0) {
+    const synthShipments = await db.shipment.findMany({
+      where: { orderId: { in: orderIds } },
+      select: { trackingCode: true },
+    })
+    const synthTrackingCodes = synthShipments
+      .map((s) => s.trackingCode?.trim())
+      .filter((x): x is string => Boolean(x))
     await db.afterSalesCase.deleteMany({ where: { orderId: { in: orderIds } } })
     await db.shipment.deleteMany({ where: { orderId: { in: orderIds } } })
     await db.orderEvent.deleteMany({ where: { orderId: { in: orderIds } } })
     await db.orderItem.deleteMany({ where: { orderId: { in: orderIds } } })
     await db.salesInvoiceItem.deleteMany({ where: { invoice: { orderId: { in: orderIds } } } })
     await db.salesInvoice.deleteMany({ where: { orderId: { in: orderIds } } })
+    if (synthTrackingCodes.length > 0) {
+      await db.ledgerEntry.deleteMany({
+        where: { entityCode: { in: synthTrackingCodes } },
+      })
+    }
     for (const o of synthOrders) {
       await db.stockMovement.deleteMany({ where: { note: { contains: o.code } } })
       await db.ledgerEntry.deleteMany({
-        where: { OR: [{ entityId: o.id }, { entityCode: o.code }, { sourceRefCode: o.code }] },
+        where: {
+          OR: [
+            { entityId: o.id },
+            { entityCode: o.code },
+            { sourceRefCode: o.code },
+            { title: { contains: o.code } },
+          ],
+        },
       })
       await db.agentActivity.deleteMany({
         where: { OR: [{ targetId: o.id }, { targetLabel: o.code }, { message: { contains: o.code } }] },
@@ -951,7 +977,7 @@ print("ZR05_PYTHON_GUARDS_OK")
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              cookie: `cms_session=${adminJwt}`,
+              cookie: `${SESSION_COOKIE_NAME}=${adminJwt}`,
             },
             body: JSON.stringify({ confirmCode: 'GO-LIVE' }),
           })
@@ -1307,6 +1333,97 @@ print("ZR05_PYTHON_GUARDS_OK")
       (asyncQueueJson.summary?.brokenLinkCount ?? -1) === 0,
     'ZR-12D',
     `GET /api/channels/async-queue xác nhận brokenLinkCount = 0 (0 cảnh báo đứt mã Sàn, sessionAlive=${String(asyncQueueJson.connection?.sessionAlive)})`
+  )
+
+  // ===========================================================================
+  // ZR-15: Bảo vệ 18 SKU trong Test-Guard, RBAC /api/unit-conversions & HTTP Security Headers
+  // ===========================================================================
+  console.log('\n--- [ZR-15] Bảo vệ 18 SKU trong Test-Guard, RBAC & HTTP Security Headers ---')
+  await db.auditLog
+    .deleteMany({ where: { entityId: 'cmwzuhf12002pvem0knu1y8sn' } })
+    .catch(() => null)
+
+  assert(
+    THAIMY1605_CANONICAL_BASELINE.length === 18 &&
+      THAIMY1605_CANONICAL_BASELINE.every((p) => PROTECTED_REAL_SKUS.has(p.sku)),
+    'ZR-15A',
+    `THAIMY1605_CANONICAL_BASELINE bao phủ đủ 18/18 SKU thật khớp PROTECTED_REAL_SKUS`
+  )
+
+  const unitConvWriteReq = resolveApiRoutePermission('/api/unit-conversions', 'POST')
+  const extZipReadReq = resolveApiRoutePermission('/api/channels/shopee-extension', 'GET')
+  const cashierCanMutateUnitConv = checkApiRequirement(
+    ROLE_DEFINITIONS.CASHIER_POS.preset,
+    unitConvWriteReq
+  )
+  const warehouseCanMutateUnitConv = checkApiRequirement(
+    ROLE_DEFINITIONS.WAREHOUSE.preset,
+    unitConvWriteReq
+  )
+  const noCatalogPerms = {
+    ...ROLE_DEFINITIONS.CASHIER_POS.preset,
+    catalog: 'NONE' as const,
+    pos: 'NONE' as const,
+    orders: 'NONE' as const,
+    inventory: 'NONE' as const,
+    system_iam: 'NONE' as const,
+  }
+  const zeroPermCanDownloadExt = checkApiRequirement(noCatalogPerms, extZipReadReq)
+  assert(
+    Boolean(unitConvWriteReq) &&
+      cashierCanMutateUnitConv === false &&
+      warehouseCanMutateUnitConv === true &&
+      Boolean(extZipReadReq) &&
+      zeroPermCanDownloadExt === false,
+    'ZR-15B',
+    'RBAC chặn CASHIER_POS ghi /api/unit-conversions, cho phép WAREHOUSE/ADMIN & khóa /api/channels/shopee-extension khi không có quyền catalog'
+  )
+
+  const configuredHeaderRules = (await nextConfig.headers?.()) || []
+  const flatHeaders = configuredHeaderRules.flatMap((r) => r.headers || [])
+  const hasXfo = flatHeaders.some(
+    (h) => h.key.toLowerCase() === 'x-frame-options' && h.value.toUpperCase() === 'SAMEORIGIN'
+  )
+  const hasFrameAncestors = flatHeaders.some(
+    (h) =>
+      h.key.toLowerCase() === 'content-security-policy' &&
+      h.value.includes("frame-ancestors 'self'")
+  )
+  assert(
+    hasXfo && hasFrameAncestors,
+    'ZR-15C',
+    'next.config.ts bật đầy đủ X-Frame-Options: SAMEORIGIN & Content-Security-Policy: frame-ancestors \'self\''
+  )
+
+  const liveNamesBeforeGuard = await db.product.findMany({
+    where: { sku: { in: Array.from(PROTECTED_REAL_SKUS) } },
+    orderBy: { sku: 'asc' },
+    select: { sku: true, name: true, sellPrice: true },
+  })
+  const tgCleanRes = await testGuardPost(
+    new NextRequest('http://127.0.0.1:3010/api/ledger/test-guard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'RESTORE_AND_CLEAN', preserveLiveCatalog: true }),
+    })
+  )
+  const liveNamesAfterGuard = await db.product.findMany({
+    where: { sku: { in: Array.from(PROTECTED_REAL_SKUS) } },
+    orderBy: { sku: 'asc' },
+    select: { sku: true, name: true, sellPrice: true },
+  })
+  const tgStatusAfterRes = await testGuardGet()
+  const tgStatusAfterJson = (await tgStatusAfterRes.json()) as {
+    clean?: boolean
+    leftoverCount?: number
+  }
+  assert(
+    tgCleanRes.ok &&
+      JSON.stringify(liveNamesBeforeGuard) === JSON.stringify(liveNamesAfterGuard) &&
+      tgStatusAfterJson.clean === true &&
+      tgStatusAfterJson.leftoverCount === 0,
+    'ZR-15D',
+    'POST /api/ledger/test-guard bảo toàn 100% tên/giá 18 SKU đang bán & xác nhận leftoverCount = 0'
   )
 
   console.log(`\n🎉 ZERO-REGRET ADVERSARIAL SUITE HOÀN TẤT: ${passed}/${passed} BẤT BIẾN ĐẠT 100%!`)

@@ -105,6 +105,7 @@ function assert(cond: unknown, suite: string, label: string, detail?: string): a
 }
 
 async function main() {
+  const suiteStartedAt = new Date()
   console.log('=== VERIFY: STOREFRONT, WHOLESALE, MULTI-CMS CUSTOM DOMAIN & RENDER DAEMON LOOPBACK ===')
 
   // --------------------------------------------------------------------------
@@ -2287,9 +2288,14 @@ async function main() {
                   'SETTINGS_UPDATED',
                   'OPERATOR_REPLY',
                   'DB_BACKUP_DOWNLOADED',
+                  'CREDENTIAL_SAVED',
+                  'CREDENTIAL_TESTED',
+                  'WEB_STOREFRONT_ORDER',
+                  'WEB_WHOLESALE_INQUIRY',
+                  'WEB_CONTACT_MESSAGE',
                 ],
               },
-              createdAt: { gte: new Date(Date.now() - 60_000) },
+              createdAt: { gte: suiteStartedAt },
             },
           ],
         },

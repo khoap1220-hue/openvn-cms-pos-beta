@@ -463,6 +463,7 @@ export function LedgerView() {
     try {
       const res = await apiPost<{ ok: boolean; message: string }>('/api/ledger/test-guard', {
         action: 'RESTORE_AND_CLEAN',
+        preserveLiveCatalog: true,
       })
       toast({
         title: 'Đã hoàn nguyên & bảo vệ dữ liệu Beta',

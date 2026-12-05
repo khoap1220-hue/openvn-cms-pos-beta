@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { broadcast } from '@/lib/realtime'
 import { isSyntheticOrder } from '@/lib/synthetic-filter'
+import { hasDomainAccess } from '@/lib/rbac'
 import { resolveRequestStaffContext } from '@/lib/behavior-server'
 import {
   listWindowsPrinters,
@@ -29,7 +30,15 @@ export const dynamic = 'force-dynamic'
 
 async function isAuthorizedPosCaller(req: NextRequest): Promise<boolean> {
   const ctx = await resolveRequestStaffContext(req)
-  if (ctx.authenticated && !ctx.revokedOrLocked) return true
+  if (ctx.authenticated && !ctx.revokedOrLocked) {
+    if (!ctx.permissions) return true
+    return (
+      hasDomainAccess(ctx.permissions, 'pos', 'READ') ||
+      hasDomainAccess(ctx.permissions, 'orders', 'WRITE') ||
+      hasDomainAccess(ctx.permissions, 'logistics', 'WRITE') ||
+      hasDomainAccess(ctx.permissions, 'system_iam', 'FULL')
+    )
+  }
   if (!ctx.authRequired) return true
   return false
 }

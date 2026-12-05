@@ -9,7 +9,7 @@
 > 5. **`FS-AGENT-05` (`Pre/Post-Fix QA & Acceptance Inspector`)**: Chịu trách nhiệm kiểm định độc lập 2 đầu **Trước khi sửa** và **Sau khi sửa**.
 > 6. **`FS-AGENT-06` (`SecOps & Digital Contract Notary`)**: Chịu trách nhiệm kiểm toán `0` rò rỉ Secret và đóng dấu chữ ký số tổng (`Master HMAC-SHA256`).
 
-- **Thời điểm cập nhật sổ cái**: `2026-12-05T01:52:24Z`
+- **Thời điểm cập nhật sổ cái**: `2026-12-05T05:03:46Z`
 - **Tổng số Hợp đồng Số đã phát hành**: **`48`** (`48` Hợp đồng Thực thi Bản vá & `0` Hợp đồng Bảo vệ Trạng thái Gốc)
 
 ---
@@ -18,8 +18,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB48` — Phản Hồi `#48`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x99BD008F75A0BB89F3CD2F5A06E444CE` (Full SHA256: `99bd008f75a0bb89f3cd2f5a06e444ce704acd07a6cdbe41a6c40bbfed87b89a`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xEEF846F49E9529A78CF6F82BEF686D5A` (Full SHA256: `eef846f49e9529a78cf6f82bef686d5a674df26784ef5f1a7fbb0998975034c7`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 829x985
 
@@ -45,8 +45,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB47` — Phản Hồi `#47`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x5D834B99B52346F1B77BD4C5AC39B803` (Full SHA256: `5d834b99b52346f1b77bd4c5ac39b8037b0904e2b04144aa9cb204de4ea70f60`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xBBC89967791C0E611B2C962BD661DEEE` (Full SHA256: `bbc89967791c0e611b2c962bd661deeea8de9ec8596e049c5c32b14967f02f8e`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=liveops` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: 1. [Vùng khoanh đỏ] Lỗi hiển thị trạng thái 'ĐIỀU HÀNH THỦ CÔNG' bị tràn viền hoặc căn lề không đồng nhất so với nhãn 'MÔI TRƯỜNG THỰC TẾ' bên cạnh, gây mất thẩm mỹ.
 2. [Vùng khoanh đỏ] Các thẻ trạng thái (badges) tại khu vực 'Công nợ COD', 'Cảnh báo tồn kho' và 'Giao dịch tại quầy' có kích thước quá nhỏ, gây khó khăn cho việc đọc thông tin nhanh.
@@ -76,8 +76,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB46` — Phản Hồi `#46`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xB1159A0E8DF66DC8A657F1902B9CAE76` (Full SHA256: `b1159a0e8df66dc8a657f1902b9cae76f6d9fd914151ad35dba5d2f235e2988d`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x49ABA54E8A8CED81D1300B76F796AF24` (Full SHA256: `49aba54e8a8ced81d1300b76f796af243520bd579a73a4fd1b64c9eea16c0f54`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=shipments` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -103,8 +103,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB45` — Phản Hồi `#45`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x9FA0A1C424BC918BF7E916AC58AFD37E` (Full SHA256: `9fa0a1c424bc918bf7e916ac58afd37eb287e193ceb1bb28614166a2b769e0e5`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xFD0013A6F085A6BB35821BE371B9FE00` (Full SHA256: `fd0013a6f085a6bb35821be371b9fe004d641e6c8fef177aaf611da66f43ad30`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=inbox` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -130,8 +130,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB44` — Phản Hồi `#44`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x922A2502A3CF16BC720B64B822D5555C` (Full SHA256: `922a2502a3cf16bc720b64b822d5555cb7f4064b1c6916708cbe329f18fd59e6`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xEC604DCF6E968940A89283FADFB701F1` (Full SHA256: `ec604dcf6e968940a89283fadfb701f107c927e38bb037709b024aced87b1649`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=orders` (`src/components/cms/views/orders-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -157,8 +157,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB43` — Phản Hồi `#43`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x68AEF7A32480C4A0257104A32C29EF1D` (Full SHA256: `68aef7a32480c4a0257104a32c29ef1d19da5fb2c2c15ae9a5fa879a495383e2`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x26ACEC49852669AA286A63BF754386D4` (Full SHA256: `26acec49852669aa286a63bf754386d42eac4cebe904a8865382e490cb50a1f7`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=liveops` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Hệ thống Điều phối Tự động AI] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -184,8 +184,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB42` — Phản Hồi `#42`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x6F44B5E814E7D5D9929E462B923AB923` (Full SHA256: `6f44b5e814e7d5d9929e462b923ab9234b2052828cfbe496bc943bf35bacc4e7`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x0AA8BD9314D6111060ADECC24814DB95` (Full SHA256: `0aa8bd9314d6111060adecc24814db958b150bd1ac6dcadab979fc59fd483ad0`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=stock-export` (`src/components/cms/views/stock-export-view.tsx` ↔ `src/app/api/inventory/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Xuất kho & Điều chuyển nội bộ] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -211,8 +211,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB41` — Phản Hồi `#41`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xB54CFF846EA491BC309CD48E0211E5BD` (Full SHA256: `b54cff846ea491bc309cd48e0211e5bdf3a066b07e5177027a9531ca4e42ad61`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x9D055583ACD16699810EB5C4D12B182D` (Full SHA256: `9d055583acd16699810eb5c4d12b182d0764fe789a2f254db0b43178c49ca997`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=products` (`src/components/cms/views/products-view.tsx` ↔ `src/app/api/products/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Quản lý Sản phẩm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -238,8 +238,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB40` — Phản Hồi `#40`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x53F1482939DD47734FEE1BE5BFC751C4` (Full SHA256: `53f1482939dd47734fee1be5bfc751c45ec09bbb359d6eb2d9a7450afbecf990`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:23Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x795E676EBA7B39EA1790C20FE6CB55D5` (Full SHA256: `795e676eba7b39ea1790c20fe6cb55d50c228005a114f069774301689385684e`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=sales` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Xuất hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -265,8 +265,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB39` — Phản Hồi `#39`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x0409FDB890D6E3E21FC482BD57D54D07` (Full SHA256: `0409fdb890d6e3e21fc482bd57d54d073d424a893bce7b79dd6ddda3735fbdba`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x0CD54284684BAD87F4192C702CA994EE` (Full SHA256: `0cd54284684bad87f4192c702ca994eec4a59bdbb937415c8849c63bb87cc40b`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=pos` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -292,8 +292,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB38` — Phản Hồi `#38`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x83BD4605D9E944CD0A9D1911218E15FF` (Full SHA256: `83bd4605d9e944cd0a9d1911218e15ffe9465de6c90957efc7978e58d3f0a135`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xD1A64DCBC2BD48B05FCCDFABDB1A3C95` (Full SHA256: `d1a64dcbc2bd48b05fccdfabdb1a3c95800d49fe81eee493f52d595f7feb8ad2`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -319,8 +319,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB37` — Phản Hồi `#37`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xEE6A617DB93C5A8A54B7E5E56E63CE52` (Full SHA256: `ee6a617db93c5a8a54b7e5e56e63ce521a5baeeaf02ed9bfcd81a0481caa2a25`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x8524D3D8412E9173FBE98E7BF04F7508` (Full SHA256: `8524d3d8412e9173fbe98e7bf04f75084ff18252f32a0b806286de83e8768571`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=bom` (`src/components/cms/views/bom-view.tsx` ↔ `src/app/api/bom/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Sản xuất & Định mức (BOM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -346,8 +346,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB36` — Phản Hồi `#36`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x923080BDD705E863E01BA5F517BD2CD5` (Full SHA256: `923080bdd705e863e01ba5f517bd2cd5516cd33c780d751a1a1482db6d2f926a`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x7C5E8FA1EA1B612A9EE39DBD77CC3BE0` (Full SHA256: `7c5e8fa1ea1b612a9ee39dbd77cc3be01f3f0c27c884149253f911848f3d2953`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-balance` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Cân bằng kho & Kiểm kê thực tế] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -373,8 +373,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB35` — Phản Hồi `#35`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xBC009DF0C00C6549DF740D3EAF9C650D` (Full SHA256: `bc009df0c00c6549df740d3eaf9c650d89649e7e2b1db75cf76f07134f435dd1`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x991518546005370AE2C100149FE4679F` (Full SHA256: `991518546005370ae2c100149fe4679f5d183c0cd80f7151967d0cb59a77c309`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -400,8 +400,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB34` — Phản Hồi `#34`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x101746BAAE1E014103B26CBA5F9D3817` (Full SHA256: `101746baae1e014103b26cba5f9d3817d8f72719d28cae362c337cd934fcf6da`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x6514187C8357766431B5516A0C012205` (Full SHA256: `6514187c8357766431b5516a0c012205a39d9f97744ea3a6ec6619c120f3a0ab`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=sales` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Xuất hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -427,8 +427,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB33` — Phản Hồi `#33`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xD9FC2984904974BC2E8460792C97D349` (Full SHA256: `d9fc2984904974bc2e8460792c97d3495a74e1646044591b82f9ccaa08aea93e`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x0D6C16AD985F24DF7A1C2A1B9D989974` (Full SHA256: `0d6c16ad985f24df7a1c2a1b9d98997457e0257e4b68fe06d3eea11dbf0de69d`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/?view=pos` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -454,8 +454,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB32` — Phản Hồi `#32`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x744CC131EC4D8808476DF0FC749F7F9D` (Full SHA256: `744cc131ec4d8808476df0fc749f7f9d5a22a99df39ac301b095e3d849728d0d`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x3E0F34D4129B8AAC323ADBA04ADCCF02` (Full SHA256: `3e0f34d4129b8aac323adba04adccf02768b96db15dcf800ced701742d711e37`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `http://127.0.0.1:51897/` (`src/components/cms/views/dashboard-view.tsx` ↔ `src/app/api/dashboard/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -481,8 +481,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB31` — Phản Hồi `#31`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x10F10C06C6967F16824241403EBB79D0` (Full SHA256: `10f10c06c6967f16824241403ebb79d09eff07b55c9a5aa9584b7ae7356dbed9`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xFA64A984444C5A0AF4A67413A0EE7249` (Full SHA256: `fa64a984444c5a0af4a67413a0ee7249d808a5e6d28b57a5a3f76dd816ed8411`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inventory` (`src/components/cms/views/inventory-view.tsx` ↔ `src/app/api/inventory/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Quản lý Tồn kho & Sổ Thẻ kho] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1313x1285
 
@@ -508,8 +508,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB30` — Phản Hồi `#30`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x16C8945E49B6A3453B5F29855BB42446` (Full SHA256: `16c8945e49b6a3453b5f29855bb42446eeafa2b9b71d5a40b4853564908d6018`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xD48A418DC92B66AE4D80ED82BB676CA9` (Full SHA256: `d48a418dc92b66ae4d80ed82bb676ca95b1d44b181fb9918a7f0e67316664a57`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-export` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Xuất kho & Điều chuyển nội bộ] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -535,8 +535,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB29` — Phản Hồi `#29`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xA4352A57884020A860D6292D3ABE744E` (Full SHA256: `a4352a57884020a860d6292d3abe744e7b7f1723f8bcadbcbe01d78b13a9b423`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xA26533C22B6E2E5408742FF909B9A985` (Full SHA256: `a26533c22b6e2e5408742ff909b9a985532b3568c8ea3334981b27029ba1ae52`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inbox` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -562,8 +562,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB28` — Phản Hồi `#28`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x20BC411C5F8BFBFFA42C39C39F14B1E2` (Full SHA256: `20bc411c5f8bfbffa42c39c39f14b1e2afa0233cfb00a1a1bf0b534f4ee7feee`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xFA1AE11730FB8921CFFF8A21BC7D01B4` (Full SHA256: `fa1ae11730fb8921cfff8a21bc7d01b4d1ff97a0c10355161a57106e67573f6f`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=liveops` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Hệ thống Điều phối Tự động AI] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -589,8 +589,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB27` — Phản Hồi `#27`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x119350C0996E330123DC4E73FEAEDD55` (Full SHA256: `119350c0996e330123dc4e73feaedd553caf4ee38f61a2430b5b3a82b84454b5`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x01AB5CA9FC22C7FE9B8DD178ECCA6BBB` (Full SHA256: `01ab5ca9fc22c7fe9b8dd178ecca6bbb94dd27964b21b4daa1168484e8551c1c`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=orders` (`src/components/cms/views/orders-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -616,8 +616,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB26` — Phản Hồi `#26`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x01BDFBAC1E95672604A0390DAC9F19A6` (Full SHA256: `01bdfbac1e95672604a0390dac9f19a61d15fd5c5b44fbfbbf3717f829f9d234`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xDE9414CAEB4E16EFF20070C4A470A21D` (Full SHA256: `de9414caeb4e16eff20070c4a470a21d41fb752182404f3b24590a92e9aa7aa1`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=products` (`src/components/cms/views/products-view.tsx` ↔ `src/app/api/products/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1279
 
@@ -643,8 +643,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB25` — Phản Hồi `#25`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x4E047DD9D88544877FBE443C0D3D9770` (Full SHA256: `4e047dd9d88544877fbe443c0d3d9770e9499d5b0fc1fe42c73a1e95a2eafd8f`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xE3B22607398AF048C753AD2D9C43BEC5` (Full SHA256: `e3b22607398af048c753ad2d9c43bec5b66be1ce46eae344a865e2e74d8398df`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=auto-social` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Auto Social — Tiếp thị AI & Lịch Đăng Đa Kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1654x1285
 
@@ -670,8 +670,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB24` — Phản Hồi `#24`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x37E73CB2C033100B9F0AF2E82CB80585` (Full SHA256: `37e73cb2c033100b9f0af2e82cb80585e7c24a3d6961c214ec1484f22f1b3bcd`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x980F822D081805CAF6C45A0F6B15ED08` (Full SHA256: `980f822d081805caf6c45a0f6b15ed08df49fd05dabc8ceb8c0d7b001e597c5d`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=partners` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Đối tác] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1654x1285
 
@@ -697,8 +697,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB23` — Phản Hồi `#23`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x43224AAC5651050CF1671F35098602C7` (Full SHA256: `43224aac5651050cf1671f35098602c7abdb3e62cfadb8e68c2bf0e1595242f3`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xF8049560995643E8221601D52706D8ED` (Full SHA256: `f8049560995643e8221601d52706d8edb9d56e2a34e629a7714bdf8ca2d213be`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=iam` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Nhân sự, Phân quyền & Nhật ký Hành vi] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1654x1285
 
@@ -724,8 +724,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB22` — Phản Hồi `#22`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x7E7850B26BDDBC20A2FD57699673AB23` (Full SHA256: `7e7850b26bddbc20a2fd57699673ab232faf9ca543794917a7019da802e36b25`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xEC1AFB085DF29414EBAF5ACB8DAAA9D5` (Full SHA256: `ec1afb085df29414ebaf5acb8daaa9d5729471daba722c2f0fa71c731e447e94`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=system` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Trung tâm Cấu hình Hệ thống] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 1486x1285
 
@@ -751,8 +751,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB21` — Phản Hồi `#21`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x8CF0224A9443D14CD9C4B6F11C0710CE` (Full SHA256: `8cf0224a9443d14cd9c4b6f11c0710ce057c5f4534d0b334d7faf0400e739e14`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x7EB4E6E1B59B79394CAC55537F2314E1` (Full SHA256: `7eb4e6e1b59b79394cac55537f2314e16de0d49465db52d2ac590d4e16b2159a`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=reports` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Báo cáo & phân tích] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1486x1285
 
@@ -778,8 +778,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB20` — Phản Hồi `#20`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xBFF5E39FAAA029B77AEAE634C59AF359` (Full SHA256: `bff5e39faaa029b77aeae634c59af3593ded2280bab858cdf2e1512cda720ee9`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x380978BE48BC6564DC711D760E09A2E3` (Full SHA256: `380978be48bc6564dc711d760e09a2e343a70f471f0ffc2b277c4f25e04757af`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=campaigns` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Chương trình & Khuyến mãi (CRM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1486x1285
 
@@ -805,8 +805,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB19` — Phản Hồi `#19`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x54AB9CC851CA4F96B0C0B404AEF75121` (Full SHA256: `54ab9cc851ca4f96b0c0b404aef751216ea7ef4983570f5edfcc73beac4c047f`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x25D23AD7837ED741276E2DBF8532B528` (Full SHA256: `25d23ad7837ed741276e2dbf8532b528a358a883bc0d19e7d630558e4897f054`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inventory` (`src/components/cms/views/inventory-view.tsx` ↔ `src/app/api/inventory/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Quản lý Tồn kho & Sổ Thẻ kho] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 1486x1285
 
@@ -832,8 +832,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB18` — Phản Hồi `#18`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xF8B4CCE0C5C69CAC0208C42D9556EB25` (Full SHA256: `f8b4cce0c5c69cac0208c42d9556eb25265bf313f4f9c28dd943663b95880838`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xF0604E2FFD57A69885D63290D676D38C` (Full SHA256: `f0604e2ffd57a69885d63290d676d38cc529a46a381a37e3f99521e5b017a7f5`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=orders` (`src/components/cms/views/orders-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1486x1285
 
@@ -859,8 +859,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB17` — Phản Hồi `#17`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x42323DF95CABA76817FFEAAE53567958` (Full SHA256: `42323df95caba76817ffeaae5356795876b0474a8ade4b58587972d330f78d4d`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x8649E566CD8608DAE5FDA30D6D069EE3` (Full SHA256: `8649e566cd8608dae5fda30d6d069ee39bbf1067fad3d74aa813f5ad1a1e0adf`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=purchase` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Nhập kho & Hóa đơn mua hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1167x1285
 
@@ -886,8 +886,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB16` — Phản Hồi `#16`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xBCEB73197D6E1628C867CB5B22EE37D0` (Full SHA256: `bceb73197d6e1628c867cb5b22ee37d00f6e438fc80af89f1ddbb69425a55425`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xF664A7F0FC5EA555AD9E2949F6E22EDD` (Full SHA256: `f664a7f0fc5ea555ad9e2949f6e22edd3fbb695de281caf678894bb0d8646492`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-balance` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Cân bằng kho & Kiểm kê thực tế] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -913,8 +913,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB15` — Phản Hồi `#15`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x53A99680FD13B742626A7679C8A6E173` (Full SHA256: `53a99680fd13b742626a7679c8a6e173fbfe1f6b2f6402523d6ec9ae3795589d`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xB652940A2370344D6735BB62541E264D` (Full SHA256: `b652940a2370344d6735bb62541e264d678382d1e4768aba836231730f21bd2a`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=shipments` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -940,8 +940,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB14` — Phản Hồi `#14`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x2996343376F8E5379ACD20EE81118C02` (Full SHA256: `2996343376f8e5379acd20ee81118c0204da40f81d31cc7e5fa9221009f5070b`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xC00E5D0F69B1EC1FF98F66E9EDF09A6B` (Full SHA256: `c00e5d0f69b1ec1ff98f66e9edf09a6b9c89c765ffb0f6833190b55cadfa97bc`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=accounting` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Bảng điều khiển hạch toán] Phát hiện 6 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -967,8 +967,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB13` — Phản Hồi `#13`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x6CD6CD3EA0AFE6B9BE4DF469982AAB4F` (Full SHA256: `6cd6cd3ea0afe6b9be4df469982aab4fb64f8df9e8e1d46e978c1b158faead7f`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x298461732B84245C7E8673B536FD841E` (Full SHA256: `298461732b84245c7e8673b536fd841edaead2dbe9d37700c8c6b9be744e551e`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=channels` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Kênh bán] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -994,8 +994,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB12` — Phản Hồi `#12`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x50FFBC935312296A8D5A82C3DD6C7BB0` (Full SHA256: `50ffbc935312296a8d5a82c3dd6c7bb0a3586509b6f70c2b1c9c4bda7190b693`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x5034C992C31A445B3B25D6078A3EF602` (Full SHA256: `5034c992c31a445b3b25d6078a3ef602bbb2b1f3bd0a9c4ea99c46297bf45795`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=auto-social` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Auto Social — Tiếp thị AI & Lịch Đăng Đa Kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1021,8 +1021,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB11` — Phản Hồi `#11`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x138AF63D474C582F46AAA26AFF583E26` (Full SHA256: `138af63d474c582f46aaa26aff583e26ef64addcec5473d93bc62e2d631bd63a`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x25BE707977A7879636C9CFE5D5F0DB03` (Full SHA256: `25be707977a7879636c9cfe5d5f0db03e7e7fcc209ad9b7fc9f715d37e8ec488`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=campaigns` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Chương trình & Khuyến mãi (CRM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1048,8 +1048,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB10` — Phản Hồi `#10`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x27FB4A7ED2F5D21CA4B2210532ABF152` (Full SHA256: `27fb4a7ed2f5d21ca4b2210532abf152234c0347d3e71949493facba07069b36`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x1C0216A1D611985B072C829694260F7C` (Full SHA256: `1c0216a1d611985b072c829694260f7ce997deb003c622627f374203b57185b1`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=customers` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Auto-Review - Khách hàng & Hội
 
@@ -1075,8 +1075,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB9` — Phản Hồi `#9`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x233F8416A1AA5EEA196E3C0D4226B044` (Full SHA256: `233f8416a1aa5eea196e3c0d4226b044f1cee3ea7fac8151c520ddf3bf58deb7`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xB0C675FEAB89C275828FFBCE8970D824` (Full SHA256: `b0c675feab89c275828ffbce8970d824d37a66458178f788679b8b8d8326fbe9`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=bom` (`src/components/cms/views/bom-view.tsx` ↔ `src/app/api/bom/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Sản xuất & Định mức (BOM)] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1102,8 +1102,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB8` — Phản Hồi `#8`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x41C63A9711B2EBD457A9ECA9E5267603` (Full SHA256: `41c63a9711b2ebd457a9eca9e526760390c569c0e1cd035c5d9e844539ab0ace`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xCCF5A6AD438078F76D020C2F44F9ABC4` (Full SHA256: `ccf5a6ad438078f76d020c2f44f9abc4fa1bbc3309e36b92f3fedc8c6d5a9ada`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=stock-export` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Xuất kho & Điều chuyển nội bộ] Phát hiện 3 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1129,8 +1129,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB7` — Phản Hồi `#7`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xF18666240CF8F9C65E36E58FB8B9F6CA` (Full SHA256: `f18666240cf8f9c65e36e58fb8b9f6ca390127d259c3ca18d99c6a6cf4ab413a`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x1BD912D6CFF5FBC95356713CDF878701` (Full SHA256: `1bd912d6cff5fbc95356713cdf87870170fd2facf9746af54670fd85cf254f8b`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inbox` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - OPENVN · Ưu Đàm — CMS bán hàng đa kênh] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1156,8 +1156,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB6` — Phản Hồi `#6`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x1E95D461E9BE3534AA07FB49D68C21E1` (Full SHA256: `1e95d461e9be3534aa07fb49d68c21e191dc56a2e6edfc64e69845feb0a85154`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x26FDFA0A2D853CD0A72B5D33CBEB455F` (Full SHA256: `26fdfa0a2d853cd0a72b5d33cbeb455ffd4cbe335a6b3b4c9b2269390690f15b`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=sales` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Xuất hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1183,8 +1183,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB5` — Phản Hồi `#5`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x3556B22374687226CD05FA9A8DA92A29` (Full SHA256: `3556b22374687226cd05fa9a8da92a29448ef0801533fc6f78d974cdade1069b`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x96816F2013EB45B8296E114F5D598952` (Full SHA256: `96816f2013eb45b8296e114f5d598952d145c7ac542d167ca265a15f85829141`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=liveops` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Hệ thống Điều phối Tự động AI] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1210,8 +1210,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB4` — Phản Hồi `#4`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xDFEF7FCBFFF92818A0ACF1E9DE9B50AC` (Full SHA256: `dfef7fcbfff92818a0acf1e9de9b50ac8107708560244147e5b514b1aac92ea1`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x3201D7F9066B15CC3562087B7598A678` (Full SHA256: `3201d7f9066b15cc3562087b7598a6789f2eb7ae8e0aa2a5712b1181c01dc49c`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=inventory` (`src/components/cms/views/inventory-view.tsx` ↔ `src/app/api/inventory/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Quản lý Tồn kho & Sổ Thẻ kho] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1237,8 +1237,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB3` — Phản Hồi `#3`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xB1D939571C414F8B76F90AA8A87B8611` (Full SHA256: `b1d939571c414f8b76f90aa8a87b8611cf59bf1891764586c3420d911143737c`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xA69A67E70824ED47A841E776755B15C0` (Full SHA256: `a69a67e70824ed47a841e776755b15c0028406af539ec825599fb0c9f8f06bf8`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Tổng quan Cửa hàng Ưu Đàm] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 2560x1313
 
@@ -1264,8 +1264,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB2` — Phản Hồi `#2`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x833B1B1EEBAA58EFBDB6D0A60D040358` (Full SHA256: `833b1b1eebaa58efbdb6d0a60d040358dcb799575715c95d87ce56a61e61fe84`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xA8DD967E1694CB9590A448249395CA63` (Full SHA256: `a8dd967e1694cb9590a448249395ca637ef6add6225de13599ee0efb3410220e`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=purchase` (`src/components/cms/views/pos-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Nhập kho & Hóa đơn mua hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1655x1285
 
@@ -1291,8 +1291,8 @@
 
 ### 📜 Hợp Đồng Số `CONTRACT-MATRIX-FS-WORKSPACE5-FB1` — Phản Hồi `#1`
 - **Trạng thái Hợp đồng**: **`SIGNED_AND_ENFORCED`** (6/6 FULLSTACK AGENTS PASS (ratio=1.00))
-- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0x723F1D9B5C806FDAC121B837D4F8049D` (Full SHA256: `723f1d9b5c806fdac121b837d4f8049db184c07e14c23c243a5f33a08c20069c`)
-- **Thời gian ký công chứng**: `2026-12-05T01:52:24Z`
+- **Chữ ký số Tổng (`Master HMAC-SHA256`)**: `0xC07CA24EF758681F5B8816F0E4257A73` (Full SHA256: `c07ca24ef758681f5b8816f0e4257a7318da1365b9b347d9601dd331cfe4972a`)
+- **Thời gian ký công chứng**: `2026-12-05T05:03:46Z`
 - **Màn hình & File mục tiêu**: `https://khoap1220-hue.github.io/openvn-cms-pos-beta/?view=orders` (`src/components/cms/views/orders-view.tsx` ↔ `src/app/api/orders/route.ts`)
 - **Nội dung báo lỗi / Mô tả vùng khoanh**: [🤖 Agent Độc Lập - Đơn hàng] Phát hiện 2 vị trí chữ bị cắt (.truncate) trên 1357x1285
 
