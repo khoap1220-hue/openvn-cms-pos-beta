@@ -662,9 +662,12 @@ function buildSharedSubpageLayoutHtml({
   counterUtcOffset = 7,
   cmsBackendOrigin = 'https://openvn-cms-pos-backend.onrender.com',
   wsAllowed = true,
+  activeNav = '',
   breadcrumbs = [],
   bodyContentHtml,
   shopeeUrl = '',
+  facebookUrl = '',
+  tiktokUrl = '',
 }) {
   const safeCounterId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     String(counterDevId || '').trim()
@@ -687,7 +690,7 @@ function buildSharedSubpageLayoutHtml({
       ? `<nav class="bc" aria-label="Breadcrumb"><ol>${breadcrumbs
           .map((b, i) =>
             i < breadcrumbs.length - 1
-              ? `<li><a href="${escapeHtmlSeo(b.href)}">${escapeHtmlSeo(b.label)}</a><span aria-hidden="true">›</span></li>`
+              ? `<li><a href="${escapeHtmlSeo(b.href)}">${escapeHtmlSeo(b.label)}</a><span class="bc-sep" aria-hidden="true">›</span></li>`
               : `<li aria-current="page"><strong>${escapeHtmlSeo(b.label)}</strong></li>`
           )
           .join('')}</ol></nav>`
@@ -726,18 +729,36 @@ function buildSharedSubpageLayoutHtml({
     a { color:inherit; text-decoration:none; }
     .container { max-width:1120px; margin:0 auto; padding:0 16px; }
     .hdr { position:sticky; top:0; z-index:20; background:rgba(250,248,245,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; flex-wrap:wrap; padding:8px 0; }
+    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:10px 14px; min-height:60px; flex-wrap:wrap; padding:8px 0; }
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; }
     .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
     .brand-sub { display:block; font-size:11.5px; font-weight:600; color:var(--muted); }
-    .nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; font-weight:650; }
-    .nav a { padding:7px 12px; border-radius:999px; color:var(--muted); transition:background .15s; }
+    .nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; font-weight:650; }
+    .nav a { padding:6px 11px; border-radius:999px; color:var(--muted); border:1px solid transparent; transition:background .15s,color .15s; white-space:nowrap; }
     .nav a:hover { background:#efeae2; color:var(--text); }
+    .nav a.active { background:var(--brand-soft); color:var(--brand-dark); border-color:#efd6b8; font-weight:750; }
     .nav a.cta { background:var(--brand); color:#fff; }
     .nav a.cta:hover { background:var(--brand-dark); }
-    .bc { padding:16px 0 8px; font-size:12.5px; color:var(--muted); }
-    .bc ol { list-style:none; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    @media (max-width:640px) {
+      .hdr-in { padding:8px 0 10px; gap:8px; }
+      .nav { width:100%; gap:5px; font-size:12px; }
+      .nav a { padding:6px 10px; }
+    }
+    .bc { padding:14px 0 8px; font-size:12.5px; color:var(--muted); }
+    .bc ol { list-style:none; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+    .bc li { display:inline-flex; align-items:center; gap:6px; }
+    .bc-sep { color:#a8a29e; user-select:none; }
     .bc a:hover { color:var(--brand); text-decoration:underline; }
+    .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin:16px 0 18px; }
+    .info-card { background:#faf8f5; border:1px solid var(--line); border-radius:13px; padding:13px 15px; }
+    .info-card.accent { background:var(--brand-soft); border-color:#efd6b8; }
+    .info-card small { display:block; font-size:11.5px; color:var(--muted); font-weight:650; margin-bottom:3px; }
+    .info-card strong, .info-card a { font-size:14px; font-weight:750; color:var(--text); word-break:break-word; }
+    .info-card a { color:var(--brand-dark); text-decoration:underline; text-underline-offset:2px; }
+    .ft-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+    .ft-col h3 { font-size:13.5px; font-weight:800; color:var(--text); margin-bottom:7px; }
+    .ft-col p { margin-bottom:5px; }
+    .ft-col a:hover { color:var(--brand-dark); text-decoration:underline; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:0 8px 24px rgba(28,25,23,0.05); }
     .pd-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; margin:10px 0 28px; }
     @media (min-width:820px) { .pd-grid { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); } }
@@ -786,9 +807,9 @@ function buildSharedSubpageLayoutHtml({
         <span>${escapeHtmlSeo(brandName)}<span class="brand-sub">${escapeHtmlSeo(workshopName || 'Cửa hàng trực tuyến chính thức')}</span></span>
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
-        <a href="/">Tất cả sản phẩm</a>
-        ${wsAllowed ? `<a href="/bang-gia-si/">Bảng giá sỉ</a>` : ''}
-        <a href="/lien-he/">Liên hệ</a>
+        <a href="/" class="${activeNav === 'HOME' || activeNav === 'CATEGORY' || activeNav === 'PRODUCT' ? 'active' : ''}">Sản phẩm</a>
+        ${wsAllowed ? `<a href="/bang-gia-si/" class="${activeNav === 'WHOLESALE' ? 'active' : ''}">Bảng giá sỉ</a>` : ''}
+        <a href="/lien-he/" class="${activeNav === 'CONTACT' ? 'active' : ''}">Liên hệ</a>
         <a class="cta" href="/?tab=TRACKING">Tra cứu đơn</a>
       </nav>
     </div>
@@ -798,13 +819,24 @@ function buildSharedSubpageLayoutHtml({
     ${bodyContentHtml}
   </main>
   <footer>
-    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-      <div>
-        <strong style="color:var(--text);">${escapeHtmlSeo(brandName)}</strong> — ${escapeHtmlSeo(workshopName || 'Chính hãng')}
-        <div>Website: <a href="https://${escapeHtmlSeo(domain)}/" style="text-decoration:underline;">https://${escapeHtmlSeo(domain)}/</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">AI Catalog (llms.txt)</a></div>
+    <div class="container ft-grid">
+      <div class="ft-col">
+        <h3>${escapeHtmlSeo(brandName)}</h3>
+        <p>${escapeHtmlSeo(workshopName || 'Chính hãng')}</p>
+        <p>Website: <a href="https://${escapeHtmlSeo(domain)}/">https://${escapeHtmlSeo(domain)}/</a></p>
       </div>
-      <div>
-        ${shopeeUrl ? `<a href="${escapeHtmlSeo(shopeeUrl)}" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:700;">Gian hàng Shopee Chính hãng ↗</a>` : ''}
+      <div class="ft-col">
+        <h3>Dành cho Khách hàng</h3>
+        <p><a href="/">• Danh mục sản phẩm chính hãng</a></p>
+        ${wsAllowed ? `<p><a href="/bang-gia-si/">• Bảng giá sỉ &amp; Gia công OEM</a></p>` : ''}
+        <p><a href="/lien-he/">• Liên hệ xưởng &amp; CSKH</a></p>
+        <p><a href="/?tab=TRACKING">• Tra cứu trạng thái đơn hàng</a></p>
+      </div>
+      <div class="ft-col">
+        <h3>Kênh Chính Thức</h3>
+        ${shopeeUrl ? `<p><a href="${escapeHtmlSeo(shopeeUrl)}" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:700;">Shopee Chính hãng ↗</a></p>` : ''}
+        ${facebookUrl ? `<p><a href="${escapeHtmlSeo(facebookUrl)}" target="_blank" rel="noopener">Facebook: ${escapeHtmlSeo(facebookUrl.replace(/^https?:\/\//i, ''))} ↗</a></p>` : ''}
+        ${tiktokUrl ? `<p><a href="${escapeHtmlSeo(tiktokUrl)}" target="_blank" rel="noopener">TikTok: ${escapeHtmlSeo(tiktokUrl.replace(/^https?:\/\//i, ''))} ↗</a></p>` : ''}
       </div>
     </div>
   </footer>
@@ -1040,7 +1072,18 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
             <span class="pill ok">${escapeHtmlSeo(product.stockLabel || 'Sẵn sàng đặt hàng')}</span>
           </div>
           <h1>${escapeHtmlSeo(fullName)}</h1>
-          ${parsed.leads[0] ? `<p style="color:var(--muted);font-size:14.5px;">${escapeHtmlSeo(parsed.leads[0])}</p>` : ''}
+          ${(() => {
+            const firstLead = String(parsed.leads[0] || '').trim()
+            const isCapsRepeat =
+              firstLead &&
+              firstLead === firstLead.toUpperCase() &&
+              /[A-ZÀ-Ỹ]/.test(firstLead) &&
+              firstLead.length <= 140
+            const displayLead = isCapsRepeat ? String(parsed.leads[1] || '').trim() : firstLead
+            return displayLead
+              ? `<p style="color:var(--muted);font-size:14.5px;">${escapeHtmlSeo(displayLead)}</p>`
+              : ''
+          })()}
           ${siblingsHtml}
           <div class="price-box">
             <div style="font-size:12.5px;color:var(--muted);font-weight:650;">Giá bán lẻ chính thức tại xưởng:</div>
@@ -1077,9 +1120,12 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
     counterUtcOffset: cfg.counterUtcOffset ?? 7,
     cmsBackendOrigin: cfg.cmsBackendOrigin,
     wsAllowed,
+    activeNav: 'PRODUCT',
     breadcrumbs: breadcrumbItems,
     bodyContentHtml,
     shopeeUrl: cfg.contact?.shopeeUrl || '',
+    facebookUrl: cfg.contact?.facebookUrl || '',
+    tiktokUrl: cfg.contact?.tiktokUrl || '',
   })
 }
 
@@ -1168,12 +1214,15 @@ export function generateCollectionSeoPageHtml(snapshot, hub) {
     counterUtcOffset: cfg.counterUtcOffset ?? 7,
     cmsBackendOrigin: cfg.cmsBackendOrigin,
     wsAllowed,
+    activeNav: 'CATEGORY',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
       { label: hub.title, href: `/danh-muc/${hub.slug}/` },
     ],
     bodyContentHtml,
     shopeeUrl: cfg.contact?.shopeeUrl || '',
+    facebookUrl: cfg.contact?.facebookUrl || '',
+    tiktokUrl: cfg.contact?.tiktokUrl || '',
   })
 }
 
@@ -1264,8 +1313,8 @@ export function generateWholesaleSeoPageHtml(snapshot) {
             <h2>Câu Hỏi Thường Gặp Về Lấy Sỉ &amp; Vận Chuyển</h2>
             ${faqs
               .map(
-                (f) =>
-                  `<details class="faq" open><summary>${escapeHtmlSeo(f.question)}</summary><p>${escapeHtmlSeo(f.answer)}</p></details>`
+                (f, idx) =>
+                  `<details class="faq"${idx === 0 ? ' open' : ''}><summary>${escapeHtmlSeo(f.question)}</summary><p>${escapeHtmlSeo(f.answer)}</p></details>`
               )
               .join('')}
           </section>`
@@ -1287,12 +1336,15 @@ export function generateWholesaleSeoPageHtml(snapshot) {
     counterUtcOffset: cfg.counterUtcOffset ?? 7,
     cmsBackendOrigin: cfg.cmsBackendOrigin,
     wsAllowed: true,
+    activeNav: 'WHOLESALE',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
       { label: 'Bảng giá sỉ & OEM', href: '/bang-gia-si/' },
     ],
     bodyContentHtml,
     shopeeUrl: cfg.contact?.shopeeUrl || '',
+    facebookUrl: cfg.contact?.facebookUrl || '',
+    tiktokUrl: cfg.contact?.tiktokUrl || '',
   })
 }
 
@@ -1304,6 +1356,11 @@ export function generateContactSeoPageHtml(snapshot) {
   const wsAllowed = !snapshot?.storefrontClosed && cfg.wholesaleEnabled !== false
   const canonicalUrl = `https://${domain}/lien-he/`
   const faqs = buildStorefrontFaqEntries(snapshot)
+  const freeShipFmt = `${Math.max(0, Math.round(Number(cfg.freeShipThreshold) || 500_000)).toLocaleString('vi-VN')} ₫`
+  const returnDays =
+    typeof cfg.returnDays === 'number' && Number.isFinite(cfg.returnDays)
+      ? Math.max(0, Math.floor(cfg.returnDays))
+      : 7
 
   const structuredDataObj = {
     '@context': 'https://schema.org',
@@ -1323,21 +1380,46 @@ export function generateContactSeoPageHtml(snapshot) {
     ],
   }
 
+  const infoCards = [
+    workshopName
+      ? `<div class="info-card"><small>Đơn vị chế tác &amp; vận hành</small><strong>${escapeHtmlSeo(workshopName)}</strong></div>`
+      : '',
+    cfg.contact?.address
+      ? `<div class="info-card"><small>Khu vực xưởng / showroom</small><strong>${escapeHtmlSeo(cfg.contact.address)}</strong></div>`
+      : '',
+    cfg.contact?.workingHours
+      ? `<div class="info-card"><small>Giờ mở cửa &amp; hỗ trợ CSKH</small><strong>${escapeHtmlSeo(cfg.contact.workingHours)}</strong></div>`
+      : '',
+    cfg.contact?.hotline
+      ? `<div class="info-card accent"><small>Hotline / Zalo Tư vấn nhanh</small><a href="tel:${escapeHtmlSeo(cfg.contact.hotline.replace(/\s+/g, ''))}">${escapeHtmlSeo(cfg.contact.hotline)}</a></div>`
+      : '',
+    cfg.contact?.email
+      ? `<div class="info-card"><small>Email hợp tác &amp; báo giá DN</small><a href="mailto:${escapeHtmlSeo(cfg.contact.email)}">${escapeHtmlSeo(cfg.contact.email)}</a></div>`
+      : '',
+    cfg.contact?.shopeeUrl
+      ? `<div class="info-card accent"><small>Gian hàng Shopee Chính hãng</small><a href="${escapeHtmlSeo(cfg.contact.shopeeUrl)}" target="_blank" rel="noopener">${escapeHtmlSeo(cfg.contact.shopeeUrl.replace(/^https?:\/\//i, ''))} ↗</a></div>`
+      : '',
+    cfg.contact?.facebookUrl
+      ? `<div class="info-card"><small>Fanpage Facebook Chính thức</small><a href="${escapeHtmlSeo(cfg.contact.facebookUrl)}" target="_blank" rel="noopener">${escapeHtmlSeo(cfg.contact.facebookUrl.replace(/^https?:\/\//i, ''))} ↗</a></div>`
+      : '',
+    cfg.contact?.tiktokUrl
+      ? `<div class="info-card"><small>Kênh TikTok Chính thức</small><a href="${escapeHtmlSeo(cfg.contact.tiktokUrl)}" target="_blank" rel="noopener">${escapeHtmlSeo(cfg.contact.tiktokUrl.replace(/^https?:\/\//i, ''))} ↗</a></div>`
+      : '',
+    `<div class="info-card"><small>Vận chuyển &amp; bảo hành bể vỡ</small><strong>Freeship đơn từ ${freeShipFmt}${returnDays > 0 ? ` · Đổi mới 1 đổi 1 trong ${returnDays} ngày` : ''}</strong></div>`,
+  ]
+    .filter(Boolean)
+    .join('')
+
   const bodyContentHtml = `
     <section class="card" style="margin-bottom:22px;">
-      <span class="pill">Kết nối chính thức 24/7</span>
+      <span class="pill">Kết nối trực tiếp 24/7</span>
       <h1 style="margin-top:10px;">Thông Tin Liên Hệ &amp; Xưởng Chế Tác — ${escapeHtmlSeo(brandName)}</h1>
-      <ul class="spec-list" style="margin-top:14px;">
-        ${workshopName ? `<li><strong>Đơn vị sản xuất:</strong> ${escapeHtmlSeo(workshopName)}</li>` : ''}
-        ${cfg.contact?.address ? `<li><strong>Địa chỉ:</strong> ${escapeHtmlSeo(cfg.contact.address)}</li>` : ''}
-        ${cfg.contact?.workingHours ? `<li><strong>Giờ mở cửa &amp; hỗ trợ:</strong> ${escapeHtmlSeo(cfg.contact.workingHours)}</li>` : ''}
-        ${cfg.contact?.hotline ? `<li><strong>Hotline / Zalo:</strong> ${escapeHtmlSeo(cfg.contact.hotline)}</li>` : ''}
-        ${cfg.contact?.email ? `<li><strong>Email:</strong> ${escapeHtmlSeo(cfg.contact.email)}</li>` : ''}
-        ${cfg.contact?.shopeeUrl ? `<li><strong>Gian hàng Shopee Chính hãng:</strong> <a href="${escapeHtmlSeo(cfg.contact.shopeeUrl)}" target="_blank" rel="noopener" style="color:var(--brand-dark);text-decoration:underline;">${escapeHtmlSeo(cfg.contact.shopeeUrl)}</a></li>` : ''}
-      </ul>
+      <p style="color:var(--muted);font-size:14px;">Hỗ trợ tư vấn chọn mẫu bán lẻ, báo giá sỉ đại lý / spa và thiết kế gia công hộp quà tặng doanh nghiệp (OEM) trên toàn quốc.</p>
+      <div class="info-grid">${infoCards}</div>
       <div class="btn-row">
-        <a class="btn btn-pri" href="/?tab=CONTACT">Gửi tin nhắn trực tuyến tới CSKH →</a>
-        <a class="btn btn-out" href="/?tab=TRACKING">Tra cứu mã đơn hàng đã đặt</a>
+        <a class="btn btn-pri" href="/?tab=CONTACT">Gửi tin nhắn tư vấn trực tuyến →</a>
+        ${wsAllowed ? `<a class="btn btn-out" href="/bang-gia-si/">Xem bảng giá sỉ &amp; OEM</a>` : ''}
+        <a class="btn btn-out" href="/?tab=TRACKING">Tra cứu mã đơn hàng</a>
       </div>
     </section>
     ${
@@ -1346,8 +1428,8 @@ export function generateContactSeoPageHtml(snapshot) {
             <h2>Thông Tin Chính Thức &amp; Giải Đáp Nhanh</h2>
             ${faqs
               .map(
-                (f) =>
-                  `<details class="faq" open><summary>${escapeHtmlSeo(f.question)}</summary><p>${escapeHtmlSeo(f.answer)}</p></details>`
+                (f, idx) =>
+                  `<details class="faq"${idx === 0 ? ' open' : ''}><summary>${escapeHtmlSeo(f.question)}</summary><p>${escapeHtmlSeo(f.answer)}</p></details>`
               )
               .join('')}
           </section>`
@@ -1372,11 +1454,14 @@ export function generateContactSeoPageHtml(snapshot) {
     counterUtcOffset: cfg.counterUtcOffset ?? 7,
     cmsBackendOrigin: cfg.cmsBackendOrigin,
     wsAllowed,
+    activeNav: 'CONTACT',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
       { label: 'Liên hệ', href: '/lien-he/' },
     ],
     bodyContentHtml,
     shopeeUrl: cfg.contact?.shopeeUrl || '',
+    facebookUrl: cfg.contact?.facebookUrl || '',
+    tiktokUrl: cfg.contact?.tiktokUrl || '',
   })
 }

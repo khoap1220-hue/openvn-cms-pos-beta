@@ -3039,9 +3039,9 @@ export default function OnlineStorefrontPage() {
                     <div className="flex items-start gap-3 rounded-xl border border-amber-200/80 bg-amber-50/60 p-3.5 text-xs text-stone-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-stone-200">
                       <MessageCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#8c4f1e] dark:text-amber-400" />
                       <div>
-                        <p className="font-bold">Tiếp nhận tư vấn trực tuyến 24/7 qua Hộp thư CMS</p>
+                        <p className="font-bold">Tư vấn trực tuyến 24/7 cùng {brandName}</p>
                         <p className="mt-0.5 leading-relaxed text-muted-foreground">
-                          Để lại SĐT/Zalo và nội dung cần hỗ trợ ở biểu mẫu bên cạnh — bộ phận CSKH &amp; Xưởng {brandName} nhận tin tức thì và phản hồi trực tiếp cho bạn.
+                          Để lại SĐT/Zalo và nội dung cần hỗ trợ ở biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng {brandName} tiếp nhận ngay và phản hồi trực tiếp cho bạn.
                         </p>
                       </div>
                     </div>
@@ -3059,6 +3059,42 @@ export default function OnlineStorefrontPage() {
                           className="inline-flex items-center gap-1 font-bold text-orange-700 hover:underline dark:text-orange-400"
                         >
                           <span>{contact.shopeeUrl}</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contact?.facebookUrl && (
+                    <div className="flex items-start gap-3 rounded-xl border p-3">
+                      <Globe className="mt-0.5 h-4.5 w-4.5 shrink-0 text-blue-600" />
+                      <div>
+                        <p className="text-xs text-muted-foreground">Fanpage Facebook Chính thức</p>
+                        <a
+                          href={contact.facebookUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-bold text-blue-700 hover:underline dark:text-blue-400"
+                        >
+                          <span>{contact.facebookUrl}</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contact?.tiktokUrl && (
+                    <div className="flex items-start gap-3 rounded-xl border p-3">
+                      <Sparkles className="mt-0.5 h-4.5 w-4.5 shrink-0 text-stone-700 dark:text-stone-300" />
+                      <div>
+                        <p className="text-xs text-muted-foreground">Kênh TikTok Chính thức</p>
+                        <a
+                          href={contact.tiktokUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-bold text-foreground hover:underline"
+                        >
+                          <span>{contact.tiktokUrl}</span>
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       </div>

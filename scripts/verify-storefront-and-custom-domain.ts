@@ -1584,6 +1584,8 @@ async function main() {
         zaloUrl: 'https://zalo.me/0909686868',
         email: 'lienhe@bomocdecor.vn',
         shopeeUrl: 'https://shopee.vn/bomocdecor',
+        facebookUrl: 'https://facebook.com/bomocdecor',
+        tiktokUrl: 'https://tiktok.com/@bomocdecor',
       },
     })
     const scrubbedSf = await getStorefrontConfigForCurrentCms()
@@ -2290,6 +2292,16 @@ async function main() {
         sampleWsPageHtml.includes('<link rel="canonical" href="https://bomocdecor.vn/bang-gia-si/" />') &&
         sampleWsPageHtml.includes('"@type":"FAQPage"') &&
         sampleContactPageHtml.includes('<link rel="canonical" href="https://bomocdecor.vn/lien-he/" />') &&
+        sampleContactPageHtml.includes('class="bc-sep"') &&
+        sampleContactPageHtml.includes('class="info-grid"') &&
+        sampleContactPageHtml.includes('facebook.com/bomocdecor') &&
+        sampleContactPageHtml.includes('tiktok.com/@bomocdecor') &&
+        !sampleContactPageHtml.includes('Hộp thư CMS') &&
+        liveStandaloneHtml.includes('id="ctTopic"') &&
+        liveStandaloneHtml.includes('id="footerFacebook"') &&
+        liveStandaloneHtml.includes('id="footerTiktok"') &&
+        !liveStandaloneHtml.includes('Hộp thư CMS') &&
+        !liveStandaloneHtml.includes('Cổng Quản trị Nhân sự CMS') &&
         robotsTxtLive.includes('User-agent: OAI-SearchBot') &&
         robotsTxtLive.includes('User-agent: PerplexityBot') &&
         robotsTxtLive.includes('User-agent: ClaudeBot') &&

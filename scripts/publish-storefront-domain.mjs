@@ -1611,10 +1611,14 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       .header-actions { order: 3; }
     }
     .tab-btn {
-      min-height: 34px; padding: 0 11px; border-radius: 10px; border: 1px solid transparent;
-      background: transparent; color: var(--text); font-size: 12.5px; font-weight: 650;
-      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+      min-height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--text); font-size: 12px; font-weight: 650;
+      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 5px;
       white-space: nowrap; flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .nav-tabs { flex-wrap: wrap; overflow-x: visible; gap: 4px; }
+      .tab-btn { min-height: 32px; padding: 0 9px; font-size: 11.5px; }
     }
     @media (min-width: 641px) {
       .tab-btn { min-height: 38px; padding: 0 13px; font-size: 13px; }
@@ -2013,10 +2017,6 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     @media (max-width: 767px) {
       .pd-gallery-extra { display: none; }
     }
-      background: #faf8f5; border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px;
-    }
-    .pd-spec-chip small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 1px; }
-    .pd-spec-chip strong { display: block; font-size: 12px; color: var(--text); font-weight: 700; line-height: 1.35; }
     .pd-spec-chip {
       background: #faf8f5; border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px;
     }
@@ -2046,7 +2046,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     .pd-price-now { font-size: 24px; font-weight: 850; color: var(--brand); font-variant-numeric: tabular-nums; }
     .pd-price-strike { font-size: 13px; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-weight: 500; }
     .pd-ws-tier-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 6px; margin-top: 9px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 9px;
     }
     .pd-ws-tier-btn {
       text-align: left; border: 1px solid #e6d3bd; background: #fff; border-radius: 10px;
@@ -2524,7 +2524,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         </div>
         <div class="panel">
           <h2>Gửi Tin Nhắn Tư Vấn Trực Tuyến</h2>
-          <p class="desc">Tin nhắn của bạn được đồng bộ trực tiếp vào Hộp thư CSKH của hệ thống CMS.</p>
+          <p class="desc">Yêu cầu của bạn được tiếp nhận tức thì — đội ngũ tư vấn sẽ phản hồi trực tiếp qua SĐT/Zalo trong giờ làm việc.</p>
           <div id="ctSuccessAlert" class="alert-ok hidden" role="status" aria-live="polite"></div>
           <form onsubmit="submitContactForm(event)" class="form-grid">
             <div class="field">
@@ -2535,13 +2535,22 @@ export function generateStandaloneStorefrontHtml(snapshot) {
               <label for="ctPhone">Số điện thoại / Zalo *</label>
               <input id="ctPhone" name="contactPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="VD: 09xx xxx xxx" />
             </div>
-            <div class="field full">
+            <div class="field">
+              <label for="ctTopic">Chủ đề cần hỗ trợ</label>
+              <select id="ctTopic" name="contactTopic" class="select-box" style="height:40px;width:100%;">
+                <option value="Tư vấn mua lẻ & chọn mẫu">Tư vấn mua lẻ &amp; chọn mẫu</option>
+                <option value="Báo giá sỉ đại lý / Spa">Báo giá sỉ đại lý / Spa</option>
+                <option value="Đặt gia công quà tặng doanh nghiệp (OEM)">Đặt gia công quà tặng doanh nghiệp (OEM)</option>
+                <option value="Hỗ trợ đơn hàng & đổi trả">Hỗ trợ đơn hàng &amp; đổi trả</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="ctEmail">Email (tùy chọn)</label>
               <input id="ctEmail" name="contactEmail" type="email" inputmode="email" autocomplete="email" placeholder="ban@email.com" />
             </div>
             <div class="field full">
               <label for="ctMsg">Nội dung cần tư vấn *</label>
-              <textarea id="ctMsg" name="contactMessage" rows="4" required placeholder="Nhập câu hỏi hoặc yêu cầu của bạn..."></textarea>
+              <textarea id="ctMsg" name="contactMessage" rows="4" required placeholder="Nhập câu hỏi, mẫu sản phẩm hoặc số lượng bạn quan tâm..."></textarea>
             </div>
             <div class="field full">
               <button type="submit" class="btn-primary w-full" id="ctSubmitBtn">
@@ -2589,13 +2598,13 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         <p id="footerWsRow" class="${snapshot.config.wholesaleEnabled === false ? 'hidden' : ''}"><a href="/bang-gia-si/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('WHOLESALE');}">• Bảng giá sỉ tận xưởng (Từ ${minWsQtyInit}+ SP)</a></p>
         <p><a href="/lien-he/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('CONTACT');}">• Đặt gia công quà tặng doanh nghiệp (OEM)</a></p>
         <p><a href="/?tab=TRACKING" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('TRACKING');}">• Tra cứu trạng thái đơn hàng</a></p>
-        <p class="footer-note"><a href="/sitemap.xml">Sơ đồ trang (Sitemap)</a> · <a href="/llms.txt">Dữ liệu AI (llms.txt)</a></p>
       </div>
       <div>
-        <h3>Kết nối Đa kênh</h3>
+        <h3>Kênh Chính Thức</h3>
         ${footerHotlineHtml}
-        <p class="${snapshot.config.contact.shopeeUrl ? '' : 'hidden'}" id="footerShopeeWrap"><a id="footerShopee" href="${escapeHtml(snapshot.config.contact.shopeeUrl)}" target="_blank" rel="noopener">Shopee Chính hãng: ${escapeHtml(snapshot.config.contact.shopeeUrl.replace('https://', ''))}</a></p>
-        <p class="footer-note"><a href="${escapeHtml(snapshot.config.cmsBackendOrigin)}/login" target="_blank" rel="noopener">Cổng Quản trị Nhân sự CMS ↗</a></p>
+        <p class="${snapshot.config.contact.shopeeUrl ? '' : 'hidden'}" id="footerShopeeWrap"><a id="footerShopee" href="${escapeHtml(snapshot.config.contact.shopeeUrl)}" target="_blank" rel="noopener">Shopee Chính hãng: ${escapeHtml(snapshot.config.contact.shopeeUrl.replace('https://', ''))} ↗</a></p>
+        <p class="${snapshot.config.contact.facebookUrl ? '' : 'hidden'}" id="footerFacebookWrap"><a id="footerFacebook" href="${escapeHtml(snapshot.config.contact.facebookUrl || '')}" target="_blank" rel="noopener">Facebook: ${escapeHtml((snapshot.config.contact.facebookUrl || '').replace('https://', ''))} ↗</a></p>
+        <p class="${snapshot.config.contact.tiktokUrl ? '' : 'hidden'}" id="footerTiktokWrap"><a id="footerTiktok" href="${escapeHtml(snapshot.config.contact.tiktokUrl || '')}" target="_blank" rel="noopener">TikTok: ${escapeHtml((snapshot.config.contact.tiktokUrl || '').replace('https://', ''))} ↗</a></p>
       </div>
     </div>
   </footer>
@@ -4257,8 +4266,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       var items = [
         c.hotline ? { label: 'Hotline Tư vấn & Đặt sỉ nhanh', html: '<a href="tel:' + esc(c.hotline.replace(/\\s+/g,'')) + '">' + esc(c.hotline) + '</a>' } : null,
         c.zaloUrl ? { label: 'Zalo Báo Sỉ & CSKH Trực Tuyến', html: '<a href="' + esc(c.zaloUrl) + '" target="_blank" rel="noopener" style="color:#8c4f1e">' + esc(c.zaloUrl) + ' ↗</a>' } : null,
-        (!c.hotline && !c.zaloUrl) ? { highlight: true, label: 'Tiếp nhận tư vấn trực tuyến 24/7 qua Hộp thư CMS', html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — bộ phận CSKH &amp; ' + esc(bName) + ' tiếp nhận tức thì và phản hồi trực tiếp cho bạn.</span>' } : null,
+        (!c.hotline && !c.zaloUrl) ? { highlight: true, label: 'Tư vấn trực tuyến 24/7 cùng ' + bName, html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng ' + esc(bName) + ' tiếp nhận ngay và phản hồi trực tiếp cho bạn.</span>' } : null,
         c.shopeeUrl ? { label: 'Gian hàng Shopee Chính hãng', html: '<a href="' + esc(c.shopeeUrl) + '" target="_blank" rel="noopener" style="color:#c2410c">' + esc(c.shopeeUrl) + ' ↗</a>' } : null,
+        c.facebookUrl ? { label: 'Fanpage Facebook Chính thức', html: '<a href="' + esc(c.facebookUrl) + '" target="_blank" rel="noopener" style="color:#1d4ed8">' + esc(c.facebookUrl) + ' ↗</a>' } : null,
+        c.tiktokUrl ? { label: 'Kênh TikTok Chính thức', html: '<a href="' + esc(c.tiktokUrl) + '" target="_blank" rel="noopener" style="color:#1c1917">' + esc(c.tiktokUrl) + ' ↗</a>' } : null,
         c.email ? { label: 'Email Hợp tác & Báo giá Doanh nghiệp', html: '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' } : null,
         c.address ? { label: 'Địa chỉ Xưởng / Showroom Chính thức', html: '<strong>' + esc(c.address) + '</strong>' } : null,
         c.workingHours ? { label: 'Giờ mở cửa & Hỗ trợ', html: '<strong>' + esc(c.workingHours) + '</strong>' } : null
@@ -4549,6 +4560,13 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           '</div>'
         : '';
 
+      var leadDisplay = '';
+      if (parsed.leads.length) {
+        var firstLead = parsed.leads[0];
+        var isCapsRepeat = firstLead === firstLead.toUpperCase() && firstLead.length >= 16;
+        leadDisplay = isCapsRepeat ? (parsed.leads[1] || '') : firstLead;
+      }
+
       document.getElementById('prodModalContent').innerHTML =
         '<button type="button" class="modal-close" id="prodModalCloseBtn" aria-label="Đóng chi tiết sản phẩm" onclick="closeProdModal()">✕</button>' +
         '<div class="pd-layout">' +
@@ -4569,7 +4587,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
               '<span class="pd-stock-pill">' + esc(p.stockLabel || 'Sẵn sàng đặt') + '</span>' +
             '</div>' +
             '<h2 id="prodModalTitle" class="pd-title">' + esc(mTitle) + '</h2>' +
-            (parsed.leads[0] ? '<p class="pd-lead">' + esc(parsed.leads[0]) + '</p>' : '') +
+            (leadDisplay ? '<p class="pd-lead">' + esc(leadDisplay) + '</p>' : '') +
             pricePanelHtml +
             siblingsHtml +
             '<div class="pd-cta-box">' +
@@ -4983,7 +5001,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       try {
         var ctNameV = document.getElementById('ctName').value;
         var ctPhoneV = document.getElementById('ctPhone').value;
-        var ctMsgV = document.getElementById('ctMsg').value;
+        var ctTopicEl = document.getElementById('ctTopic');
+        var ctTopicV = ctTopicEl ? String(ctTopicEl.value || '').trim() : '';
+        var ctMsgRaw = document.getElementById('ctMsg').value;
+        var ctMsgV = ctTopicV ? ('[' + ctTopicV + '] ' + ctMsgRaw) : ctMsgRaw;
         var json = await submitWithContinuityClient('LH', {
           action: 'SUBMIT_CONTACT',
           customerName: ctNameV,
@@ -5154,7 +5175,25 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           }
           if (ftShopee && live.config.contact.shopeeUrl) {
             ftShopee.href = live.config.contact.shopeeUrl;
-            ftShopee.textContent = 'Shopee Chính hãng: ' + live.config.contact.shopeeUrl.replace('https://', '');
+            ftShopee.textContent = 'Shopee Chính hãng: ' + live.config.contact.shopeeUrl.replace('https://', '') + ' ↗';
+          }
+          var ftFb = document.getElementById('footerFacebook');
+          var ftFbWrap = document.getElementById('footerFacebookWrap');
+          if (ftFbWrap) {
+            ftFbWrap.classList.toggle('hidden', !live.config.contact.facebookUrl);
+          }
+          if (ftFb && live.config.contact.facebookUrl) {
+            ftFb.href = live.config.contact.facebookUrl;
+            ftFb.textContent = 'Facebook: ' + live.config.contact.facebookUrl.replace('https://', '') + ' ↗';
+          }
+          var ftTt = document.getElementById('footerTiktok');
+          var ftTtWrap = document.getElementById('footerTiktokWrap');
+          if (ftTtWrap) {
+            ftTtWrap.classList.toggle('hidden', !live.config.contact.tiktokUrl);
+          }
+          if (ftTt && live.config.contact.tiktokUrl) {
+            ftTt.href = live.config.contact.tiktokUrl;
+            ftTt.textContent = 'TikTok: ' + live.config.contact.tiktokUrl.replace('https://', '') + ' ↗';
           }
           if (ftHot) {
             if (live.config.contact.hotline) {
