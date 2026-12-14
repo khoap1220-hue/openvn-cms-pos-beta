@@ -1,0 +1,1255 @@
+{
+  "ok": true,
+  "storefrontClosed": false,
+  "cmsInstanceId": "cms_69966b123b91",
+  "generatedAt": "2026-12-05T16:48:36.603Z",
+  "brand": {
+    "brandName": "Bơ Mộc Decor",
+    "brandShortName": "BƠ MỘC",
+    "brandBadge": "OMNI",
+    "brandSubtitle": "Xưởng đúc thủ công Bơ Mộc",
+    "footerTagline": "Quản lý bán hàng đa kênh · Agent Autopilot 100% · Invoice Pro · Offline-first",
+    "workshopName": "Xưởng đúc thủ công Bơ Mộc",
+    "companyName": "Bơ Mộc Decor"
+  },
+  "config": {
+    "enabled": true,
+    "customDomain": "bomocdecor.vn",
+    "additionalDomains": [
+      "www.bomocdecor.vn"
+    ],
+    "cmsBackendOrigin": "https://openvn-cms-pos-backend.onrender.com",
+    "heroBadge": "Xưởng Thủ Công Chính Hãng · Sỉ & Lẻ Toàn Quốc",
+    "heroTitle": "Nến Bơ Tự Nhiên & Thạch Cao Decor Thủ Công Tinh Tế",
+    "heroSubtitle": "Chế tác tỉ mỉ từng khay, hũ nến thạch cao kháng dầu chịu nhiệt và nến bơ thực vật thuần chay không khói cho góc thiền, bàn trà, spa & quà tặng doanh nghiệp.",
+    "announcementBar": "Miễn phí vận chuyển toàn quốc đơn lẻ từ 500.000 ₫ · Chiết khấu Giá Sỉ tận xưởng từ 10 sản phẩm (-15% đến -35%)",
+    "wholesaleEnabled": true,
+    "wholesaleTiers": [
+      {
+        "id": "tier_10",
+        "minQty": 10,
+        "discountPercent": 15,
+        "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+        "badge": "-15%",
+        "description": "Áp dụng đơn gộp từ 10 sản phẩm bất kỳ · Hỗ trợ Shop Decor, Phòng trà, Homestay."
+      },
+      {
+        "id": "tier_30",
+        "minQty": 30,
+        "discountPercent": 25,
+        "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+        "badge": "-25%",
+        "description": "Chiết khấu sâu 25% tại xưởng · Hỗ trợ hình ảnh/video gốc & ưu tiên xuất kho."
+      },
+      {
+        "id": "tier_100",
+        "minQty": 100,
+        "discountPercent": 35,
+        "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+        "badge": "-35%",
+        "description": "Giá xuất xưởng tốt nhất · Hỗ trợ phối màu riêng, khắc/in logo hộp quà doanh nghiệp (OEM)."
+      }
+    ],
+    "wholesalePolicyNote": "Được gộp tự do nhiều mẫu/phân loại trong cùng đơn sỉ để đạt mốc số lượng 10 · 30 · 100 sản phẩm. Xuất hóa đơn chứng từ đầy đủ, đóng gói chống sốc chuyên dụng bảo hành bể vỡ 1 đổi 1.",
+    "oemCustomNote": "Nhận gia công OEM theo màu sắc riêng, đổ nến bơ/sáp đậu nành theo mùi hương yêu cầu & thiết kế hộp quà tặng sự kiện, lễ Tết cho doanh nghiệp, spa, thiền viện.",
+    "freeShipThreshold": 500000,
+    "baseShippingFee": 30000,
+    "returnDays": 7,
+    "allowPreorderWhenOutOfStock": true,
+    "contact": {
+      "hotline": "",
+      "zaloPhone": "",
+      "zaloUrl": "",
+      "email": "",
+      "address": "Xưởng Đúc Thủ Công & Showroom Bơ Mộc Decor — TP. Hồ Chí Minh",
+      "workingHours": "08:30 – 21:00 (Thứ 2 – Chủ Nhật)",
+      "shopeeUrl": "https://shopee.vn/bomocdecor",
+      "facebookUrl": "https://facebook.com/bomocdecor",
+      "tiktokUrl": "https://tiktok.com/@bomocdecor"
+    },
+    "bankTransfer": null,
+    "banners": {
+      "enabled": true,
+      "shopLogoUrl": "https://down-vn.img.susercontent.com/file/vn-11134216-81ztc-mv7hyg7qj6yv24",
+      "coverBannerUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx526kpkjd2e8",
+      "mobileCoverBannerUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx59kf31gcn9b",
+      "carouselBanners": [
+        {
+          "id": "carousel_1_1",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx526ksrpxg15",
+          "mobileImageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx59kf2yn7r71",
+          "title": "",
+          "subtitle": "",
+          "aspectRatio": 2,
+          "shopeeProductId": "",
+          "targetSku": "",
+          "filterKeyword": "",
+          "linkUrl": ""
+        },
+        {
+          "id": "carousel_1_2",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx526kst4hwea",
+          "mobileImageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx59kf301s703",
+          "title": "",
+          "subtitle": "",
+          "aspectRatio": 2,
+          "shopeeProductId": "",
+          "targetSku": "",
+          "filterKeyword": "",
+          "linkUrl": ""
+        },
+        {
+          "id": "carousel_1_3",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx5xpf3j9xib4",
+          "mobileImageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx5wtlvk1l0e7",
+          "title": "",
+          "subtitle": "",
+          "aspectRatio": 2,
+          "shopeeProductId": "",
+          "targetSku": "",
+          "filterKeyword": "",
+          "linkUrl": ""
+        }
+      ],
+      "spotlightBanners": [
+        {
+          "id": "065fe2ac-17fa-422e-a741-30f9b1cb9fba",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx8btw5w0lff8",
+          "mobileImageUrl": "https://down-vn.img.susercontent.com/file/vn-11134210-81ztc-mvx89nmbmwaub5",
+          "title": "",
+          "aspectRatio": 1.796,
+          "hotspots": [
+            {
+              "id": "hs_1_1",
+              "x": 0,
+              "y": 0,
+              "w": 66.8,
+              "h": 100,
+              "shopeeProductId": "47971384068",
+              "targetSku": "BM-DEC-VAT-BACAU-CAM",
+              "label": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc",
+              "linkUrl": "https://shopee.vn/product/197195817/47971384068"
+            },
+            {
+              "id": "hs_1_2",
+              "x": 66.93,
+              "y": 0,
+              "w": 33.07,
+              "h": 49.4,
+              "shopeeProductId": "40686632066",
+              "targetSku": "BM-DEC-LAMA-CAO",
+              "label": "Hũ Thạch Cao Trụ Sọc Cao Có Nắp 11.8cm Trắng Mộc Đựng Nến, Tăm Bông, Cọ Trang Điểm Decor Bắc Âu - Bơ Mộc",
+              "linkUrl": "https://shopee.vn/product/197195817/40686632066"
+            },
+            {
+              "id": "hs_1_3",
+              "x": 66.93,
+              "y": 49.64,
+              "w": 33.07,
+              "h": 50.36,
+              "shopeeProductId": "54421411904",
+              "targetSku": "BM-DEC-COC-TRON",
+              "label": "Cốc Thạch Cao Trụ Trơn Không Nắp Trắng Mộc 8.3cm Cắm Bút, Cọ Trang Điểm, Đổ Nến Thơm Decor Bàn Làm Việc - Bơ Mộc",
+              "linkUrl": "https://shopee.vn/product/197195817/54421411904"
+            }
+          ]
+        }
+      ],
+      "collectionBanners": [
+        {
+          "id": "col_278967598",
+          "collectionId": "278967598",
+          "name": "Hũ & Cốc",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134204-81ztc-mvx67zsxoefbfd",
+          "productCount": 1,
+          "filterKeyword": "hũ|cốc",
+          "shopeeUrl": "https://shopee.vn/bomocdecor?shopCollection=278967598#product_list"
+        },
+        {
+          "id": "col_278967604",
+          "collectionId": "278967604",
+          "name": "Khay & Đế Nến",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134204-81ztc-mvx67zsxpszr93",
+          "productCount": 1,
+          "filterKeyword": "khay|đế nến|chân nến",
+          "shopeeUrl": "https://shopee.vn/bomocdecor?shopCollection=278967604#product_list"
+        },
+        {
+          "id": "col_278967606",
+          "collectionId": "278967606",
+          "name": "Nguyên Liệu DIY",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134204-81ztc-mvx67zsxmzuv32",
+          "productCount": 5,
+          "filterKeyword": "đổ nến|nguyên liệu|bột thạch cao|khuôn|diy",
+          "shopeeUrl": "https://shopee.vn/bomocdecor?shopCollection=278967606#product_list"
+        },
+        {
+          "id": "col_278967967",
+          "collectionId": "278967967",
+          "name": "Nến",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134204-81ztc-mvx9xxjm6m881d",
+          "productCount": 0,
+          "filterKeyword": "__CANDLE_ONLY__",
+          "shopeeUrl": "https://shopee.vn/bomocdecor?shopCollection=278967967#product_list"
+        }
+      ],
+      "sourceShopId": "197195817",
+      "sourceShopUsername": "bomocdecor",
+      "sourceDraftId": "13977721:32368686",
+      "syncedAt": "2026-11-27T08:13:53.487Z"
+    },
+    "counterDevId": "3b1708c7-4d79-4e25-ae15-eb63a3c45224",
+    "counterUtcOffset": 7
+  },
+  "bankTransfer": null,
+  "categories": [
+    {
+      "id": "cmvqainai0000ve3wcldb6o61",
+      "name": "Nến & Đồ đựng nến",
+      "slug": "nen-do-dung-nen"
+    }
+  ],
+  "products": [
+    {
+      "id": "cmw6m4nuf0033velo2urrcxfw",
+      "sku": "BM-DEC-SEN-KEM",
+      "parentSku": "BM-L02-BUPSEN",
+      "tierVariationName": "Màu sắc",
+      "name": "Hũ Búp Sen Thạch Cao Có Nắp Trắng Mộc Đựng Nến, Nhẫn, Trang Sức - Decor Phòng Ngủ, Quà Handmade - Bơ Mộc — Phân loại: Kem bơ",
+      "cleanTitle": "Hũ Búp Sen Thạch Cao Có Nắp",
+      "variantLabel": "Kem bơ",
+      "description": "HŨ BÚP SEN THẠCH CAO CÓ NẮP – HŨ ĐỰNG NẾN, TRANG SỨC, DECOR PHÒNG NGỦ & BÀN TRÀ\n\nVới dáng nụ sen mềm mại cùng chiếc nắp núm búp sen thanh tao, hũ thạch cao mang lại vẻ đẹp an nhiên, nhẹ nhàng cho bàn trà, phòng ngủ hay góc làm việc của bạn.\n\nKhông chỉ dùng để làm nến handmade, chiếc hũ còn là món đồ decor tinh tế để cất giữ nhẫn, bông tai, nụ trầm và những món đồ nhỏ xinh mỗi ngày.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm chắc tay.\n• Thiết kế cánh sen nổi mềm mại kết hợp nắp búp sen tạo điểm nhấn thanh lịch.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy giúp hạn chế bụi bám vào đồ vật bên trong.\n• Phong cách mộc mạc tinh tế, hài hòa với cả không gian Á Đông lẫn tối giản.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade.\n• Đựng nhẫn, bông tai, trang sức nhỏ, nụ trầm hoặc phụ kiện.\n• Trang trí bàn trà, góc thiền, bàn trang điểm, phòng ngủ, bàn làm việc.\n• Làm quà tặng handmade tinh tế cho bạn bè, người thân.\n• Có thể tự tô màu, trang trí theo sở thích.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ búp sen thạch cao có nắp.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Bầu rộng 7.7 × cao 8.5 cm (bao gồm nắp).\n• Chiều cao thân hũ: 5.2 cm, nắp sen: 3.3 cm.\n• Kích thước lòng hũ: Đường kính miệng 4.4 × sâu 3.8 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao có nắp theo phân loại đã chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn an nhiên và thật xinh xắn!\n\n#huthachcao #hubupsen #huhoasen #hudungnen #hunenhandmade #hunenrong #hunenconap #hudungnhan #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #decorbantra #decorphongngu #quatanghandmade #wabisabi #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 50000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 42500
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 37500
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 32500
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 630,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbnao57n2mc86",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbnao57n2mc86",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn9mnmuo780f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn8vf0srusad",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn8rtb87pgbb"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/49371384307"
+    },
+    {
+      "id": "cmw6m4qpl003dvelog1xj3oae",
+      "sku": "BM-DEC-SEN-TRANG",
+      "parentSku": "BM-L02-BUPSEN",
+      "tierVariationName": "Màu sắc",
+      "name": "Hũ Búp Sen Thạch Cao Có Nắp Trắng Mộc Đựng Nến, Nhẫn, Trang Sức - Decor Phòng Ngủ, Quà Handmade - Bơ Mộc — Phân loại: Trắng mộc",
+      "cleanTitle": "Hũ Búp Sen Thạch Cao Có Nắp",
+      "variantLabel": "Trắng mộc",
+      "description": "HŨ BÚP SEN THẠCH CAO CÓ NẮP – HŨ ĐỰNG NẾN, TRANG SỨC, DECOR PHÒNG NGỦ & BÀN TRÀ\n\nVới dáng nụ sen mềm mại cùng chiếc nắp núm búp sen thanh tao, hũ thạch cao mang lại vẻ đẹp an nhiên, nhẹ nhàng cho bàn trà, phòng ngủ hay góc làm việc của bạn.\n\nKhông chỉ dùng để làm nến handmade, chiếc hũ còn là món đồ decor tinh tế để cất giữ nhẫn, bông tai, nụ trầm và những món đồ nhỏ xinh mỗi ngày.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm chắc tay.\n• Thiết kế cánh sen nổi mềm mại kết hợp nắp búp sen tạo điểm nhấn thanh lịch.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy giúp hạn chế bụi bám vào đồ vật bên trong.\n• Phong cách mộc mạc tinh tế, hài hòa với cả không gian Á Đông lẫn tối giản.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade.\n• Đựng nhẫn, bông tai, trang sức nhỏ, nụ trầm hoặc phụ kiện.\n• Trang trí bàn trà, góc thiền, bàn trang điểm, phòng ngủ, bàn làm việc.\n• Làm quà tặng handmade tinh tế cho bạn bè, người thân.\n• Có thể tự tô màu, trang trí theo sở thích.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ búp sen thạch cao có nắp.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Bầu rộng 7.7 × cao 8.5 cm (bao gồm nắp).\n• Chiều cao thân hũ: 5.2 cm, nắp sen: 3.3 cm.\n• Kích thước lòng hũ: Đường kính miệng 4.4 × sâu 3.8 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao có nắp theo phân loại đã chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn an nhiên và thật xinh xắn!\n\n#huthachcao #hubupsen #huhoasen #hudungnen #hunenhandmade #hunenrong #hunenconap #hudungnhan #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #decorbantra #decorphongngu #quatanghandmade #wabisabi #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 50000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 42500
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 37500
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 32500
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 630,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbnai5k53b508",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbnai5k53b508",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn9mnmuo780f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn8vf0srusad",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn8rtb87pgbb"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/49371384307"
+    },
+    {
+      "id": "cmw6m4kxi002tvelohordb5zu",
+      "sku": "BM-DEC-SEN-XANHSAGE",
+      "parentSku": "BM-L02-BUPSEN",
+      "tierVariationName": "Màu sắc",
+      "name": "Hũ Búp Sen Thạch Cao Có Nắp Trắng Mộc Đựng Nến, Nhẫn, Trang Sức - Decor Phòng Ngủ, Quà Handmade - Bơ Mộc — Phân loại: Xanh sage",
+      "cleanTitle": "Hũ Búp Sen Thạch Cao Có Nắp",
+      "variantLabel": "Xanh sage",
+      "description": "HŨ BÚP SEN THẠCH CAO CÓ NẮP – HŨ ĐỰNG NẾN, TRANG SỨC, DECOR PHÒNG NGỦ & BÀN TRÀ\n\nVới dáng nụ sen mềm mại cùng chiếc nắp núm búp sen thanh tao, hũ thạch cao mang lại vẻ đẹp an nhiên, nhẹ nhàng cho bàn trà, phòng ngủ hay góc làm việc của bạn.\n\nKhông chỉ dùng để làm nến handmade, chiếc hũ còn là món đồ decor tinh tế để cất giữ nhẫn, bông tai, nụ trầm và những món đồ nhỏ xinh mỗi ngày.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm chắc tay.\n• Thiết kế cánh sen nổi mềm mại kết hợp nắp búp sen tạo điểm nhấn thanh lịch.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy giúp hạn chế bụi bám vào đồ vật bên trong.\n• Phong cách mộc mạc tinh tế, hài hòa với cả không gian Á Đông lẫn tối giản.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade.\n• Đựng nhẫn, bông tai, trang sức nhỏ, nụ trầm hoặc phụ kiện.\n• Trang trí bàn trà, góc thiền, bàn trang điểm, phòng ngủ, bàn làm việc.\n• Làm quà tặng handmade tinh tế cho bạn bè, người thân.\n• Có thể tự tô màu, trang trí theo sở thích.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ búp sen thạch cao có nắp.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Bầu rộng 7.7 × cao 8.5 cm (bao gồm nắp).\n• Chiều cao thân hũ: 5.2 cm, nắp sen: 3.3 cm.\n• Kích thước lòng hũ: Đường kính miệng 4.4 × sâu 3.8 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao có nắp theo phân loại đã chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn an nhiên và thật xinh xắn!\n\n#huthachcao #hubupsen #huhoasen #hudungnen #hunenhandmade #hunenrong #hunenconap #hudungnhan #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #decorbantra #decorphongngu #quatanghandmade #wabisabi #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 50000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 42500
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 37500
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 32500
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 630,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbnarascef8e9",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbnarascef8e9",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn9mnmuo780f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn8vf0srusad",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbn8rtb87pgbb"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/49371384307"
+    },
+    {
+      "id": "cmw83ktaf002lveygdbwrh3g0",
+      "sku": "BM-SEN-01-NAU",
+      "parentSku": "BM-SEN-01",
+      "tierVariationName": "Phân loại",
+      "name": "Chân Nến Hoa Sen Thạch Cao Xi Măng Đúc Thủ Công Chịu Nhiệt (Tặng Kèm 1 Nến Bơ Tự Nhiên Không Khói) - Bơ Mộc — Phân loại: Nâu",
+      "cleanTitle": "Chân Nến Hoa Sen Thạch Cao Xi Măng Đúc Thủ Công",
+      "variantLabel": "Nâu",
+      "description": "Chân Nến Hoa Sen & Chum Sọc Khoáng Đựng Nến Tealight - Bơ Mộc (Tặng kèm 01 viên nến Tealight sáp bơ) mang đến vẻ đẹp thanh tịnh, ấm áp cho bàn thờ Phật, bàn thờ gia tiên, bàn trà đạo và không gian thiền định thư giãn.\n\n1. PHÂN LOẠI KIỂU DÁNG & CÔNG DỤNG:\n• Mẫu Chân Sen nhỏ gọn: Tạo hình cánh hoa sen nở trang nhã, đáy mài phẳng đứng vững, lòng nhụy thiết kế vừa vặn để đặt viên nến Tealight.\n• Mẫu Chum Nến Sọc có chân đế: Dáng ly chum bầu với đường vân sọc dọc tinh tế và phần chân đế đứng chắc chắn, giúp gom ánh sáng dịu nhẹ qua miệng chum.\n• Tặng kèm 01 viên nến bơ Tealight tiêu chuẩn trong mỗi đơn để quý khách thắp trải nghiệm ngay khi nhận hàng. Khi đốt hết chỉ cần nhấc vỏ nhôm thay viên Tealight mới rất sạch sẽ.\n\n2. KHÔNG GIAN SỬ DỤNG PHÙ HỢP:\n• Bàn thờ Phật, bàn thờ gia tiên: Giữ nến gọn gàng, sạch sẽ, ánh lửa ấm áp trang nghiêm.\n• Bàn trà, góc thiền, đọc sách: Tạo điểm nhấn tĩnh tại theo phong cách mộc mạc / tối giản.\n• Khi không thắp nến có thể dùng để đặt nụ trầm hoặc đựng nhẫn, bông tai nhỏ.\n\n3. CHẤT LIỆU & THÔNG SỐ KỸ THUẬT:\n• Chất liệu: Cốt liệu khoáng đúc thủ công từ xi măng trắng, cát thạch anh mịn và thạch cao chịu nhiệt tốt, đầm tay.\n• Chân Sen: Phủ bì Ø 9.0 cm × Cao 4.5 cm | Lòng đặt nến Ø 4.5 cm × Sâu 2.5 cm | Trọng lượng chân sen ~180g.\n• Chum Sọc có chân đế: Thiết kế cỡ nhỏ đựng vừa viên Tealight chuẩn Ø 3.8 cm.\n• Phân loại sẵn có: Chân Sen (Trắng, Nâu, Vàng) • Chum Sọc (Trắng).\n\n4. HƯỚNG DẪN SỬ DỤNG & LƯU Ý ĐÓNG GÓI:\n• Đặt viên nến vào giữa lòng đế/chum trên mặt phẳng khô ráo; cắt ngắn đầu bấc còn ~0.4–0.5 cm trước khi đốt.\n• Lau nhẹ bằng khăn ẩm mềm khi cần vệ sinh; không ngâm nước lâu ngày.\n• Lỗ bọt khí nhỏ li ti trên bề mặt là nét tự nhiên của đồ khoáng đúc thủ công từng chiếc. Shop đóng gói cẩn thận trước khi giao; quý khách vui lòng quay video quá trình mở hộp để Bơ Mộc kịp thời hỗ trợ nếu có sự cố phát sinh.\n\n#channentealight #channenhoasen #chumnen #nenbo #nentraidao #cungphat #thiendinh #channendecor #bomoc",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 250,
+      "dimensionsLabel": "10 × 10 × 8 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalycpxxq875e",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalycpxxq875e",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvanjvgfj6rled",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalvsxnjimd1c",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalt6vbrklk34",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvam7zyk6lu134",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalm7i2in7n2e",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva6w9hq09vn8a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvkgm0a2xhc4dd"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/bomocdecor"
+    },
+    {
+      "id": "cmw83kwhu002xveygxxa8sr85",
+      "sku": "BM-SEN-01-VANG",
+      "parentSku": "BM-SEN-01",
+      "tierVariationName": "Phân loại",
+      "name": "Chân Nến Hoa Sen Thạch Cao Xi Măng Đúc Thủ Công Chịu Nhiệt (Tặng Kèm 1 Nến Bơ Tự Nhiên Không Khói) - Bơ Mộc — Phân loại: Vàng",
+      "cleanTitle": "Chân Nến Hoa Sen Thạch Cao Xi Măng Đúc Thủ Công",
+      "variantLabel": "Vàng",
+      "description": "Chân Nến Hoa Sen & Chum Sọc Khoáng Đựng Nến Tealight - Bơ Mộc (Tặng kèm 01 viên nến Tealight sáp bơ) mang đến vẻ đẹp thanh tịnh, ấm áp cho bàn thờ Phật, bàn thờ gia tiên, bàn trà đạo và không gian thiền định thư giãn.\n\n1. PHÂN LOẠI KIỂU DÁNG & CÔNG DỤNG:\n• Mẫu Chân Sen nhỏ gọn: Tạo hình cánh hoa sen nở trang nhã, đáy mài phẳng đứng vững, lòng nhụy thiết kế vừa vặn để đặt viên nến Tealight.\n• Mẫu Chum Nến Sọc có chân đế: Dáng ly chum bầu với đường vân sọc dọc tinh tế và phần chân đế đứng chắc chắn, giúp gom ánh sáng dịu nhẹ qua miệng chum.\n• Tặng kèm 01 viên nến bơ Tealight tiêu chuẩn trong mỗi đơn để quý khách thắp trải nghiệm ngay khi nhận hàng. Khi đốt hết chỉ cần nhấc vỏ nhôm thay viên Tealight mới rất sạch sẽ.\n\n2. KHÔNG GIAN SỬ DỤNG PHÙ HỢP:\n• Bàn thờ Phật, bàn thờ gia tiên: Giữ nến gọn gàng, sạch sẽ, ánh lửa ấm áp trang nghiêm.\n• Bàn trà, góc thiền, đọc sách: Tạo điểm nhấn tĩnh tại theo phong cách mộc mạc / tối giản.\n• Khi không thắp nến có thể dùng để đặt nụ trầm hoặc đựng nhẫn, bông tai nhỏ.\n\n3. CHẤT LIỆU & THÔNG SỐ KỸ THUẬT:\n• Chất liệu: Cốt liệu khoáng đúc thủ công từ xi măng trắng, cát thạch anh mịn và thạch cao chịu nhiệt tốt, đầm tay.\n• Chân Sen: Phủ bì Ø 9.0 cm × Cao 4.5 cm | Lòng đặt nến Ø 4.5 cm × Sâu 2.5 cm | Trọng lượng chân sen ~180g.\n• Chum Sọc có chân đế: Thiết kế cỡ nhỏ đựng vừa viên Tealight chuẩn Ø 3.8 cm.\n• Phân loại sẵn có: Chân Sen (Trắng, Nâu, Vàng) • Chum Sọc (Trắng).\n\n4. HƯỚNG DẪN SỬ DỤNG & LƯU Ý ĐÓNG GÓI:\n• Đặt viên nến vào giữa lòng đế/chum trên mặt phẳng khô ráo; cắt ngắn đầu bấc còn ~0.4–0.5 cm trước khi đốt.\n• Lau nhẹ bằng khăn ẩm mềm khi cần vệ sinh; không ngâm nước lâu ngày.\n• Lỗ bọt khí nhỏ li ti trên bề mặt là nét tự nhiên của đồ khoáng đúc thủ công từng chiếc. Shop đóng gói cẩn thận trước khi giao; quý khách vui lòng quay video quá trình mở hộp để Bơ Mộc kịp thời hỗ trợ nếu có sự cố phát sinh.\n\n#channentealight #channenhoasen #chumnen #nenbo #nentraidao #cungphat #thiendinh #channendecor #bomoc",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 250,
+      "dimensionsLabel": "10 × 10 × 8 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvam8mtwz09389",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvam8mtwz09389",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvanjvgfj6rled",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalvsxnjimd1c",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalt6vbrklk34",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvam7zyk6lu134",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalm7i2in7n2e",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva6w9hq09vn8a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvkgm0a2xhc4dd"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/bomocdecor"
+    },
+    {
+      "id": "cmw4r4cks000tveqgqrz0rxlf",
+      "sku": "BM-SEN-01-TRANG",
+      "parentSku": "BM-L08-DE-MINI",
+      "tierVariationName": "Mẫu",
+      "name": "Hũ & Khay Decor Mini Thạch Cao Trắng Mộc: Hoa Sen, Chum Sọc, Khay Trái Tim - Đựng Nến, Trang Sức - Bơ Mộc — Phân loại: Hoa sen 9cm",
+      "cleanTitle": "Hũ & Khay Decor Mini Thạch Cao Trắng Mộc",
+      "variantLabel": "Hoa sen 9cm",
+      "description": "HŨ & KHAY DECOR MINI THẠCH CAO TRẮNG MỘC – HOA SEN, CHUM SỌC, KHAY TRÁI TIM\n\nNhững món đồ decor nhỏ xinh đôi khi cũng đủ để làm góc nhà thêm ấm áp. Với ba kiểu dáng Hoa sen, Chum sọc và Khay trái tim cùng tông trắng mộc nhẹ nhàng, bạn có thể sử dụng để làm nến handmade, đựng trang sức, phụ kiện nhỏ hoặc trang trí theo sở thích.\n\nThiết kế nhỏ gọn, mộc mạc và tinh tế, phù hợp với bàn trà, bàn trang điểm, kệ sách hay góc thư giãn của bạn.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm chắc tay.\n• Ba kiểu dáng nhỏ xinh, dễ dàng lựa chọn theo nhu cầu sử dụng.\n• Tông trắng mộc tự nhiên, dễ kết hợp với nhiều phong cách trang trí.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Đáy được mài phẳng, giúp sản phẩm đứng vững trên mặt bàn.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade với mẫu phù hợp.\n• Đặt nến tealight với mẫu Hoa sen và Chum sọc.\n• Đựng nhẫn, bông tai, kẹp tóc và các món phụ kiện nhỏ.\n• Trang trí bàn trà, bàn thờ, bàn trang điểm, phòng ngủ hoặc góc làm việc.\n• Làm quà tặng handmade cho bạn bè, người thân.\n• Có thể tự tô màu, trang trí theo sở thích.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Màu sắc: Trắng mộc tự nhiên.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n\nMẫu 1 – Hoa sen\n\n• Kích thước tổng thể: Đường kính 9 × cao 4.5 cm.\n• Kích thước lòng: Đường kính 4.5 × sâu 2.5 cm.\n• Dùng làm hũ nến handmade, đựng phụ kiện hoặc đặt nến tealight đường kính 3.8 cm.\n\nMẫu 2 – Chum sọc\n\n• Thiết kế dáng chum nhỏ với đường vân sọc cổ điển.\n• Dùng làm hũ nến handmade, đựng phụ kiện nhỏ hoặc đặt nến tealight.\n\nMẫu 3 – Khay trái tim\n\n• Thiết kế hình trái tim nhỏ xinh, mang nét đẹp nhẹ nhàng.\n• Phù hợp đựng trang sức, phụ kiện nhỏ và trang trí theo sở thích.\n• Không phù hợp để đặt nến tealight.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 sản phẩm theo phân loại bạn chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu mã hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ấm áp và thật xinh xắn!\n\n#huthachcao #huhoasen #chumsoc #hunenhandmade #hunenrong #hudungnen #denentealight #denenhoasen #khaydecor #khaytraitim #khaydungtrangsuc #khaythachcao #thachcaodecor #decormini #decortrangmoc #decorbantrangdiem #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 310,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvaly9krjwue93",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvaly9krjwue93",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvmzfkqsjaiu9a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalm7i2in7n2e",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvamacjm9gy2c2",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvalvsxnjimd1c",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvkn6m9sgjr52b",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvkn6k7ep9u2d6"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/50521234295"
+    },
+    {
+      "id": "cmwbz428a000jveqcwlq0b45c",
+      "sku": "BM-DEC-OVAL-BE",
+      "parentSku": "BM-L07-KHAY-OVAL",
+      "tierVariationName": "Màu sắc",
+      "name": "Khay Thạch Cao Oval 18cm Trắng, Be, Đen Lót Nến, Đựng Trang Sức, Mỹ Phẩm - Khay Decor Bàn Trang Điểm - Bơ Mộc — Phân loại: Be",
+      "cleanTitle": "Khay Thạch Cao Oval 18cm",
+      "variantLabel": "Be",
+      "description": "KHAY THẠCH CAO OVAL 18CM – KHAY LÓT NẾN, ĐỰNG TRANG SỨC & MỸ PHẨM BÀN TRANG ĐIỂM\n\nVới dáng bầu dục bo góc mềm mại cùng phần gờ viền tinh gọn, khay thạch cao oval mang lại vẻ đẹp tối giản, ngăn nắp theo phong cách Bắc Âu và Japandi cho bàn trang điểm hay bàn làm việc của bạn.\n\nChỉ cần đặt chiếc khay nhỏ gọn này lên mặt bàn, từ hũ nến thơm, chai nước hoa đến nhẫn, đồng hồ và phụ kiện nhỏ đều được sắp xếp thật gọn gàng và có gu.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm đầm chắc tay.\n• Thiết kế hình oval bo góc mềm mại kèm gờ viền giúp giữ đồ vật gọn gàng.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Đáy khay mài phẳng gọn gàng, đặt êm vững trên mặt bàn gỗ hoặc bàn kính.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm khay lót hũ nến thơm, chân nến và lọ diêm, giúp bảo vệ mặt bàn.\n• Đựng nhẫn, khuyên tai, đồng hồ, son môi, nước hoa mini trên bàn trang điểm.\n• Đựng chìa khóa, tai nghe tại bàn làm việc hoặc kệ đầu giường.\n• Làm đạo cụ chụp ảnh sản phẩm, phụ kiện phong cách tối giản.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Khay thạch cao oval 18cm.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Dài 18.0 × rộng 9.5 × cao 1.6 cm.\n• Kích thước lòng khay: Dài 17.0 × rộng 8.5 × sâu 1.2 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 khay thạch cao theo phân loại đã chọn, không kèm hũ nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước hoặc gợi ý phối khay cùng hũ nến, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ngăn nắp và thật xinh xắn!\n\n#khaythachcao #khayoval #khaydecor #khaylotnen #khaydungtrangsuc #khaymypham #khaybantrangdiem #decorbantrangdiem #decorbanlamviec #thachcaodecor #decortrangmoc #decorbacau #japandi #wabisabi #decorhandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 470,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwo5zf88hx84",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwo5zf88hx84",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwjhw5j0udf3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwop1jw4xyc6",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcpztgp6bd05a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwuvn9cvm2d3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcx24ki5ts815",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcycq7lou847f"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/51071466000"
+    },
+    {
+      "id": "cmwbz3zw4000bveqcip1y2334",
+      "sku": "BM-DEC-OVAL-DEN",
+      "parentSku": "BM-L07-KHAY-OVAL",
+      "tierVariationName": "Màu sắc",
+      "name": "Khay Thạch Cao Oval 18cm Trắng, Be, Đen Lót Nến, Đựng Trang Sức, Mỹ Phẩm - Khay Decor Bàn Trang Điểm - Bơ Mộc — Phân loại: Đen",
+      "cleanTitle": "Khay Thạch Cao Oval 18cm",
+      "variantLabel": "Đen",
+      "description": "KHAY THẠCH CAO OVAL 18CM – KHAY LÓT NẾN, ĐỰNG TRANG SỨC & MỸ PHẨM BÀN TRANG ĐIỂM\n\nVới dáng bầu dục bo góc mềm mại cùng phần gờ viền tinh gọn, khay thạch cao oval mang lại vẻ đẹp tối giản, ngăn nắp theo phong cách Bắc Âu và Japandi cho bàn trang điểm hay bàn làm việc của bạn.\n\nChỉ cần đặt chiếc khay nhỏ gọn này lên mặt bàn, từ hũ nến thơm, chai nước hoa đến nhẫn, đồng hồ và phụ kiện nhỏ đều được sắp xếp thật gọn gàng và có gu.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm đầm chắc tay.\n• Thiết kế hình oval bo góc mềm mại kèm gờ viền giúp giữ đồ vật gọn gàng.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Đáy khay mài phẳng gọn gàng, đặt êm vững trên mặt bàn gỗ hoặc bàn kính.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm khay lót hũ nến thơm, chân nến và lọ diêm, giúp bảo vệ mặt bàn.\n• Đựng nhẫn, khuyên tai, đồng hồ, son môi, nước hoa mini trên bàn trang điểm.\n• Đựng chìa khóa, tai nghe tại bàn làm việc hoặc kệ đầu giường.\n• Làm đạo cụ chụp ảnh sản phẩm, phụ kiện phong cách tối giản.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Khay thạch cao oval 18cm.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Dài 18.0 × rộng 9.5 × cao 1.6 cm.\n• Kích thước lòng khay: Dài 17.0 × rộng 8.5 × sâu 1.2 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 khay thạch cao theo phân loại đã chọn, không kèm hũ nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước hoặc gợi ý phối khay cùng hũ nến, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ngăn nắp và thật xinh xắn!\n\n#khaythachcao #khayoval #khaydecor #khaylotnen #khaydungtrangsuc #khaymypham #khaybantrangdiem #decorbantrangdiem #decorbanlamviec #thachcaodecor #decortrangmoc #decorbacau #japandi #wabisabi #decorhandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 470,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcxxaj3gy6c21",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcxxaj3gy6c21",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwjhw5j0udf3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwop1jw4xyc6",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcpztgp6bd05a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwuvn9cvm2d3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcx24ki5ts815",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcycq7lou847f"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/51071466000"
+    },
+    {
+      "id": "cmwbz44k4000rveqc9zs51chz",
+      "sku": "BM-DEC-OVAL-TRANG",
+      "parentSku": "BM-L07-KHAY-OVAL",
+      "tierVariationName": "Màu sắc",
+      "name": "Khay Thạch Cao Oval 18cm Trắng, Be, Đen Lót Nến, Đựng Trang Sức, Mỹ Phẩm - Khay Decor Bàn Trang Điểm - Bơ Mộc — Phân loại: Trắng",
+      "cleanTitle": "Khay Thạch Cao Oval 18cm",
+      "variantLabel": "Trắng",
+      "description": "KHAY THẠCH CAO OVAL 18CM – KHAY LÓT NẾN, ĐỰNG TRANG SỨC & MỸ PHẨM BÀN TRANG ĐIỂM\n\nVới dáng bầu dục bo góc mềm mại cùng phần gờ viền tinh gọn, khay thạch cao oval mang lại vẻ đẹp tối giản, ngăn nắp theo phong cách Bắc Âu và Japandi cho bàn trang điểm hay bàn làm việc của bạn.\n\nChỉ cần đặt chiếc khay nhỏ gọn này lên mặt bàn, từ hũ nến thơm, chai nước hoa đến nhẫn, đồng hồ và phụ kiện nhỏ đều được sắp xếp thật gọn gàng và có gu.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm đầm chắc tay.\n• Thiết kế hình oval bo góc mềm mại kèm gờ viền giúp giữ đồ vật gọn gàng.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Đáy khay mài phẳng gọn gàng, đặt êm vững trên mặt bàn gỗ hoặc bàn kính.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm khay lót hũ nến thơm, chân nến và lọ diêm, giúp bảo vệ mặt bàn.\n• Đựng nhẫn, khuyên tai, đồng hồ, son môi, nước hoa mini trên bàn trang điểm.\n• Đựng chìa khóa, tai nghe tại bàn làm việc hoặc kệ đầu giường.\n• Làm đạo cụ chụp ảnh sản phẩm, phụ kiện phong cách tối giản.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Khay thạch cao oval 18cm.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Dài 18.0 × rộng 9.5 × cao 1.6 cm.\n• Kích thước lòng khay: Dài 17.0 × rộng 8.5 × sâu 1.2 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 khay thạch cao theo phân loại đã chọn, không kèm hũ nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước hoặc gợi ý phối khay cùng hũ nến, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ngăn nắp và thật xinh xắn!\n\n#khaythachcao #khayoval #khaydecor #khaylotnen #khaydungtrangsuc #khaymypham #khaybantrangdiem #decorbantrangdiem #decorbanlamviec #thachcaodecor #decortrangmoc #decorbacau #japandi #wabisabi #decorhandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 470,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwo3wuvklm6a",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwo3wuvklm6a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwjhw5j0udf3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwop1jw4xyc6",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcpztgp6bd05a",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcwuvn9cvm2d3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcx24ki5ts815",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcycq7lou847f"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/51071466000"
+    },
+    {
+      "id": "cmw4s4s5u000jvegolc1atjvl",
+      "sku": "BM-TEA-10",
+      "parentSku": "BM-TEA",
+      "tierVariationName": "Quy cách",
+      "name": "Nến Bơ Tealight Dịu Ấm Cúng Phật, Thiền Định, Thư Giãn Spa - Bơ Mộc (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 10 viên",
+      "cleanTitle": "Nến Bơ Tealight Dịu Ấm",
+      "variantLabel": "Hộp 10 viên",
+      "description": "Nến Bơ Tealight - Bơ Mộc mang ánh sáng vàng ấm áp và cảm giác thanh tịnh nhẹ nhàng cho bàn thờ Phật, bàn thờ gia tiên, góc thiền định, bàn trà và không gian thư giãn Spa.\n\n1. ĐẶC ĐIỂM NỔI BẬT:\n• Sáp bơ vàng dịu ấm: Tỏa sắc lửa ấm dịu, hương thơm bơ nhẹ nhàng tự nhiên, dễ chịu khi thắp trong không gian sinh hoạt.\n• Bấc cotton bấm đế gọn gàng: Giúp giữ ngọn lửa ổn định trong suốt quá trình đốt (hạn chế gió lùa trực tiếp để nến cháy êm hơn).\n• Vỏ nhôm bo viền an toàn: Cốc nhôm chuẩn kích thước Tealight giúp hứng trọn phần sáp lỏng gọn sạch, dễ đặt vừa các loại chân nến hoa sen hoặc đèn đốt tinh dầu.\n\n2. QUY CÁCH PHÂN LOẠI TRÊN SHOPEE:\n• Hộp 10 viên (Dùng thử): Gồm 10 viên nến Tealight. Gọn nhẹ để thắp trải nghiệm hoặc mua kèm chân nến hoa sen.\n• Hộp 50 viên (Tiết kiệm): Gồm 50 viên nến Tealight. Đóng hộp carton gọn gàng, phù hợp thắp đều đặn bàn thờ, bàn trà.\n• Hộp 100 viên (Kinh tế): Gồm 100 viên nến Tealight. Phù hợp dùng thường xuyên cho không gian thiền, gia đình hoặc tiệm Spa.\n\n3. THÔNG SỐ TỪNG VIÊN (THAM KHẢO):\n• Đường kính viên: 3.8 cm × Chiều cao: 1.4 cm (kích thước Tealight tiêu chuẩn).\n• Khối lượng sáp: ~13.5 gram / viên.\n• Màu sắc: Vàng mộc dịu mắt của sáp bơ.\n(Lưu ý: Thời gian cháy thực tế tùy thuộc vào mức độ kín gió và nhiệt độ phòng.)\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN:\n• Đặt viên nến trên chân nến chịu nhiệt (chân nến xi măng, đĩa gốm hoặc đèn xông).\n• Cắt gọn đầu bấc còn khoảng 0.4 – 0.5 cm trước khi châm lửa để ngọn lửa cháy êm và đều.\n• Bảo quản nơi khô ráo, thoáng mát (dưới 35°C), tránh ánh nắng trực tiếp làm mềm sáp.\n\n5. ĐÓNG GÓI & HỖ TRỢ ĐƠN HÀNG:\n• Shop đóng gói cẩn thận để hạn chế móp méo vỏ nhôm trong quá trình vận chuyển.\n• Quý khách vui lòng quay video lúc mở hộp để shop kiểm tra và hỗ trợ nhanh nhất nếu đơn hàng gặp sự cố.\n\n#nentealight #nenbo #nenbotealight #nencungphat #nenthiendinh #nenthugian #nenspa #tealight #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 59000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 50150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 44250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 38350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 200,
+      "dimensionsLabel": "15 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd2xw3t3mypb3",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd2xw3t3mypb3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd270cejbpm05",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd20wb3z7ka7f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd4nfp6vojn3d",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd26w8zlkw7df"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/57921209130"
+    },
+    {
+      "id": "cmw6jt82b002hvedgdzf7wxnd",
+      "sku": "BM-DEC-LAMA-LUN",
+      "parentSku": "BM-DEC-LAMA-LUN",
+      "tierVariationName": null,
+      "name": "Hũ Thạch Cao Sọc Lùn Nắp Chóp Trắng Mộc 8.3cm Đựng Nến Thơm, Trang Sức, Bông Tai Decor Bàn Trang Điểm - Bơ Mộc",
+      "cleanTitle": "Hũ Thạch Cao Sọc Lùn Nắp Chóp Trắng Mộc 8.3cm",
+      "variantLabel": null,
+      "description": "HŨ THẠCH CAO SỌC LÙN NẮP CHÓP 8.3CM – HŨ ĐỰNG NẾN, TRANG SỨC, DECOR BÀN TRANG ĐIỂM\n\nVới dáng tròn thấp, đường vân sọc cổ điển cùng chiếc nắp chóp xinh xắn, hũ thạch cao mang vẻ đẹp mộc mạc, nhẹ nhàng cho góc nhỏ của bạn.\n\nKhông chỉ dùng để làm nến handmade, chiếc hũ còn là món đồ decor tiện lợi để cất giữ trang sức, phụ kiện và những món đồ nhỏ yêu thích mỗi ngày.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, cầm chắc tay.\n• Thiết kế vân sọc nổi kết hợp nắp chóp tạo điểm nhấn tinh tế.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy giúp hạn chế bụi bám vào đồ vật bên trong.\n• Tông trắng mộc tự nhiên, dễ kết hợp với nhiều phong cách trang trí.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade.\n• Đựng nhẫn, bông tai, kẹp tóc và các món phụ kiện nhỏ.\n• Trang trí bàn trang điểm, bàn làm việc, kệ sách, phòng ngủ.\n• Làm quà tặng handmade cho bạn bè, người thân.\n• Có thể tự tô màu, trang trí theo sở thích.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ thạch cao sọc lùn nắp chóp.\n• Màu sắc: Trắng mộc tự nhiên.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Đường kính 8.3 × cao 8.3 cm (bao gồm nắp).\n• Chiều cao thân hũ: 4.1 cm, nắp: 4.2 cm.\n• Kích thước lòng hũ: Đường kính 6 × sâu 2.8 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao trắng mộc có nắp, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ấm áp và thật xinh xắn!\n\n#huthachcao #husoclun #husocnapchop #hudungnen #hunenhandmade #hunenrong #hunenconap #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #decorbantrangdiem #decorphongngu #decorbanlamviec #diydecor #quatanghandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 65000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 55250
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 48750
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 42250
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 630,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvc2nrjjg45j7f",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvc2nrjjg45j7f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvc32unwt62yb3",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvcpdbih416va1",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvc4drvy9mgyb8"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/48921332589"
+    },
+    {
+      "id": "cmwbz3xj00003veqcpub40ldz",
+      "sku": "BM-DEC-COC-TRON",
+      "parentSku": "BM-DEC-COC-TRON",
+      "tierVariationName": null,
+      "name": "Cốc Thạch Cao Trụ Trơn Không Nắp Trắng Mộc 8.3cm Cắm Bút, Cọ Trang Điểm, Đổ Nến Thơm Decor Bàn Làm Việc - Bơ Mộc",
+      "cleanTitle": "Cốc Thạch Cao Trụ Trơn Không Nắp Trắng Mộc 8.3cm",
+      "variantLabel": null,
+      "description": "CỐC THẠCH CAO TRỤ TRƠN KHÔNG NẮP 8.3CM – CẮM BÚT, CỌ TRANG ĐIỂM & ĐỔ NẾN DECOR\n\nVới dáng trụ đứng tối giản, thành dày đầm tay và bề mặt mịn màng, cốc thạch cao trụ trơn không nắp mang đến vẻ gọn gàng, thanh lịch cho bàn làm việc, bàn học hay bàn trang điểm của bạn.\n\nKhông chỉ là ống cắm bút và cọ trang điểm vững chãi, chiếc cốc trắng mộc còn dễ dàng biến hóa thành phôi cốc đổ nến handmade hoặc chậu sen đá mini xinh xắn.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, thành dày và đế nặng cầm chắc tay.\n• Thiết kế trụ trơn không nắp tối giản, mài phẳng đáy giúp đứng vững khi cắm nhiều bút hoặc cọ.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Tông trắng mộc tự nhiên, dễ kết hợp với nhiều phong cách trang trí hoặc tự vẽ DIY.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm ống cắm bút, thước kẻ, kéo trên bàn làm việc và bàn học.\n• Làm cốc đựng cọ trang điểm, mascara, son dưỡng gọn gàng trên bàn phấn.\n• Làm cốc đổ nến thơm handmade hoặc trồng sen đá mini (tưới ít nước).\n• Làm đạo cụ chụp ảnh sản phẩm, decor góc sống phong cách Bắc Âu và Japandi.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Cốc thạch cao trụ trơn không nắp.\n• Màu sắc: Trắng mộc tự nhiên.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Đường kính 8.15 × cao 8.3 cm.\n• Kích thước lòng cốc: Đường kính ~6.2 × sâu ~7.3 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, không cắm hoa tươi đổ đầy nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành cốc.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 cốc thạch cao trắng mộc không nắp, không kèm bút, cọ, nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn gọn gàng và thật xinh xắn!\n\n#cocthachcao #coccambut #cocdungco #cocdonen #ongcambut #ongcamco #huthachcao #thachcaodecor #decortrangmoc #decorbanlamviec #decorbantrangdiem #toigian #japandi #diydecor #decorhandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 79000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 67150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 59250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 51350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 630,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvmzk6bblzwqd5",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvmzk6bblzwqd5",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvdg7t1pv09628",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvdeu3o0uux4e1",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvdfwnjhvvuv24"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/54421411904"
+    },
+    {
+      "id": "cmw7n6dfk0040ve74bpjhgynp",
+      "sku": "BM-DEC-LAMA-CAO",
+      "parentSku": "BM-DEC-LAMA-CAO",
+      "tierVariationName": null,
+      "name": "Hũ Thạch Cao Trụ Sọc Cao Có Nắp 11.8cm Trắng Mộc Đựng Nến, Tăm Bông, Cọ Trang Điểm Decor Bắc Âu - Bơ Mộc",
+      "cleanTitle": "Hũ Thạch Cao Trụ Sọc Cao Có Nắp 11.8cm Trắng Mộc",
+      "variantLabel": null,
+      "description": "HŨ THẠCH CAO TRỤ SỌC CAO CÓ NẮP 11.8CM – ĐỰNG NẾN, TĂM BÔNG, CỌ TRANG ĐIỂM\n\nVới dáng cột trụ cao cổ điển, đường vân sọc dọc đều mắt cùng nắp núm tròn thanh lịch, hũ thạch cao mang lại vẻ gọn gàng và trang nhã cho bàn trang điểm hay góc làm việc của bạn.\n\nNhờ thân hũ cao và lòng sâu, sản phẩm vừa phù hợp làm hũ đổ nến handmade, vừa tiện đựng tăm bông, bông tẩy trang hoặc mở nắp làm ống cắm cọ trang điểm, cắm bút hằng ngày.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, thành dày cầm chắc tay.\n• Thiết kế trụ sọc cao nổi bật kết hợp nắp núm tròn thanh lịch.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy kín gọn giúp hạn chế bụi bám vào đồ dùng bên trong.\n• Tông trắng mộc tự nhiên, dễ phối theo phong cách Bắc Âu và tối giản.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade.\n• Đựng tăm bông, bông tẩy trang, trang sức và phụ kiện cá nhân.\n• Mở nắp làm ống cắm cọ trang điểm hoặc ống cắm bút gọn gàng.\n• Trang trí bàn trang điểm, phòng tắm, kệ sách, bàn làm việc.\n• Làm quà tặng handmade hoặc tự tô màu trang trí theo sở thích.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ thạch cao trụ sọc cao có nắp.\n• Màu sắc: Trắng mộc tự nhiên.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Đường kính 8.5 × cao 11.8 cm (bao gồm nắp).\n• Chiều cao thân hũ: 8.5 cm, nắp: 3.3 cm.\n• Kích thước lòng hũ: Đường kính 5.4 × sâu 6.8 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao trắng mộc có nắp, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn gọn gàng và thật xinh xắn!\n\n#huthachcao #hutrusoc #hutrusoccao #hudungnen #hunenhandmade #hunenrong #hunenconap #hudungtambong #ongcamco #huconap #thachcaodecor #decortrangmoc #decorbantrangdiem #decorphongngu #decorbanlamviec #decorbacau #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 79000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 67150
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 59250
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 51350
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 650,
+      "dimensionsLabel": "20 × 15 × 15 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw73gmh5x4w139",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw73gmh5x4w139",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbw8fi7s9vm4e",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbx45gnjo5k74",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvc3poehape021"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/40686632066"
+    },
+    {
+      "id": "cmw6m4zdf0047velo5jmacnn5",
+      "sku": "BM-DEC-VAT-BACAU-CAM",
+      "parentSku": "BM-L04-TRU-TRON",
+      "tierVariationName": "Màu sắc",
+      "name": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc — Phân loại: Cam đất",
+      "cleanTitle": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm",
+      "variantLabel": "Cam đất",
+      "description": "HŨ THẠCH CAO TRỤ TRƠN NẮP ĐĨA 9.8CM – HŨ ĐỔ NẾN THƠM, ĐỰNG TRANG SỨC WABI-SABI\n\nVới dáng trụ trơn tối giản cùng phần nắp đĩa phẳng tinh gọn, hũ thạch cao mang vẻ đẹp mộc mạc, hiện đại cho không gian sống của bạn.\n\nNhờ miệng hũ rộng thoáng và thân dày đầm tay, sản phẩm rất phù hợp để làm hũ đổ nến handmade cỡ lớn, đựng phụ kiện cá nhân hoặc mở nắp làm chậu sen đá mini trang trí.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, thành dày cầm đầm chắc tay.\n• Thiết kế trụ trơn tối giản kết hợp nắp đĩa phẳng có thể tận dụng làm đế lót khi cần.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy gọn gàng giúp hạn chế bụi bám vào đồ vật bên trong.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade cỡ lớn.\n• Đựng phụ kiện, chìa khóa, tăm bông, trang sức trên bàn phấn hoặc bàn làm việc.\n• Mở nắp làm chậu trồng sen đá mini (tưới ít nước) hoặc đạo cụ chụp ảnh decor.\n• Làm quà tặng handmade mang phong cách Wabi-Sabi, Japandi.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ thạch cao trụ trơn nắp đĩa.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Đường kính 9.8 × cao 9.6 cm (bao gồm nắp).\n• Chiều cao thân hũ: 8.3 cm; nắp đĩa: đường kính 8.1 × dày 1.3 cm.\n• Kích thước lòng hũ: Đường kính 7.2 × sâu 6.5 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao có nắp theo phân loại đã chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ấm áp và thật xinh xắn!\n\n#huthachcao #hutrutron #hunapdia #hudonen #hunenhandmade #hunenrong #hunenconap #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #toigian #wabisabi #japandi #decorbanlamviec #quatanghandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 85000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 72250
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 63750
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 55250
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 650,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv930l6po1sabc",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv930l6po1sabc",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw71g1ox16gw76",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw71eafrhatl9c",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw710u5tx9mw40",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva5g6ot730h9b",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva58x910t1l56",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva5g35jyolmb6"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/47971384068"
+    },
+    {
+      "id": "cmw6m4tk3003nvelorlzhibs2",
+      "sku": "BM-DEC-VAT-BACAU-TRANG",
+      "parentSku": "BM-L04-TRU-TRON",
+      "tierVariationName": "Màu sắc",
+      "name": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc — Phân loại: Trắng mộc",
+      "cleanTitle": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm",
+      "variantLabel": "Trắng mộc",
+      "description": "HŨ THẠCH CAO TRỤ TRƠN NẮP ĐĨA 9.8CM – HŨ ĐỔ NẾN THƠM, ĐỰNG TRANG SỨC WABI-SABI\n\nVới dáng trụ trơn tối giản cùng phần nắp đĩa phẳng tinh gọn, hũ thạch cao mang vẻ đẹp mộc mạc, hiện đại cho không gian sống của bạn.\n\nNhờ miệng hũ rộng thoáng và thân dày đầm tay, sản phẩm rất phù hợp để làm hũ đổ nến handmade cỡ lớn, đựng phụ kiện cá nhân hoặc mở nắp làm chậu sen đá mini trang trí.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, thành dày cầm đầm chắc tay.\n• Thiết kế trụ trơn tối giản kết hợp nắp đĩa phẳng có thể tận dụng làm đế lót khi cần.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy gọn gàng giúp hạn chế bụi bám vào đồ vật bên trong.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade cỡ lớn.\n• Đựng phụ kiện, chìa khóa, tăm bông, trang sức trên bàn phấn hoặc bàn làm việc.\n• Mở nắp làm chậu trồng sen đá mini (tưới ít nước) hoặc đạo cụ chụp ảnh decor.\n• Làm quà tặng handmade mang phong cách Wabi-Sabi, Japandi.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ thạch cao trụ trơn nắp đĩa.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Đường kính 9.8 × cao 9.6 cm (bao gồm nắp).\n• Chiều cao thân hũ: 8.3 cm; nắp đĩa: đường kính 8.1 × dày 1.3 cm.\n• Kích thước lòng hũ: Đường kính 7.2 × sâu 6.5 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao có nắp theo phân loại đã chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ấm áp và thật xinh xắn!\n\n#huthachcao #hutrutron #hunapdia #hudonen #hunenhandmade #hunenrong #hunenconap #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #toigian #wabisabi #japandi #decorbanlamviec #quatanghandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 85000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 72250
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 63750
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 55250
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 650,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv930gcnxhxdb1",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv930gcnxhxdb1",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw71g1ox16gw76",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw71eafrhatl9c",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw710u5tx9mw40",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva5g6ot730h9b",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva58x910t1l56",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva5g35jyolmb6"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/47971384068"
+    },
+    {
+      "id": "cmw6m4wh4003xveloqlyfl619",
+      "sku": "BM-DEC-VAT-BACAU-VANG",
+      "parentSku": "BM-L04-TRU-TRON",
+      "tierVariationName": "Màu sắc",
+      "name": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm Trắng Mộc, Vàng Bơ, Cam Đất Đổ Nến Thơm, Đựng Trang Sức Wabi Sabi - Bơ Mộc — Phân loại: Vàng bơ",
+      "cleanTitle": "Hũ Thạch Cao Trụ Trơn Nắp Đĩa 9.8cm",
+      "variantLabel": "Vàng bơ",
+      "description": "HŨ THẠCH CAO TRỤ TRƠN NẮP ĐĨA 9.8CM – HŨ ĐỔ NẾN THƠM, ĐỰNG TRANG SỨC WABI-SABI\n\nVới dáng trụ trơn tối giản cùng phần nắp đĩa phẳng tinh gọn, hũ thạch cao mang vẻ đẹp mộc mạc, hiện đại cho không gian sống của bạn.\n\nNhờ miệng hũ rộng thoáng và thân dày đầm tay, sản phẩm rất phù hợp để làm hũ đổ nến handmade cỡ lớn, đựng phụ kiện cá nhân hoặc mở nắp làm chậu sen đá mini trang trí.\n\n1. ĐẶC ĐIỂM NỔI BẬT\n\n• Được đúc thủ công từ thạch cao phối xi măng trắng, thành dày cầm đầm chắc tay.\n• Thiết kế trụ trơn tối giản kết hợp nắp đĩa phẳng có thể tận dụng làm đế lót khi cần.\n• Bề mặt có lớp phủ bảo vệ, hỗ trợ hạn chế thấm nước và dễ lau chùi.\n• Nắp đậy gọn gàng giúp hạn chế bụi bám vào đồ vật bên trong.\n\n2. ỨNG DỤNG SẢN PHẨM\n\n• Làm hũ đổ nến thơm, nến bơ handmade cỡ lớn.\n• Đựng phụ kiện, chìa khóa, tăm bông, trang sức trên bàn phấn hoặc bàn làm việc.\n• Mở nắp làm chậu trồng sen đá mini (tưới ít nước) hoặc đạo cụ chụp ảnh decor.\n• Làm quà tặng handmade mang phong cách Wabi-Sabi, Japandi.\n\n3. THÔNG TIN SẢN PHẨM\n\n• Tên sản phẩm: Hũ thạch cao trụ trơn nắp đĩa.\n• Chất liệu: Thạch cao phối xi măng trắng, có lớp phủ bảo vệ.\n• Kích thước tổng thể: Đường kính 9.8 × cao 9.6 cm (bao gồm nắp).\n• Chiều cao thân hũ: 8.3 cm; nắp đĩa: đường kính 8.1 × dày 1.3 cm.\n• Kích thước lòng hũ: Đường kính 7.2 × sâu 6.5 cm.\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN\n\n• Lau nhẹ bằng khăn mềm hoặc khăn ẩm, sau đó để nơi khô ráo.\n• Không ngâm nước, tránh làm rơi hoặc va đập mạnh.\n• Khi thắp nến, đặt trên bề mặt phẳng khô ráo, cắt gọn đầu bấc và tránh để lửa sát thành hũ.\n\n5. LƯU Ý KHI ĐẶT HÀNG\n\n• Sản phẩm được làm thủ công từng chiếc nên có thể có một vài điểm nhỏ chưa hoàn hảo trên bề mặt. Bơ Mộc luôn chăm chút và kiểm tra sản phẩm trước khi gửi đến bạn.\n• Giá bán bao gồm 01 hũ thạch cao có nắp theo phân loại đã chọn, không kèm nến và các phụ kiện trang trí trong ảnh.\n\nĐÔI LỜI TỪ BƠ MỘC\n\nShop bọc chống sốc và đóng gói cẩn thận từng sản phẩm trước khi gửi hàng. Nếu bạn cần tư vấn thêm về kích thước, mẫu hũ hoặc cách sử dụng, cứ nhắn tin cho Bơ Mộc nhé!\n\nCảm ơn bạn đã ghé shop. Chúc góc nhỏ của bạn luôn ấm áp và thật xinh xắn!\n\n#huthachcao #hutrutron #hunapdia #hudonen #hunenhandmade #hunenrong #hunenconap #hudungtrangsuc #huconap #thachcaodecor #decortrangmoc #toigian #wabisabi #japandi #decorbanlamviec #quatanghandmade #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 85000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 72250
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 63750
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 55250
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 650,
+      "dimensionsLabel": "20 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv930iw8bpxf9d",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv930iw8bpxf9d",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw71g1ox16gw76",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw71eafrhatl9c",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw710u5tx9mw40",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva5g6ot730h9b",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva58x910t1l56",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mva5g35jyolmb6"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/47971384068"
+    },
+    {
+      "id": "cmw4rj3g6000cvez4n2geiqqc",
+      "sku": "BM-TEA-50",
+      "parentSku": "BM-TEA",
+      "tierVariationName": "Quy cách",
+      "name": "Nến Bơ Tealight Dịu Ấm Cúng Phật, Thiền Định, Thư Giãn Spa - Bơ Mộc (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 50 viên",
+      "cleanTitle": "Nến Bơ Tealight Dịu Ấm",
+      "variantLabel": "Hộp 50 viên",
+      "description": "Nến Bơ Tealight - Bơ Mộc mang ánh sáng vàng ấm áp và cảm giác thanh tịnh nhẹ nhàng cho bàn thờ Phật, bàn thờ gia tiên, góc thiền định, bàn trà và không gian thư giãn Spa.\n\n1. ĐẶC ĐIỂM NỔI BẬT:\n• Sáp bơ vàng dịu ấm: Tỏa sắc lửa ấm dịu, hương thơm bơ nhẹ nhàng tự nhiên, dễ chịu khi thắp trong không gian sinh hoạt.\n• Bấc cotton bấm đế gọn gàng: Giúp giữ ngọn lửa ổn định trong suốt quá trình đốt (hạn chế gió lùa trực tiếp để nến cháy êm hơn).\n• Vỏ nhôm bo viền an toàn: Cốc nhôm chuẩn kích thước Tealight giúp hứng trọn phần sáp lỏng gọn sạch, dễ đặt vừa các loại chân nến hoa sen hoặc đèn đốt tinh dầu.\n\n2. QUY CÁCH PHÂN LOẠI TRÊN SHOPEE:\n• Hộp 10 viên (Dùng thử): Gồm 10 viên nến Tealight. Gọn nhẹ để thắp trải nghiệm hoặc mua kèm chân nến hoa sen.\n• Hộp 50 viên (Tiết kiệm): Gồm 50 viên nến Tealight. Đóng hộp carton gọn gàng, phù hợp thắp đều đặn bàn thờ, bàn trà.\n• Hộp 100 viên (Kinh tế): Gồm 100 viên nến Tealight. Phù hợp dùng thường xuyên cho không gian thiền, gia đình hoặc tiệm Spa.\n\n3. THÔNG SỐ TỪNG VIÊN (THAM KHẢO):\n• Đường kính viên: 3.8 cm × Chiều cao: 1.4 cm (kích thước Tealight tiêu chuẩn).\n• Khối lượng sáp: ~13.5 gram / viên.\n• Màu sắc: Vàng mộc dịu mắt của sáp bơ.\n(Lưu ý: Thời gian cháy thực tế tùy thuộc vào mức độ kín gió và nhiệt độ phòng.)\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN:\n• Đặt viên nến trên chân nến chịu nhiệt (chân nến xi măng, đĩa gốm hoặc đèn xông).\n• Cắt gọn đầu bấc còn khoảng 0.4 – 0.5 cm trước khi châm lửa để ngọn lửa cháy êm và đều.\n• Bảo quản nơi khô ráo, thoáng mát (dưới 35°C), tránh ánh nắng trực tiếp làm mềm sáp.\n\n5. ĐÓNG GÓI & HỖ TRỢ ĐƠN HÀNG:\n• Shop đóng gói cẩn thận để hạn chế móp méo vỏ nhôm trong quá trình vận chuyển.\n• Quý khách vui lòng quay video lúc mở hộp để shop kiểm tra và hỗ trợ nhanh nhất nếu đơn hàng gặp sự cố.\n\n#nentealight #nenbo #nenbotealight #nencungphat #nenthiendinh #nenthugian #nenspa #tealight #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 169000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 143650
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 126750
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 109850
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 700,
+      "dimensionsLabel": "15 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd2y31glxc340",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd2y31glxc340",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd270cejbpm05",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd20wb3z7ka7f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd4nfp6vojn3d",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd26w8zlkw7df"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/57921209130"
+    },
+    {
+      "id": "cmw4rj5ts000nvez49mu7b1zt",
+      "sku": "BM-TEA-100",
+      "parentSku": "BM-TEA",
+      "tierVariationName": "Quy cách",
+      "name": "Nến Bơ Tealight Dịu Ấm Cúng Phật, Thiền Định, Thư Giãn Spa - Bơ Mộc (Hộp 10 - 50 - 100 Viên) — Phân loại: Hộp 100 viên",
+      "cleanTitle": "Nến Bơ Tealight Dịu Ấm",
+      "variantLabel": "Hộp 100 viên",
+      "description": "Nến Bơ Tealight - Bơ Mộc mang ánh sáng vàng ấm áp và cảm giác thanh tịnh nhẹ nhàng cho bàn thờ Phật, bàn thờ gia tiên, góc thiền định, bàn trà và không gian thư giãn Spa.\n\n1. ĐẶC ĐIỂM NỔI BẬT:\n• Sáp bơ vàng dịu ấm: Tỏa sắc lửa ấm dịu, hương thơm bơ nhẹ nhàng tự nhiên, dễ chịu khi thắp trong không gian sinh hoạt.\n• Bấc cotton bấm đế gọn gàng: Giúp giữ ngọn lửa ổn định trong suốt quá trình đốt (hạn chế gió lùa trực tiếp để nến cháy êm hơn).\n• Vỏ nhôm bo viền an toàn: Cốc nhôm chuẩn kích thước Tealight giúp hứng trọn phần sáp lỏng gọn sạch, dễ đặt vừa các loại chân nến hoa sen hoặc đèn đốt tinh dầu.\n\n2. QUY CÁCH PHÂN LOẠI TRÊN SHOPEE:\n• Hộp 10 viên (Dùng thử): Gồm 10 viên nến Tealight. Gọn nhẹ để thắp trải nghiệm hoặc mua kèm chân nến hoa sen.\n• Hộp 50 viên (Tiết kiệm): Gồm 50 viên nến Tealight. Đóng hộp carton gọn gàng, phù hợp thắp đều đặn bàn thờ, bàn trà.\n• Hộp 100 viên (Kinh tế): Gồm 100 viên nến Tealight. Phù hợp dùng thường xuyên cho không gian thiền, gia đình hoặc tiệm Spa.\n\n3. THÔNG SỐ TỪNG VIÊN (THAM KHẢO):\n• Đường kính viên: 3.8 cm × Chiều cao: 1.4 cm (kích thước Tealight tiêu chuẩn).\n• Khối lượng sáp: ~13.5 gram / viên.\n• Màu sắc: Vàng mộc dịu mắt của sáp bơ.\n(Lưu ý: Thời gian cháy thực tế tùy thuộc vào mức độ kín gió và nhiệt độ phòng.)\n\n4. HƯỚNG DẪN SỬ DỤNG & BẢO QUẢN:\n• Đặt viên nến trên chân nến chịu nhiệt (chân nến xi măng, đĩa gốm hoặc đèn xông).\n• Cắt gọn đầu bấc còn khoảng 0.4 – 0.5 cm trước khi châm lửa để ngọn lửa cháy êm và đều.\n• Bảo quản nơi khô ráo, thoáng mát (dưới 35°C), tránh ánh nắng trực tiếp làm mềm sáp.\n\n5. ĐÓNG GÓI & HỖ TRỢ ĐƠN HÀNG:\n• Shop đóng gói cẩn thận để hạn chế móp méo vỏ nhôm trong quá trình vận chuyển.\n• Quý khách vui lòng quay video lúc mở hộp để shop kiểm tra và hỗ trợ nhanh nhất nếu đơn hàng gặp sự cố.\n\n#nentealight #nenbo #nenbotealight #nencungphat #nenthiendinh #nenthugian #nenspa #tealight #bomoc #bomocdecor",
+      "categoryId": "cmvqainai0000ve3wcldb6o61",
+      "categoryName": "Nến & Đồ đựng nến",
+      "retailPrice": 289000,
+      "wholesalePrices": [
+        {
+          "tierId": "tier_10",
+          "minQty": 10,
+          "label": "Sỉ Khởi Nghiệp (Từ 10 SP)",
+          "badge": "-15%",
+          "discountPercent": 15,
+          "unitPrice": 245650
+        },
+        {
+          "tierId": "tier_30",
+          "minQty": 30,
+          "label": "Sỉ Đại Lý / Spa (Từ 30 SP)",
+          "badge": "-25%",
+          "discountPercent": 25,
+          "unitPrice": 216750
+        },
+        {
+          "tierId": "tier_100",
+          "minQty": 100,
+          "label": "Nhà Phân Phối / Quà Tặng DN (100+ SP)",
+          "badge": "-35%",
+          "discountPercent": 35,
+          "unitPrice": 187850
+        }
+      ],
+      "unit": "bộ",
+      "type": "SIMPLE",
+      "fragile": true,
+      "weightGram": 1400,
+      "dimensionsLabel": "15 × 15 × 10 cm",
+      "daysToShip": 2,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd2y31glxc340",
+      "images": [
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd2y31glxc340",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd270cejbpm05",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd20wb3z7ka7f",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd4nfp6vojn3d",
+        "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvd26w8zlkw7df"
+      ],
+      "inStock": false,
+      "availableToOrder": true,
+      "stockLabel": "Đặt chế tác tại xưởng (Giao 2 ngày)",
+      "shopeeUrl": "https://shopee.vn/product/197195817/57921209130"
+    }
+  ],
+  "articles": []
+}
