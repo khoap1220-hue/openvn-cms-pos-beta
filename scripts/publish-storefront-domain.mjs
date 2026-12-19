@@ -1632,11 +1632,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em;
       color: #f6e3b7; margin-bottom: 12px;
     }
-    .v7-copy h1, .v7-copy h2 {
+    .hero .v7-copy h1, .hero .v7-copy h2, .v7-copy h1, .v7-copy h2 {
       font-size: clamp(34px, 4.4vw, 66px); font-weight: 500; line-height: 1.1;
       letter-spacing: -0.03em; color: #fffbef; margin: 0;
     }
-    .v7-copy em { font-style: italic; font-weight: 400; color: #fff1d3; }
+    .v7-copy em { font-style: italic; font-weight: 400; color: #fff1d3; letter-spacing: -0.01em; }
     .v7-copy p {
       margin: 14px 0 22px; max-width: 44ch; font-size: clamp(13.5px, 1.08vw, 16.5px);
       line-height: 1.62; color: #f6f3ea;
@@ -1696,8 +1696,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       .v7-s1::after { background: linear-gradient(0deg, rgba(24,42,30,0.92) 0%, rgba(28,45,32,0.72) 48%, rgba(28,45,32,0.08) 78%); }
       .v7-copy { position: absolute; left: 16px; right: 16px; bottom: 58px; margin: 0; padding: 0; max-width: none; }
       .v7-copy p { margin: 8px 0 14px; font-size: 13px; }
-      .v7-hot-jar { left: 74%; top: 34%; }
-      .v7-hot-tray { left: 44%; top: 44%; }
+      .v7-hot-jar { left: 79%; top: 26%; }
+      .v7-hot-tray { left: 57%; top: 36%; }
       .v7-stage-nav { left: 16px; right: 16px; bottom: 14px; }
     }
     .v7-cats {
@@ -1946,7 +1946,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }
     .hero-badge svg { flex-shrink: 0; color: #8c4f1e; }
     .hero-badge span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .hero h1 {
+    .hero #heroMainGrid h1 {
       font-size: clamp(23px, 3vw, 38px); font-weight: 850; line-height: 1.18;
       letter-spacing: -0.022em; margin-bottom: 10px; color: #1c1917;
     }
@@ -2928,9 +2928,9 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       <div>
         <h3>Kênh Chính Thức</h3>
         ${footerHotlineHtml}
-        <p class="${snapshot.config.contact.shopeeUrl ? '' : 'hidden'}" id="footerShopeeWrap"><a id="footerShopee" href="${escapeHtml(snapshot.config.contact.shopeeUrl)}" target="_blank" rel="noopener">Shopee Chính hãng: ${escapeHtml(snapshot.config.contact.shopeeUrl.replace('https://', ''))} ↗</a></p>
-        <p class="${snapshot.config.contact.facebookUrl ? '' : 'hidden'}" id="footerFacebookWrap"><a id="footerFacebook" href="${escapeHtml(snapshot.config.contact.facebookUrl || '')}" target="_blank" rel="noopener">Facebook: ${escapeHtml((snapshot.config.contact.facebookUrl || '').replace('https://', ''))} ↗</a></p>
-        <p class="${snapshot.config.contact.tiktokUrl ? '' : 'hidden'}" id="footerTiktokWrap"><a id="footerTiktok" href="${escapeHtml(snapshot.config.contact.tiktokUrl || '')}" target="_blank" rel="noopener">TikTok: ${escapeHtml((snapshot.config.contact.tiktokUrl || '').replace('https://', ''))} ↗</a></p>
+        <p class="${snapshot.config.contact.shopeeUrl ? '' : 'hidden'}" id="footerShopeeWrap"><a id="footerShopee" href="${escapeHtml(snapshot.config.contact.shopeeUrl)}" target="_blank" rel="noopener">Shopee Chính hãng:&nbsp;${escapeHtml(snapshot.config.contact.shopeeUrl.replace('https://', ''))}&nbsp;↗</a></p>
+        <p class="${snapshot.config.contact.facebookUrl ? '' : 'hidden'}" id="footerFacebookWrap"><a id="footerFacebook" href="${escapeHtml(snapshot.config.contact.facebookUrl || '')}" target="_blank" rel="noopener">Facebook:&nbsp;${escapeHtml((snapshot.config.contact.facebookUrl || '').replace('https://', ''))}&nbsp;↗</a></p>
+        <p class="${snapshot.config.contact.tiktokUrl ? '' : 'hidden'}" id="footerTiktokWrap"><a id="footerTiktok" href="${escapeHtml(snapshot.config.contact.tiktokUrl || '')}" target="_blank" rel="noopener">TikTok:&nbsp;${escapeHtml((snapshot.config.contact.tiktokUrl || '').replace('https://', ''))}&nbsp;↗</a></p>
       </div>
     </div>
   </footer>
@@ -4217,7 +4217,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 
       if (banners && banners.shopLogoUrl) {
         var logoWrap = document.getElementById('brandLogoWrap');
-        if (logoWrap) {
+        if (logoWrap && !(logoWrap.querySelector && logoWrap.querySelector('.v7-mark'))) {
           logoWrap.innerHTML = '<img src="' + esc(banners.shopLogoUrl) + '" alt="' + esc(brandNameTxt) + '" referrerpolicy="no-referrer" class="brand-logo-img" />';
         }
       }
