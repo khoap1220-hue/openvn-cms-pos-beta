@@ -2298,10 +2298,18 @@ async function main() {
         sampleContactPageHtml.includes('tiktok.com/@bomocdecor') &&
         !sampleContactPageHtml.includes('Hộp thư CMS') &&
         liveStandaloneHtml.includes('id="ctTopic"') &&
+        liveStandaloneHtml.includes('id="v7Stage"') &&
+        liveStandaloneHtml.includes('id="tab-GIFT_STUDIO"') &&
+        liveStandaloneHtml.includes('id="sec-GIFT_STUDIO"') &&
+        liveStandaloneHtml.includes('id="search7Modal"') &&
+        liveStandaloneHtml.includes('--brand: #233f32;') &&
+        liveStandaloneHtml.includes('Lora-VariableFont_wght.ttf') &&
         liveStandaloneHtml.includes('id="footerFacebook"') &&
         liveStandaloneHtml.includes('id="footerTiktok"') &&
         !liveStandaloneHtml.includes('Hộp thư CMS') &&
         !liveStandaloneHtml.includes('Cổng Quản trị Nhân sự CMS') &&
+        sampleContactPageHtml.includes('--brand:#233f32;') &&
+        sampleContactPageHtml.includes('Lora-VariableFont_wght.ttf') &&
         robotsTxtLive.includes('User-agent: OAI-SearchBot') &&
         robotsTxtLive.includes('User-agent: PerplexityBot') &&
         robotsTxtLive.includes('User-agent: ClaudeBot') &&
