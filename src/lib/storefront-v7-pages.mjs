@@ -293,7 +293,7 @@ export function generateDiyLotusCandlePageHtml(snapshot) {
         </div>
 
         <div class="ls-frame">
-          <video id="film" controls playsinline preload="metadata" aria-label="Clip minh họa bốn bước làm nến hoa sen" src="/sf-v7/clip/lam-nen-sen.mp4"></video>
+          <video id="film" controls playsinline preload="metadata" poster="/sf-v7/img/poster-lam-nen-sen.jpg" aria-label="Clip minh họa bốn bước làm nến hoa sen" src="/sf-v7/clip/lam-nen-sen.mp4"></video>
           <button type="button" id="startFilm" aria-label="Phát clip hướng dẫn làm nến hoa sen">
             <span class="ls-play-btn"><svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8Q6 2.2 7.6 3L21 11.2Q22.4 12 21 12.8L7.6 21Q6 21.8 6 20.2Z"/></svg></span>
             <span class="ls-badge-top">Clip minh họa</span>
@@ -462,10 +462,20 @@ export function generateDiyLotusCandlePageHtml(snapshot) {
     function playAt(sec) {
       if (!film) return;
       if (startBtn) startBtn.hidden = true;
-      try { film.currentTime = sec; } catch (e) {}
-      updateStep();
-      var p = film.play();
-      if (p && p.catch) p.catch(function() { say('Nhấn phát trên khung video để tiếp tục.'); });
+      var seekAndPlay = function() {
+        if (sec > 0 || film.currentTime > 0.1) {
+          try { film.currentTime = sec; } catch (e) {}
+        }
+        updateStep();
+        var p = film.play();
+        if (p && p.catch) p.catch(function() { say('Nhấn phát trên khung video để tiếp tục.'); });
+      };
+      if (sec > 0 && film.readyState < 1) {
+        film.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+        try { film.load(); } catch (e) { seekAndPlay(); }
+        return;
+      }
+      seekAndPlay();
     }
     if (chapBox) {
       chapBox.innerHTML = chapters.map(function(c, i) {
@@ -722,24 +732,24 @@ export function generateIdeaLibraryPageHtml(snapshot) {
 
   const extraHeadCss = `
     ${SHARED_DIALOG_BASE_CSS}
-    .lib-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px; margin-top:8px; }
+    .lib-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px; margin-top:8px; width:100%; min-width:0; }
     .lib-head h1 { margin:0; font-size:clamp(26px,2.7vw,44px); white-space:nowrap; }
-    .lib-search { flex:1; min-width:220px; max-width:520px; display:flex; align-items:center; gap:10px; border:1px solid #d6d9cc; background:#fff; border-radius:999px; padding:0 16px; color:var(--brand); }
+    .lib-search { flex:1; min-width:180px; max-width:520px; display:flex; align-items:center; gap:10px; border:1px solid #d6d9cc; background:#fff; border-radius:999px; padding:0 16px; color:var(--brand); }
     .lib-search:focus-within { outline:2px solid var(--brand); }
-    .lib-search input { width:100%; height:44px; border:none; outline:none; background:transparent; font-size:14.5px; }
-    .lib-head-right { display:flex; align-items:center; gap:12px; }
+    .lib-search input { width:100%; min-width:0; height:44px; border:none; outline:none; background:transparent; font-size:14.5px; }
+    .lib-head-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     .lib-gallery-lnk { font-size:14px; font-weight:500; color:var(--brown); white-space:nowrap; }
     .lib-gallery-lnk:hover { text-decoration:underline; text-underline-offset:4px; }
     .lib-pill { display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:999px; border:1px solid #cfd5c8; background:#fffefa; color:var(--brand); font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; }
     .lib-pill[aria-pressed="true"] { background:var(--brand); color:#fff; border-color:var(--brand); }
-    .lib-tools { display:flex; align-items:center; gap:8px; overflow-x:auto; scrollbar-width:none; padding:4px 0; margin:16px 0 22px; }
-    .lib-tools button { min-height:38px; padding:0 16px; border-radius:999px; border:none; background:#f2f1e9; color:#454c3f; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; }
+    .lib-tools { display:flex; align-items:center; gap:8px; width:100%; max-width:100%; min-width:0; overflow-x:auto; scrollbar-width:none; padding:4px 0; margin:16px 0 22px; -webkit-overflow-scrolling:touch; }
+    .lib-tools button { min-height:38px; padding:0 16px; border-radius:999px; border:none; background:#f2f1e9; color:#454c3f; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; flex-shrink:0; }
     .lib-tools button:hover { background:#e7e9dc; }
     .lib-tools button[aria-pressed="true"] { background:var(--brand); color:#fff; }
-    .lib-tt-lnk { margin-left:auto; font-size:13px; font-weight:500; color:var(--brand); white-space:nowrap; padding-left:10px; }
+    .lib-tt-lnk { margin-left:auto; font-size:13px; font-weight:500; color:var(--brand); white-space:nowrap; padding-left:10px; flex-shrink:0; }
     .lib-tt-lnk:hover { text-decoration:underline; }
-    .lib-wall { display:grid; grid-template-columns:minmax(520px,50%) minmax(0,1fr); gap:clamp(16px,1.8vw,28px); align-items:start; }
-    #pinCard { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); position:sticky; top:94px; border:1px solid #e1dfd4; border-radius:18px; background:#fff; overflow:hidden; box-shadow:0 8px 26px rgba(66,40,9,0.06); }
+    .lib-wall { display:grid; width:100%; max-width:100%; min-width:0; grid-template-columns:minmax(520px,50%) minmax(0,1fr); gap:clamp(16px,1.8vw,28px); align-items:start; }
+    #pinCard { display:grid; width:100%; max-width:100%; min-width:0; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); position:sticky; top:94px; border:1px solid #e1dfd4; border-radius:18px; background:#fff; overflow:hidden; box-shadow:0 8px 26px rgba(66,40,9,0.06); }
     .pin-media { position:relative; background:#1d2119; aspect-ratio:9/15; width:100%; }
     .pin-media.still { background:#f7f4ee; }
     .pin-media img, .pin-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
@@ -759,6 +769,7 @@ export function generateIdeaLibraryPageHtml(snapshot) {
     .pin-author small { display:block; font-size:12px; font-weight:400; color:var(--muted); }
     .pin-info h2 { font-size:clamp(22px,1.9vw,32px); margin:16px 0 8px; line-height:1.22; }
     .pin-info p { font-size:14px; color:#535448; line-height:1.65; margin-bottom:16px; }
+    .pin-info .btn { flex:0 0 auto; width:100%; min-height:46px; }
     .pin-shop { border-top:1px solid #e1dfd4; padding-top:14px; margin-top:16px; }
     .pin-shop-title { font-size:13px; font-weight:650; color:var(--brand); margin-bottom:10px; display:block; }
     .pin-prod-row { display:flex; align-items:center; gap:10px; padding:7px 6px; border-radius:10px; transition:background .15s; }
@@ -766,8 +777,9 @@ export function generateIdeaLibraryPageHtml(snapshot) {
     .pin-prod-row img { width:46px; height:46px; border-radius:8px; object-fit:cover; background:var(--mist); flex-shrink:0; }
     .pin-prod-row span { flex:1; font-size:13.5px; font-weight:600; color:var(--brand); line-height:1.35; }
     .pin-prod-row small { display:block; font-size:12px; font-weight:400; color:var(--muted); }
-    .lib-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 14px; }
-    .lib-card { position:relative; }
+    .lib-grid { display:grid; width:100%; max-width:100%; min-width:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 14px; }
+    .lib-wall > section { min-width:0; max-width:100%; }
+    .lib-card { position:relative; min-width:0; }
     .lib-tile { display:block; text-align:left; width:100%; border:none; background:transparent; cursor:pointer; padding:0; }
     .lib-cover { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:4/5; background:#ecece3; }
     .lib-cover img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s; }
@@ -785,11 +797,16 @@ export function generateIdeaLibraryPageHtml(snapshot) {
     .gf-row img { width:52px; height:52px; border-radius:8px; object-fit:cover; }
     .gf-sum { background:#eff2e9; border-radius:12px; padding:14px 16px; margin:16px 0; color:var(--brand); }
     @media (max-width:1080px) {
-      .lib-wall { grid-template-columns:1fr; }
-      #pinCard { position:static; grid-template-columns:minmax(260px,42%) 1fr; }
+      .lib-wall { grid-template-columns:minmax(0,1fr); }
+      #pinCard { position:static; grid-template-columns:minmax(260px,42%) minmax(0,1fr); }
     }
     @media (max-width:680px) {
-      #pinCard { grid-template-columns:1fr; }
+      .lib-head h1 { white-space:normal; font-size:clamp(24px,6.6vw,30px); }
+      .lib-search { order:3; flex:0 0 100%; width:100%; min-width:0; max-width:100%; }
+      .lib-head-right { gap:8px; }
+      .lib-gallery-lnk { font-size:12.5px; }
+      .lib-pill { min-height:38px; padding:0 12px; font-size:12.5px; }
+      #pinCard { grid-template-columns:minmax(0,1fr); }
       .pin-media { aspect-ratio:4/5; max-height:62vh; }
       .lib-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; }
     }

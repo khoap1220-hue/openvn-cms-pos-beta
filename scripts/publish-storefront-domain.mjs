@@ -6092,13 +6092,15 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (/trắng/.test(s)) return '#f7f4ec';
       return '';
     }
-    function v7ClassifyType(p) {
+    function v7MatchesType(p, activeType) {
+      if (!activeType || activeType === 'all') return true;
       var t = String((p && (p.cleanTitle || p.name)) || '').toLowerCase();
       var sku = String((p && p.sku) || '').toLowerCase();
-      if (/nến bơ|tealight|nến sáp/.test(t) || sku.indexOf('-tea-') >= 0) return 'nen';
-      if (/khay|đế nến|chân nến/.test(t)) return 'khay';
-      if (/hũ|cốc/.test(t)) return 'hu';
-      return 'decor';
+      if (activeType === 'nen') return /nến bơ|tealight|nến sáp/.test(t) || sku.indexOf('-tea-') >= 0;
+      if (activeType === 'khay') return /khay|đế nến|chân nến/.test(t);
+      if (activeType === 'hu') return /hũ|cốc/.test(t);
+      if (activeType === 'decor') return /decor|trang trí|hoa sen|búp sen|chân nến/.test(t) && sku.indexOf('-tea-') < 0;
+      return true;
     }
     function selectV7Swatch(groupKey, prodId) {
       STATE.v7SwatchSel[groupKey] = prodId;
@@ -6109,7 +6111,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (!box) return;
       var prods = ((STATE.data && STATE.data.products) || []).filter(function(p) { return Number(p.retailPrice) > 0; });
       var activeType = STATE.v7CatType || 'all';
-      var filtered = activeType === 'all' ? prods : prods.filter(function(p) { return v7ClassifyType(p) === activeType; });
+      var filtered = prods.filter(function(p) { return v7MatchesType(p, activeType); });
       var groups = [];
       var gMap = {};
       filtered.forEach(function(p) {

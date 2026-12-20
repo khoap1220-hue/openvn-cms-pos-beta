@@ -904,12 +904,12 @@ export function buildSharedSubpageLayoutHtml({
     * { box-sizing:border-box; margin:0; padding:0; }
     [hidden] { display:none !important; }
     body { font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
-    main { flex:1; }
+    main { flex:1; width:100%; max-width:100%; min-width:0; }
     a { color:inherit; text-decoration:none; }
     button, input, select, textarea { font:inherit; color:inherit; }
     button:focus-visible, a:focus-visible, summary:focus-visible { outline:2.5px solid #ad7447; outline-offset:2px; }
-    .container { max-width:${wideContainer ? '1380px' : '1160px'}; margin:0 auto; padding:0 clamp(14px,3.6vw,28px); }
-    .hdr-wrap { max-width:1420px; margin:0 auto; padding:0 clamp(14px,4vw,48px); }
+    .container { width:100%; max-width:${wideContainer ? '1380px' : '1160px'}; min-width:0; margin:0 auto; padding:0 clamp(14px,3.6vw,28px); }
+    .hdr-wrap { width:100%; max-width:1420px; min-width:0; margin:0 auto; padding:0 clamp(14px,4vw,48px); }
     .v7-skip { position:fixed; top:-80px; left:12px; z-index:99; background:var(--brand); color:#fff; padding:9px 15px; border-radius:999px; font-size:13px; font-weight:600; transition:top .15s; }
     .v7-skip:focus { top:12px; }
     .v7-top { background:var(--brand); color:#fff8e6; text-align:center; font-size:12.5px; font-weight:400; padding:7px 12px; letter-spacing:.015em; }
@@ -974,7 +974,8 @@ export function buildSharedSubpageLayoutHtml({
     .ft-end { grid-column:1/-1; border-top:1px solid rgba(255,255,255,0.16); padding-top:18px; margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; font-size:13px; color:#d6dfcf; }
     .ft-end a { white-space:nowrap; }
     .ft-end .ft-end-brand { margin-right:auto; color:#fff9eb; font-weight:500; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:0 8px 24px rgba(35,63,50,0.05); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:0 8px 24px rgba(35,63,50,0.05); width:100%; max-width:100%; min-width:0; }
+    @media (max-width:640px) { .card { padding:16px; } }
     .pd-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; margin:10px 0 28px; }
     @media (min-width:820px) { .pd-grid { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); } }
     .main-img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; border:1px solid var(--line); background:var(--mist); }
@@ -989,12 +990,16 @@ export function buildSharedSubpageLayoutHtml({
     .over-eyebrow::before { content:""; width:28px; height:1px; background:currentColor; }
     .price-box { background:var(--mist); border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; }
     .price-now { font-size:26px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .ws-table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:16px; border-radius:10px; }
     .ws-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; background:#fff; border-radius:10px; overflow:hidden; }
+    .ws-table-wrap .ws-table { margin-top:0; min-width:520px; }
     .ws-table th, .ws-table td { padding:9px 11px; border-bottom:1px solid var(--line); text-align:left; }
+    .ws-table td strong { white-space:nowrap; }
     .ws-table th { background:var(--brand-soft); font-weight:700; color:var(--brand); }
     .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; font-weight:600; font-size:14px; border:1px solid transparent; cursor:pointer; transition:background .18s, color .18s, border-color .18s; }
-    .btn-pri { background:var(--brand); color:#fff; flex:1; min-width:190px; }
+    .btn-pri { background:var(--brand); color:#fff; flex:0 0 auto; }
+    .btn-row .btn-pri { flex:1; min-width:190px; }
     .btn-pri:hover { background:var(--brand-dark); }
     .btn-out { background:#fff; color:var(--brand); border-color:#c6d3c4; }
     .btn-out:hover { background:var(--brand-soft); }
@@ -1557,7 +1562,7 @@ export function generateWholesaleSeoPageHtml(snapshot) {
         <a class="btn btn-pri" href="/?tab=WHOLESALE">Mở biểu mẫu đăng ký báo giá sỉ &amp; tính chiết khấu tự động →</a>
         <a class="btn btn-out" href="/?mode=WHOLESALE">Chọn gộp sản phẩm theo giá sỉ</a>
       </div>
-      <div style="overflow-x:auto;margin-top:16px;">
+      <div class="ws-table-wrap">
         <table class="ws-table">
           <thead>
             <tr>

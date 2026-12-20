@@ -2331,6 +2331,9 @@ async function main() {
         sampleContactPageHtml.includes('facebook.com/bomocdecor') &&
         sampleContactPageHtml.includes('tiktok.com/@bomocdecor') &&
         !sampleContactPageHtml.includes('Hộp thư CMS') &&
+        sampleContactPageHtml.includes('.btn-row .btn-pri') &&
+        sampleContactPageHtml.includes('min-width:0') &&
+        liveStandaloneHtml.includes('function v7MatchesType(') &&
         liveStandaloneHtml.includes('id="ctTopic"') &&
         liveStandaloneHtml.includes('id="v7Stage"') &&
         liveStandaloneHtml.includes('id="tab-GIFT_STUDIO"') &&
