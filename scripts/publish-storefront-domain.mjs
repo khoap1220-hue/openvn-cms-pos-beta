@@ -31,12 +31,24 @@ import {
   generateWholesaleSeoPageHtml,
   resolveSeoCategoryHubs,
 } from '../src/lib/storefront-seo.mjs'
+import {
+  generateCustomerShowcasePageHtml,
+  generateDiyLotusCandlePageHtml,
+  generateIdeaLibraryPageHtml,
+  generateLotusShowcasePageHtml,
+  generateMaterialsHubPageHtml,
+} from '../src/lib/storefront-v7-pages.mjs'
 
 export {
   buildProductSeoSlug,
   generateCollectionSeoPageHtml,
   generateContactSeoPageHtml,
+  generateCustomerShowcasePageHtml,
+  generateDiyLotusCandlePageHtml,
+  generateIdeaLibraryPageHtml,
   generateLlmsTxt,
+  generateLotusShowcasePageHtml,
+  generateMaterialsHubPageHtml,
   generateProductSeoPageHtml,
   generateStorefrontRobotsTxt,
   generateStorefrontSitemapXml,
@@ -1477,10 +1489,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           <p>Chọn hũ, khay và nến làm sẵn hoặc tự tay<br class="v7-wide" /> phối món quà mang màu sắc của bạn.</p>
           <div class="v7-cta-row">
             <button type="button" class="v7-pill" onclick="scrollToCatalog()">Xem sản phẩm ${v7ArrSvg}</button>
-            <button type="button" class="v7-quiet" onclick="openGiftStudio('PAIR')">
+            <a class="v7-quiet" href="/huong-dan-lam-nen-sen/">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8.5l5.5 3.5-5.5 3.5Z"/></svg>
-              <span>Phối màu bộ quà</span>
-            </button>
+              <span>Học làm nến</span>
+            </a>
           </div>
         </div>
         ${
@@ -1495,26 +1507,26 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         }
       </div>
       <div class="v7-scene v7-s2 hidden" data-v7-slide="1">
-        <img class="v7-photo side" src="/sf-v7/img/hero-doi-hu.jpg" alt="Bộ hũ thạch cao phối hai sắc màu" loading="lazy" />
+        <div class="v7-photo pour" role="img" aria-label="Minh họa rót sáp vào khuôn hoa sen"></div>
         <div class="v7-copy">
-          <div class="v7-eyebrow">${v7SprigSvg}<span>Góc phối quà &amp; Ngân sách</span></div>
-          <h2>Hai sắc màu,<br /><em>một bộ quà</em></h2>
-          <p>Phối thử màu hũ với khay trực tiếp, hoặc lọc nhanh<br class="v7-wide" /> mẫu quà vừa túi tiền cho 10 đến 500 phần.</p>
+          <div class="v7-eyebrow">${v7SprigSvg}<span>Cùng làm tại nhà</span></div>
+          <h2>Nến hoa sen,<br /><em>tự tay bạn làm</em></h2>
+          <p>Xem bốn bước làm nến hoa sen, chọn cả bộ<br class="v7-wide" /> hoặc chỉ lấy những món còn thiếu.</p>
           <div class="v7-cta-row">
-            <button type="button" class="v7-pill" onclick="openGiftStudio('PAIR')">Thử phối màu ${v7ArrSvg}</button>
-            <button type="button" class="v7-quiet" onclick="openGiftStudio('BUDGET')">Tìm theo ngân sách</button>
+            <a class="v7-pill" href="/huong-dan-lam-nen-sen/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8.5l5.5 3.5-5.5 3.5Z"/></svg> Xem hướng dẫn</a>
+            <a class="v7-quiet" href="/nguyen-lieu/">Chọn nguyên liệu ${v7ArrSvg}</a>
           </div>
         </div>
       </div>
       <div class="v7-scene v7-s3 hidden" data-v7-slide="2">
-        <div class="v7-photo pour" role="img" aria-label="Rót sáp bơ tự nhiên vào khuôn hoa sen thủ công"></div>
+        <img class="v7-photo side" src="/sf-v7/img/hero-doi-hu.jpg" alt="Bộ hũ cam đất và trắng mộc trên bàn" loading="lazy" />
         <div class="v7-copy">
-          <div class="v7-eyebrow">${v7SprigSvg}<span>Chiết khấu xưởng &amp; OEM</span></div>
-          <h2>Giá sỉ tận xưởng,<br /><em>gộp mẫu tự do</em></h2>
-          <p>${wsSummaryInit}</p>
+          <div class="v7-eyebrow">${v7SprigSvg}<span>Góc phối quà</span></div>
+          <h2>Hai sắc màu,<br /><em>một bộ quà</em></h2>
+          <p>Phối màu hũ với khay trực tiếp, xem chi phí cho<br class="v7-wide" /> một bộ hay nhiều phần quà (10–500 phần).</p>
           <div class="v7-cta-row">
-            <button type="button" class="v7-pill" onclick="switchTab('WHOLESALE')">Xem bảng giá sỉ ${v7ArrSvg}</button>
-            <button type="button" class="v7-quiet" onclick="switchTab('CONTACT')">Đặt gia công OEM</button>
+            <button type="button" class="v7-pill" onclick="openGiftStudio('PAIR')">Thử phối màu ${v7ArrSvg}</button>
+            <button type="button" class="v7-quiet" onclick="openGiftStudio('BUDGET')">Tìm theo ngân sách</button>
           </div>
         </div>
       </div>
@@ -1530,11 +1542,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   const v7CatsHtml =
     isBomocV7 && !isClosedInit
       ? `<nav class="v7-cats" aria-label="Danh mục nhanh">
-      <button type="button" onclick="quickFilterKeyword('hũ|cốc')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 23c1 4-7 5-7 14 0 10 7 17 12 17h22c6 0 12-8 12-17 0-8-7-11-7-14M14 23q2-6 13-6m10 0q11 0 13 6H14ZM32 17q-8-4 0-12 8 8 0 12ZM23 28q-10 12-2 23m7-23q-5 12-2 23m6-23v23m5-23q5 12 2 23m3-23q9 12 1 23"/><path stroke="#8c4f1e" d="M19 57h26M20 21h24"/></svg><span>Hũ &amp; cốc</span></button>
-      <button type="button" onclick="quickFilterKeyword('khay|đế|chân nến')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 37c2-5 22-22 33-24s24 4 21 13-22 24-31 26S2 49 5 37ZM5 37q-3 15 14 19 13 4 29-11 12-10 11-20M10 38c3-6 25-25 35-21s12 6 7 12S29 49 21 48 7 43 10 38Z"/><path stroke="#8c4f1e" d="M21 35l14-11M30 34l9-7"/></svg><span>Khay &amp; đế</span></button>
-      <button type="button" onclick="quickFilterKeyword('nến')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 27c0-7 40-7 40 0s-40 7-40 0Zm0 0v23c0 9 40 9 40 0V27M32 26v-7M32 20c-11-3-3-8-1-16 1 4 12 13 1 16ZM19 37v10"/><path stroke="#8c4f1e" d="M34 49q-8-6-2-12 6 6 2 12Zm0 0q-7 1-10-7l5 1m5 6q7 1 10-7l-6 1"/></svg><span>Nến thủ công</span></button>
-      <button type="button" onclick="openGiftStudio('PAIR')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30h44v25H10zM6 21h52v9H6zM28 21v34m8 0V21M32 21C21-7-4 17 32 21Zm0 0c11-28 36-4 0 0Z"/><path stroke="#8c4f1e" d="M34 20q-12 3-15 14m12-14q12 3 14 14M16 50h6"/></svg><span>Phối bộ quà</span></button>
-      <button type="button" onclick="openGiftStudio('BUDGET')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 15h29v7l6 12v17a4 4 0 0 1-4 4H10c-2 0-3-2-3-4V34l6-12ZM14 22h27M8 36q8-6 19-2t20-1"/><path stroke="#8c4f1e" d="M22 44h16M30 38v12"/></svg><span>Ngân sách</span></button>
+      <button type="button" onclick="quickFilterKeyword('hũ|cốc')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 23c1 4-7 5-7 14 0 10 7 17 12 17h22c6 0 12-8 12-17 0-8-7-11-7-14M14 23q2-6 13-6m10 0q11 0 13 6H14ZM32 17q-8-4 0-12 8 8 0 12ZM23 28q-10 12-2 23m7-23q-5 12-2 23m6-23v23m5-23q5 12 2 23m3-23q9 12 1 23"/><path stroke="#ae7446" d="M19 57h26M20 21h24"/></svg><span>Hũ &amp; cốc</span></button>
+      <button type="button" onclick="quickFilterKeyword('khay|đế|chân nến')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 37c2-5 22-22 33-24s24 4 21 13-22 24-31 26S2 49 5 37ZM5 37q-3 15 14 19 13 4 29-11 12-10 11-20M10 38c3-6 25-25 35-21s12 6 7 12S29 49 21 48 7 43 10 38Z"/><path stroke="#ae7446" d="M21 35l14-11M30 34l9-7"/></svg><span>Khay &amp; đế</span></button>
+      <button type="button" onclick="quickFilterKeyword('nến')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 27c0-7 40-7 40 0s-40 7-40 0Zm0 0v23c0 9 40 9 40 0V27M32 26v-7M32 20c-11-3-3-8-1-16 1 4 12 13 1 16ZM19 37v10"/><path stroke="#ae7446" d="M34 49q-8-6-2-12 6 6 2 12Zm0 0q-7 1-10-7l5 1m5 6q7 1 10-7l-6 1"/></svg><span>Nến thủ công</span></button>
+      <a href="/nguyen-lieu/"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 15h29v7l6 12v17a4 4 0 0 1-4 4H10c-2 0-3-2-3-4V34l6-12ZM14 22h27M8 36q8-6 19-2t20-1M46 28 55 8q2-3 5 0L48 34"/><path stroke="#ae7446" d="M15 41h3m4-2h2m4 4h3m-13 4h4m13-7h3m0 8h2M17 10q5-7 10 0m5-1q3-4 7 0"/></svg><span>Nguyên liệu</span></a>
+      <button type="button" onclick="openGiftStudio('BUDGET')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30h44v25H10zM6 21h52v9H6zM28 21v34m8 0V21M32 21C21-7-4 17 32 21Zm0 0c11-28 36-4 0 0Z"/><path stroke="#ae7446" d="M34 20q-12 3-15 14m12-14q12 3 14 14M16 50h6"/></svg><span>Bộ quà tặng</span></button>
     </nav>`
       : ''
 
@@ -1638,8 +1650,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: linear-gradient(90deg, rgba(24,39,21,0.68) 0%, rgba(34,45,28,0.38) 38%, rgba(35,45,22,0) 64%), linear-gradient(0deg, rgba(28,33,21,0.26), transparent 22%);
     }
-    .v7-s2 { background: #893f23; }
-    .v7-s3 { background: #2d3e2e; }
+    .v7-s2 { background: #4c3224; }
+    .v7-s3 { background: #893f23; }
     .v7-s2::after, .v7-s3::after {
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: linear-gradient(90deg, rgba(28,18,10,0.52), rgba(45,28,16,0.26) 44%, transparent 76%);
@@ -1731,18 +1743,18 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
       background: #f8f5ec; border-bottom: 1px solid var(--line); padding: clamp(20px, 2.2vw, 38px) clamp(14px, 5vw, 96px);
     }
-    .v7-cats button {
+    .v7-cats button, .v7-cats a {
       border: none; background: transparent; color: var(--brand); cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1vw, 18px);
       padding: 6px 8px; font-size: clamp(13px, 1.05vw, 18px); font-weight: 500; transition: color 0.16s;
     }
-    .v7-cats button + button { border-left: 1px solid #d8d6c9; }
+    .v7-cats > * + * { border-left: 1px solid #d8d6c9; }
     .v7-cats svg { width: clamp(38px, 3.3vw, 58px); height: auto; flex-shrink: 0; transition: transform 0.25s; }
-    .v7-cats button:hover { color: var(--accent); }
-    .v7-cats button:hover svg { transform: translateY(-4px); }
+    .v7-cats button:hover, .v7-cats a:hover { color: var(--accent); }
+    .v7-cats button:hover svg, .v7-cats a:hover svg { transform: translateY(-4px); }
     @media (max-width: 720px) {
       .v7-cats { padding: 14px 4px; }
-      .v7-cats button { flex-direction: column; gap: 5px; font-size: 11px; padding: 4px 2px; white-space: nowrap; letter-spacing: -0.02em; }
+      .v7-cats button, .v7-cats a { flex-direction: column; gap: 5px; font-size: 11px; padding: 4px 2px; white-space: nowrap; letter-spacing: -0.02em; }
       .v7-cats svg { width: 32px; }
     }
     /* v7.1 Header */
@@ -1757,19 +1769,21 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     body.v7-mode .v7-mark { width: clamp(38px, 3vw, 48px); height: auto; color: var(--brand); }
     body.v7-mode header .domain-pill, body.v7-mode header .brand-sub, body.v7-mode .v7-cnt-hide { display: none !important; }
     body.v7-mode .nav-tabs {
-      order: 2; width: auto; flex: 1; justify-content: center; gap: clamp(18px, 2.3vw, 42px); overflow: visible;
+      order: 2; width: auto; flex: 1; justify-content: center; gap: clamp(14px, 1.85vw, 30px); overflow: visible;
     }
-    body.v7-mode .tab-btn {
+    body.v7-mode .tab-btn, body.v7-mode .v7-nav-link {
       padding: 12px 0; min-height: 0; border-radius: 0; border: none; background: transparent !important;
-      color: #273930; font-size: clamp(13.5px, 0.96vw, 16px); font-weight: 500; position: relative;
+      color: #273930; font-size: clamp(13px, 0.94vw, 15.5px); font-weight: 500; position: relative;
+      display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0;
     }
-    body.v7-mode .tab-btn::after {
+    body.v7-mode .tab-btn::after, body.v7-mode .v7-nav-link::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px;
       background: var(--brand); transform: scaleX(0); transition: transform 0.2s ease;
     }
-    body.v7-mode .tab-btn:hover { color: var(--accent); }
+    body.v7-mode .tab-btn:hover, body.v7-mode .v7-nav-link:hover { color: var(--accent); }
     body.v7-mode .tab-btn.active { color: var(--brand); }
-    body.v7-mode .tab-btn.active::after, body.v7-mode .tab-btn:hover::after { transform: scaleX(1); }
+    body.v7-mode .tab-btn.active::after, body.v7-mode .tab-btn:hover::after, body.v7-mode .v7-nav-link:hover::after { transform: scaleX(1); }
+    .v7-likes.has-pins svg { fill: #993f2c; stroke: #993f2c; }
     body.v7-mode .header-actions { order: 3; gap: clamp(6px, 0.9vw, 16px); }
     .v7-hdr-icon {
       position: relative; width: 38px; height: 42px; border: none; background: transparent;
@@ -1791,8 +1805,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         border-bottom: 1px solid var(--line); box-shadow: 0 14px 28px rgba(30,36,20,0.12); z-index: 50;
       }
       body.v7-mode .nav-tabs.v7-open { display: flex; }
-      body.v7-mode .nav-tabs .tab-btn { width: 100%; padding: 12px 0; text-align: left; justify-content: flex-start; border-bottom: 1px solid #ece9dd; }
-      body.v7-mode .nav-tabs .tab-btn::after { display: none; }
+      body.v7-mode .nav-tabs .tab-btn, body.v7-mode .nav-tabs .v7-nav-link { width: 100%; padding: 12px 0; text-align: left; justify-content: flex-start; border-bottom: 1px solid #ece9dd; }
+      body.v7-mode .nav-tabs .tab-btn::after, body.v7-mode .nav-tabs .v7-nav-link::after { display: none; }
       body.v7-mode .nav-tabs .tab-btn.active { color: var(--accent); font-weight: 600; }
       body.v7-mode .v7-hide-mob { display: none !important; }
       body.v7-mode #search7Btn { position: absolute; left: 52px; top: 50%; transform: translateY(-50%); }
@@ -1866,6 +1880,31 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       position: relative; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
       border: 1px solid rgba(255,252,240,0.7); background: rgba(255,254,250,0.28); backdrop-filter: blur(10px); color: #fff;
     }
+    .v7-making-badge {
+      position: absolute; left: 20px; bottom: 18px; z-index: 2;
+      background: rgba(35,40,35,0.78); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500;
+    }
+    /* Home Idea Library Strip ("Một phút cùng Bơ Mộc") */
+    .v7-lib-sec {
+      padding: clamp(40px, 4.4vw, 84px) clamp(18px, 5.5vw, 112px);
+      border-bottom: 1px solid var(--line);
+    }
+    .v7-lib-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: clamp(22px, 2.2vw, 38px); }
+    .v7-lib-head h2 { font-family: var(--lora); font-size: clamp(28px, 3vw, 50px); font-weight: 500; color: var(--brand); letter-spacing: -0.03em; line-height: 1.15; }
+    .v7-lib-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: clamp(13.5px, 0.98vw, 16px); font-weight: 500; color: #8a4a2f; }
+    .v7-lib-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .v7-lib-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+    .v7-lib-tile { display: block; }
+    .v7-lib-cover { position: relative; border-radius: 13px; overflow: hidden; aspect-ratio: 3 / 4; background: #ecece3; }
+    .v7-lib-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .v7-lib-tile:hover .v7-lib-cover img { transform: scale(1.045); }
+    .v7-lib-time {
+      position: absolute; left: 12px; top: 12px; background: rgba(255,253,245,0.94); color: #272b21;
+      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .v7-lib-tile > span { display: block; font-family: var(--lora); font-size: clamp(16px, 1.35vw, 22px); font-weight: 500; color: var(--brand); letter-spacing: -0.02em; margin-top: 11px; line-height: 1.35; }
+    .v7-lib-tile:hover > span { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 760px) { .v7-lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
     .v7-story { background: rgba(21,41,29,0.72); padding: clamp(32px, 4.6vw, 72px) clamp(26px, 4.2vw, 66px); display: flex; flex-direction: column; justify-content: center; }
     .v7-story .v7-over { color: #ebce99; }
     .v7-story h2 { font-family: var(--lora); font-size: clamp(32px, 3.6vw, 64px); font-weight: 450; line-height: 1.12; color: #fffcf1; letter-spacing: -0.03em; }
@@ -1913,8 +1952,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     .v7-end a { white-space: nowrap; }
     .v7-end .v7-end-brand { margin-right: auto; font-weight: 500; color: #fff9eb; }
     @media (min-width: 901px) { body.v7-mode .v7-hide-desk { display: none !important; } }
-    body.v7-mode .footer-grid { grid-template-columns: 1.45fr 1fr 1fr; }
-    @media (max-width: 720px) { body.v7-mode .footer-grid { grid-template-columns: 1fr 1fr; } body.v7-mode .footer-grid > div:first-child { grid-column: 1 / -1; } }
+    body.v7-mode .footer-grid { grid-template-columns: 1.45fr 1fr 1fr 1fr; }
+    @media (max-width: 820px) { body.v7-mode .footer-grid { grid-template-columns: 1fr 1fr; } body.v7-mode .footer-grid > div:first-child { grid-column: 1 / -1; } }
     .v7-mark { width: 36px; height: 36px; color: var(--brand); flex-shrink: 0; }
     .v7-icon-btn {
       width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
@@ -2813,14 +2852,16 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         <button type="button" class="tab-btn active" id="tab-PRODUCTS" aria-current="page" onclick="closeV7Menu();switchTab('PRODUCTS')">
           <span>Sản phẩm (<span id="prodCountNav">${snapshot.products.length}</span>)</span>
         </button>
+        ${
+          isBomocV7 && !isClosedInit
+            ? `<a class="v7-nav-link" href="/nguyen-lieu/" onclick="closeV7Menu()">Nguyên liệu</a>
+        <a class="v7-nav-link" href="/huong-dan-lam-nen-sen/" onclick="closeV7Menu()">Hướng dẫn</a>
+        <a class="v7-nav-link" href="/thu-vien/" onclick="closeV7Menu()">Thư viện</a>`
+            : ''
+        }
         <button type="button" class="tab-btn${isClosedInit ? ' hidden' : ''}" id="tab-GIFT_STUDIO" onclick="closeV7Menu();openGiftStudio('PAIR')">
           <span>Góc phối quà</span>
         </button>
-        ${
-          isBomocV7 && !isClosedInit
-            ? `<button type="button" class="tab-btn" id="tab-BUDGET" onclick="closeV7Menu();openGiftStudio('BUDGET')"><span>Ngân sách</span></button>`
-            : ''
-        }
         <button type="button" class="tab-btn wholesale${wsAllowedInit ? '' : ' hidden'}" id="tab-WHOLESALE" onclick="closeV7Menu();switchTab('WHOLESALE')">
           <span>${isBomocV7 ? 'Giá sỉ' : `Bảng Giá Sỉ <span id="wsNavBadge">${wsRangeLabel}</span>`}</span>
         </button>
@@ -2830,6 +2871,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         <button type="button" class="tab-btn${isBomocV7 ? ' v7-hide-desk' : ''}" id="tab-TRACKING" onclick="closeV7Menu();switchTab('TRACKING')">
           <span>Tra cứu đơn</span>
         </button>
+        ${
+          isBomocV7 && !isClosedInit
+            ? `<a class="v7-nav-link v7-hide-desk" href="/thu-vien/#da-luu" onclick="closeV7Menu()">Ý tưởng đã lưu</a>`
+            : ''
+        }
       </nav>
 
       <div class="header-actions">
@@ -2838,10 +2884,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             ? `<button type="button" class="v7-hdr-icon${isClosedInit ? ' hidden' : ''}" id="search7Btn" aria-label="Tìm kiếm" title="Tìm kiếm (Ctrl+K)" onclick="openSearchModal()">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.5 16.5 5 5"/></svg>
               </button>
-              <button type="button" class="v7-hdr-icon v7-hide-mob" aria-label="Tra cứu đơn hàng" title="Tra cứu đơn hàng" onclick="switchTab('TRACKING')">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
-              </button>
-              <button type="button" class="v7-hdr-icon" aria-label="Mở giỏ hàng" title="Giỏ hàng" onclick="openCartModal()">
+              <a class="v7-hdr-icon v7-hide-mob v7-likes" id="v7LikesBtn" href="/thu-vien/#da-luu" aria-label="Ý tưởng đã lưu" title="Ý tưởng đã lưu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.8A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 10 3.2C22 14 14 19 12 21Z"/></svg>
+              </a>
+              <button type="button" class="v7-hdr-icon" aria-label="Mở sổ dự tính / giỏ hàng" title="Giỏ hàng &amp; Sổ dự tính" onclick="openCartModal()">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M4 19a2 2 0 0 1 2-2h14M9 3v9l2.5-2 2.5 2V3"/></svg>
                 <b class="v7-bag-badge" id="cartCountBadge">0</b>
               </button>`
@@ -3001,16 +3047,44 @@ export function generateStandaloneStorefrontHtml(snapshot) {
                 <button type="button" class="v7-more-btn" id="v7ToggleAllBtn" onclick="toggleV7FullCatalog()">Xem tất cả ${snapshot.products.length} phân loại <span aria-hidden="true">→</span></button>
               </div>
             </div>
-            <section class="v7-editor" aria-label="Xưởng chế tác thủ công">
-              <button type="button" class="v7-making" onclick="openGiftStudio('PAIR')" aria-label="Phối thử bộ quà thủ công">
+            <section class="v7-editor" aria-label="Hướng dẫn làm nến hoa sen tại nhà">
+              <a class="v7-making" href="/huong-dan-lam-nen-sen/?phat=1" aria-label="Xem clip làm nến hoa sen">
                 <span class="v7-play-ring"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4 20 12 7 20Z"/></svg></span>
-              </button>
+                <small class="v7-making-badge">00:48 · Clip minh họa</small>
+              </a>
               <div class="v7-story">
-                <div class="v7-over">Chế tác tại xưởng</div>
+                <div class="v7-over">Cùng làm tại nhà</div>
                 <h2>Tự tay đúc<br /><em>một đóa sen</em></h2>
-                <p>Từ đường gân thạch cao đến sáp bơ tự nhiên không khói đen — phối thử hũ, khay và tính chiết khấu sỉ trực tiếp từ xưởng.</p>
-                <button type="button" class="v7-pill" onclick="openGiftStudio('PAIR')" style="width:fit-content;">Góc phối quà ${v7ArrSvg}</button>
-                <button type="button" class="v7-story-link" onclick="switchTab('WHOLESALE')">Xem bảng giá sỉ &amp; OEM ↗</button>
+                <p>Từ lúc căn bấc đến khi gỡ cánh hoa khỏi khuôn, bạn có thể xem lại từng bước và chọn nguyên liệu ngay bên cạnh clip.</p>
+                <a class="v7-pill" href="/huong-dan-lam-nen-sen/" style="width:fit-content;">Xem cách làm nến ${v7ArrSvg}</a>
+                <a class="v7-story-link" href="/hoa-sen/">Xem mẫu sen làm sẵn ↗</a>
+              </div>
+            </section>
+            <section class="v7-lib-sec" id="home-library" aria-label="Thư viện ý tưởng">
+              <div class="v7-lib-head">
+                <div><div class="v7-over">Thư viện ý tưởng</div><h2>Một phút cùng Bơ Mộc</h2></div>
+                <div class="v7-lib-links">
+                  <a href="/goc-thanh-pham/">Góc thành phẩm ↗</a>
+                  <a href="/thu-vien/">Xem thư viện ↗</a>
+                </div>
+              </div>
+              <div class="v7-lib-grid">
+                <a class="v7-lib-tile" href="/huong-dan-lam-nen-sen/">
+                  <div class="v7-lib-cover"><img src="/sf-v7/img/hoa-sen-hai-mau.jpg" loading="lazy" alt="Tự làm nến hoa sen" /><span class="v7-lib-time">▶ 0:48</span></div>
+                  <span>Tự làm nến hoa sen</span>
+                </a>
+                <a class="v7-lib-tile" href="/thu-vien/#sen">
+                  <div class="v7-lib-cover"><img src="/sf-v7/img/hero-sen-khay.jpg" style="object-position:88% center;" loading="lazy" alt="Một búp sen trên khay" /><span class="v7-lib-time">▶ 0:16</span></div>
+                  <span>Một búp sen trên khay</span>
+                </a>
+                <a class="v7-lib-tile" href="/thu-vien/#dat">
+                  <div class="v7-lib-cover"><img src="/sf-v7/img/hero-doi-hu.jpg" loading="lazy" alt="Cam đất và trắng mộc" /><span class="v7-lib-time">▶ 0:12</span></div>
+                  <span>Cam đất và trắng mộc</span>
+                </a>
+                <a class="v7-lib-tile" href="/thu-vien/#hoa">
+                  <div class="v7-lib-cover"><img src="/sf-v7/img/promo-khay.jpg" loading="lazy" alt="Hoa sen bên khay nhỏ" /><span class="v7-lib-time">▶ 0:16</span></div>
+                  <span>Hoa sen bên khay nhỏ</span>
+                </a>
               </div>
             </section>
             <section class="v7-feature" aria-label="Góc phối quà hai màu">
@@ -3216,6 +3290,18 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         <p><a href="/?tab=GIFT_STUDIO&amp;gs=BUDGET" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openGiftStudio('BUDGET');}">Quà theo ngân sách</a></p>
         <p id="footerWsRow" class="${snapshot.config.wholesaleEnabled === false ? 'hidden' : ''}"><a href="/bang-gia-si/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('WHOLESALE');}">Bảng giá sỉ</a></p>
       </div>
+      ${
+        isBomocV7 && !isClosedInit
+          ? `<div>
+        <h3>Cùng làm tại nhà</h3>
+        <p><a href="/huong-dan-lam-nen-sen/">Làm nến hoa sen</a></p>
+        <p><a href="/nguyen-lieu/">Nguyên liệu &amp; dụng cụ</a></p>
+        <p><a href="/thu-vien/">Thư viện ý tưởng</a></p>
+        <p><a href="/goc-thanh-pham/">Góc thành phẩm</a></p>
+        <p><a href="/hoa-sen/">Mẫu hoa sen</a></p>
+      </div>`
+          : ''
+      }
       <div>
         <h3>Liên hệ xưởng</h3>
         ${footerHotlineHtml}
@@ -3237,10 +3323,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     <div class="modal" style="max-width:600px;">
       <button type="button" class="modal-close" aria-label="Đóng tìm kiếm" onclick="closeSearchModal()">✕</button>
       <h2 id="search7Title" style="font-family:var(--lora);font-size:24px;color:var(--brand);margin-bottom:2px;">Bạn đang tìm gì?</h2>
-      <p style="font-size:12.5px;color:var(--muted);">Tìm theo tên, màu sắc hoặc mã SKU (VD: sen trắng, khay oval, nến bơ).</p>
+      <p style="font-size:12.5px;color:var(--muted);">Tìm theo tên sản phẩm, màu sắc, mã SKU hoặc hướng dẫn (VD: hũ sen, khay be, hướng dẫn, nguyên liệu).</p>
       <div class="v7-s7-input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556157" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="search7Input" placeholder="Thử tìm hũ sen, khay oval, tealight..." autocomplete="off" oninput="renderSearchModalResults()" onkeydown="onSearchModalKeydown(event)" aria-label="Tìm kiếm nhanh sản phẩm" />
+        <input type="search" id="search7Input" placeholder="Thử tìm hũ sen, khay oval, hướng dẫn, khuôn..." autocomplete="off" oninput="renderSearchModalResults()" onkeydown="onSearchModalKeydown(event)" aria-label="Tìm kiếm nhanh sản phẩm và hướng dẫn" />
       </div>
       <div id="search7Results" class="v7-s7-results"></div>
     </div>
@@ -4125,6 +4211,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         if (sku && !isStoreClosed()) {
           STATE.pendingSku = sku;
           tryOpenPendingDeepLinkSku();
+        }
+        if (sp.get('openCart') === '1' && !isStoreClosed()) {
+          setTimeout(function() { openCartModal(); }, 60);
+        } else if (sp.get('openSearch') === '1' && !isStoreClosed()) {
+          setTimeout(function() { openSearchModal(); }, 60);
         }
       } catch (e) {}
     }
@@ -6158,17 +6249,42 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       var q = normalizeViText(qRaw);
       var prods = (STATE.data && STATE.data.products) || [];
       var qTokens = q.split(/\\s+/).filter(Boolean);
+      var v7Guides = (document.body && document.body.classList && document.body.classList.contains('v7-mode'))
+        ? [
+            { title: 'Hướng dẫn tự làm nến hoa sen (4 bước)', sub: 'Clip 00:48 · Trọn bộ 5 nguyên liệu hoặc mua lẻ', href: '/huong-dan-lam-nen-sen/', img: '/sf-v7/img/hoa-sen-hai-mau.jpg', kw: 'huong dan lam nen hoa sen tu lam khuon sap bac' },
+            { title: 'Thư viện ý tưởng & Clip phối quà', sub: 'Xem clip ngắn · Tính giá 1–500 phần', href: '/thu-vien/', img: '/sf-v7/img/hero-sen-khay.jpg', kw: 'thu vien y tuong clip video phoi qua da luu' },
+            { title: 'Bộ sưu tập Hoa Sen hai màu', sub: 'Nến bơ · Nến sáp · Trang trí & Nguyên liệu', href: '/hoa-sen/', img: '/sf-v7/img/hoa-sen-hai-mau.jpg', kw: 'hoa sen hai mau nen bo nen sap trang tri vang hong' },
+            { title: 'Nguyên liệu & Dụng cụ thủ công', sub: '7 nhóm sáp, bấc, khuôn silicone, màu hương, hộp quà', href: '/nguyen-lieu/', img: '/sf-v7/img/hero-duc-sen.jpg', kw: 'nguyen lieu dung cu sap bac khuon silicone hop qua diy' },
+            { title: 'Góc thành phẩm & Phối quà xưởng', sub: '6 mẫu phối sẵn & thử ảnh của bạn', href: '/goc-thanh-pham/', img: '/sf-v7/img/hero-doi-hu.jpg', kw: 'goc thanh pham phoi qua anh khach' }
+          ]
+        : [];
+      var guideMatches = qTokens.length
+        ? v7Guides.filter(function(g) {
+            var hay = normalizeViText(g.title + ' ' + g.sub + ' ' + g.kw);
+            return qTokens.every(function(tk) { return hay.indexOf(tk) >= 0; });
+          })
+        : [];
       var matches = qTokens.length
         ? prods.filter(function(p) {
             var hay = normalizeViText(p.name + ' ' + (p.cleanTitle || '') + ' ' + (p.variantLabel || '') + ' ' + p.sku);
             return qTokens.every(function(tk) { return hay.indexOf(tk) >= 0; });
           })
         : prods.slice(0, 8);
-      if (!matches.length) {
-        box.innerHTML = '<p style="padding:14px;color:var(--muted);font-size:13px;">Chưa tìm thấy sản phẩm khớp với "' + esc(qRaw) + '".</p>';
+      if (!matches.length && !guideMatches.length) {
+        box.innerHTML = '<p style="padding:14px;color:var(--muted);font-size:13px;">Chưa tìm thấy sản phẩm hoặc hướng dẫn khớp với "' + esc(qRaw) + '".</p>';
         return;
       }
-      box.innerHTML = matches.slice(0, 12).map(function(p) {
+      var guideHtml = guideMatches.map(function(g) {
+        return '<a class="v7-s7-row" href="' + esc(g.href) + '">' +
+          '<img src="' + esc(g.img) + '" alt="' + esc(g.title) + '" loading="lazy" />' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-size:13.5px;font-weight:700;color:var(--brand);">' + esc(g.title) + '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);">' + esc(g.sub) + '</div>' +
+          '</div>' +
+          '<strong style="color:var(--accent);font-size:12.5px;white-space:nowrap;">Xem →</strong>' +
+        '</a>';
+      }).join('');
+      var prodHtml = matches.slice(0, 12).map(function(p) {
         var title = formatDisplayTitleClient(p.cleanTitle || p.name, p.variantLabel) || p.cleanTitle || p.name;
         return '<button type="button" class="v7-s7-row" onclick="closeSearchModal();openProdModal(\\'' + jsAttr(p.id) + '\\')">' +
           (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(title) + '" loading="lazy" />' : '') +
@@ -6179,6 +6295,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           '<strong class="money" style="color:var(--accent);font-size:13.5px;">' + fmtVND(p.retailPrice) + '</strong>' +
         '</button>';
       }).join('');
+      box.innerHTML = guideHtml + prodHtml;
     }
 
     function openGiftStudio(mode) {
@@ -6422,6 +6539,20 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }, 6200);
 
     // Khởi tạo tức thì 0ms từ dữ liệu bootstrap & đồng bộ ngầm từ CMS API riêng
+    function syncV7LikesBadge() {
+      try {
+        var el = document.getElementById('v7LikesBtn');
+        if (!el) return;
+        var raw = window.localStorage.getItem('bo-moc-ideas-v1');
+        var arr = raw ? JSON.parse(raw) : [];
+        el.classList.toggle('has-pins', Array.isArray(arr) && arr.length > 0);
+      } catch (e) {}
+    }
+    syncV7LikesBadge();
+    if (window.addEventListener) {
+      window.addEventListener('storage', syncV7LikesBadge);
+      window.addEventListener('pageshow', syncV7LikesBadge);
+    }
     reconcileCartFromStorage();
     renderShopeeBanners();
     renderCategoryPills();
@@ -6528,6 +6659,20 @@ async function main() {
         'utf8'
       )
     }
+    if (domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')) {
+      const v7Pages = [
+        ['huong-dan-lam-nen-sen', generateDiyLotusCandlePageHtml(snapshot)],
+        ['thu-vien', generateIdeaLibraryPageHtml(snapshot)],
+        ['hoa-sen', generateLotusShowcasePageHtml(snapshot)],
+        ['goc-thanh-pham', generateCustomerShowcasePageHtml(snapshot)],
+        ['nguyen-lieu', generateMaterialsHubPageHtml(snapshot)],
+      ]
+      for (const [slugDir, pageHtml] of v7Pages) {
+        const outSub = path.join(stageDir, slugDir)
+        fs.mkdirSync(outSub, { recursive: true })
+        fs.writeFileSync(path.join(outSub, 'index.html'), pageHtml, 'utf8')
+      }
+    }
   }
 
   const contactDir = path.join(stageDir, 'lien-he')
@@ -6558,16 +6703,20 @@ async function main() {
   fs.writeFileSync(path.join(stageDir, 'robots.txt'), generateStorefrontRobotsTxt(domain), 'utf8')
   fs.writeFileSync(path.join(stageDir, 'sitemap.xml'), sitemapXml, 'utf8')
 
-  // Sao chép font chữ OFL & ảnh editorial nén nhẹ cho giao diện v7 (cô lập ảnh riêng cho bomocdecor.vn)
+  // Sao chép font chữ OFL, ảnh editorial & 5 clip ngắn nén nhẹ cho giao diện v7 (cô lập riêng cho bomocdecor.vn)
   const v7SrcRoot = path.resolve('public', 'sf-v7')
   const v7FontsSrc = path.join(v7SrcRoot, 'fonts')
   const v7ImgSrc = path.join(v7SrcRoot, 'img')
+  const v7ClipSrc = path.join(v7SrcRoot, 'clip')
   if (domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')) {
     if (fs.existsSync(v7FontsSrc)) {
       fs.cpSync(v7FontsSrc, path.join(stageDir, 'sf-v7', 'fonts'), { recursive: true })
     }
     if (fs.existsSync(v7ImgSrc)) {
       fs.cpSync(v7ImgSrc, path.join(stageDir, 'sf-v7', 'img'), { recursive: true })
+    }
+    if (fs.existsSync(v7ClipSrc)) {
+      fs.cpSync(v7ClipSrc, path.join(stageDir, 'sf-v7', 'clip'), { recursive: true })
     }
   }
 

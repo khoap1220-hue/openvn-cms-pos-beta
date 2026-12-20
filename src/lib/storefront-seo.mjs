@@ -14,7 +14,7 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;')
 }
 
-function escapeHtmlSeo(str) {
+export function escapeHtmlSeo(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -437,6 +437,71 @@ export function generateStorefrontSitemapXml(snapshot) {
       images: [],
     })
 
+    if (domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')) {
+      entries.push(
+        {
+          loc: `https://${domain}/huong-dan-lam-nen-sen/`,
+          changefreq: 'weekly',
+          priority: '0.88',
+          lastmod,
+          images: [
+            {
+              loc: `https://${domain}/sf-v7/img/hoa-sen-hai-mau.jpg`,
+              title: 'Hướng dẫn tự làm nến hoa sen 4 bước tại nhà — Bơ Mộc Decor',
+            },
+          ],
+        },
+        {
+          loc: `https://${domain}/thu-vien/`,
+          changefreq: 'weekly',
+          priority: '0.86',
+          lastmod,
+          images: [
+            {
+              loc: `https://${domain}/sf-v7/img/hero-sen-khay.jpg`,
+              title: 'Thư viện ý tưởng phối quà & nến thủ công Bơ Mộc Decor',
+            },
+          ],
+        },
+        {
+          loc: `https://${domain}/hoa-sen/`,
+          changefreq: 'weekly',
+          priority: '0.85',
+          lastmod,
+          images: [
+            {
+              loc: `https://${domain}/sf-v7/img/hoa-sen-hai-mau.jpg`,
+              title: 'Bộ sưu tập Nến bơ, Nến sáp và Hoa sen trang trí Bơ Mộc Decor',
+            },
+          ],
+        },
+        {
+          loc: `https://${domain}/nguyen-lieu/`,
+          changefreq: 'weekly',
+          priority: '0.84',
+          lastmod,
+          images: [
+            {
+              loc: `https://${domain}/sf-v7/img/hero-duc-sen.jpg`,
+              title: 'Nguyên liệu & dụng cụ tự làm nến hoa sen và đúc thạch cao',
+            },
+          ],
+        },
+        {
+          loc: `https://${domain}/goc-thanh-pham/`,
+          changefreq: 'weekly',
+          priority: '0.8',
+          lastmod,
+          images: [
+            {
+              loc: `https://${domain}/sf-v7/img/hero-doi-hu.jpg`,
+              title: 'Góc thành phẩm phối quà thủ công Bơ Mộc Decor',
+            },
+          ],
+        }
+      )
+    }
+
     const hubs = resolveSeoCategoryHubs(snapshot)
     for (const hub of hubs) {
       entries.push({
@@ -637,6 +702,17 @@ export function generateLlmsTxt(snapshot, fullMode = false) {
     }
   }
 
+  const isBomocDomain = domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')
+  if (isBomocDomain) {
+    lines.push('')
+    lines.push('## Hướng dẫn Thủ công, Thư viện Ý tưởng & Nguyên liệu Tự làm')
+    lines.push(`- [Hướng dẫn Tự làm Nến Hoa Sen 4 bước](${baseUrl}/huong-dan-lam-nen-sen/): Video minh họa 4 bước, danh sách 5 món nguyên liệu trọn bộ / từng món và mẹo đúc nến an toàn.`)
+    lines.push(`- [Thư viện Ý tưởng & Clip phối quà](${baseUrl}/thu-vien/): Tuyển tập clip & ảnh phối bộ quà thủ công, tính chi phí 1–500 phần có chiết khấu sỉ tự động.`)
+    lines.push(`- [Mẫu Hoa Sen Hai Màu (Nến bơ · Nến sáp · Trang trí)](${baseUrl}/hoa-sen/): Chọn thành phẩm vàng trắng / hồng trắng hoặc chọn 6 nhóm nguyên liệu tự làm tại nhà.`)
+    lines.push(`- [Nguyên liệu & Dụng cụ Đúc Nến Thủ công](${baseUrl}/nguyen-lieu/): 7 nhóm vật liệu sáp, bấc, khuôn silicone, màu hương, chén hũ và hộp quà tặng.`)
+    lines.push(`- [Góc Thành Phẩm & Phối Quà Khách Hàng](${baseUrl}/goc-thanh-pham/): Bộ sưu tập mẫu phối thực tế và công cụ thử khung trưng bày cục bộ.`)
+  }
+
   lines.push('')
   lines.push('## Tài nguyên Dữ liệu Mở cho Công cụ Tìm kiếm & AI')
   lines.push(`- Bản tóm tắt AI: ${baseUrl}/llms.txt`)
@@ -647,11 +723,12 @@ export function generateLlmsTxt(snapshot, fullMode = false) {
   return lines.join('\n') + '\n'
 }
 
-function buildSharedSubpageLayoutHtml({
+export function buildSharedSubpageLayoutHtml({
   brandName,
   workshopName,
   shopLogoUrl,
   domain,
+  cmsInstanceId = 'default',
   pageTitle,
   metaDescription,
   canonicalUrl,
@@ -668,6 +745,10 @@ function buildSharedSubpageLayoutHtml({
   shopeeUrl = '',
   facebookUrl = '',
   tiktokUrl = '',
+  extraHeadCss = '',
+  extraBodyScript = '',
+  wideContainer = false,
+  pageId = '',
 }) {
   const safeCounterId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     String(counterDevId || '').trim()
@@ -684,6 +765,10 @@ function buildSharedSubpageLayoutHtml({
   const cleanBackend = String(
     cmsBackendOrigin || 'https://openvn-cms-pos-backend.onrender.com'
   ).replace(/\/+$/, '')
+  const safeCid =
+    String(cmsInstanceId || 'default')
+      .replace(/[^A-Za-z0-9_-]/g, '_')
+      .slice(0, 64) || 'default'
 
   const bcHtml =
     breadcrumbs.length > 0
@@ -708,6 +793,84 @@ function buildSharedSubpageLayoutHtml({
   const v7BrandMarkSvg = isBomocV7
     ? `<svg class="v7-mark" xmlns="http://www.w3.org/2000/svg" viewBox="10 15 333 321" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M176.67 36.65 C174.94 47.78 183.59 68.01 195.56 81.02 C205.07 91.19 211.17 104.52 211.17 119.54 C211.17 142.16 198.37 158.40 176.56 170.04 C153.44 160.50 138.35 143.94 138.35 118.76 C138.35 87.21 162.33 48.28 176.67 36.65Z M176.5 75.7 C163.9 89.3 154.2 108.9 154.2 125.2 C154.2 140.5 162.5 151.5 176 157 C189.1 150 197.3 139.1 197.3 124.5 C197.3 106.4 186.8 88.5 176.5 75.7Z M28.03 207.74 C29.96 200.63 47.54 195.54 74.46 195.54 C108.47 195.54 152.22 201.81 188.79 207.9 C239.42 216.23 295.09 215.78 325.08 195.57 C310.89 265.89 255.01 314.03 181.21 314.03 C117.72 314.03 52.30 278.47 28.03 207.74Z M41.54 211.95 C48.64 207.39 60.37 206.02 75.35 206.02 C104.77 206.02 156.06 213.31 187.48 219.21 C225.05 225.67 282.46 226.45 305.67 215.72 C291.68 270.09 239.76 302.62 178.66 302.62 C155.29 302.62 116.76 292.08 92.17 275.34 C69.31 259.37 55.60 240.96 41.54 211.95Z"/></svg>`
     : ''
+  const v7SprigSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 20Q6 14 15 9M6 16C3 7 14 6 21 3c-1 11-6 18-15 13ZM7 14l.4-4M10 12l5 .5"/></svg>`
+  const v7ArrSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>`
+
+  const navHtml = isBomocV7
+    ? `<nav class="nav" id="subNav" aria-label="Điều hướng chính">
+        <a href="/" class="${activeNav === 'HOME' || activeNav === 'CATEGORY' || activeNav === 'PRODUCT' || activeNav === 'LOTUS' ? 'active' : ''}">Sản phẩm</a>
+        <a href="/nguyen-lieu/" class="${activeNav === 'MATERIALS' ? 'active' : ''}">Nguyên liệu</a>
+        <a href="/huong-dan-lam-nen-sen/" class="${activeNav === 'GUIDE' ? 'active' : ''}">Hướng dẫn</a>
+        <a href="/thu-vien/" class="${activeNav === 'LIBRARY' || activeNav === 'SHOWCASE' ? 'active' : ''}">Thư viện</a>
+        <a href="/?tab=GIFT_STUDIO&amp;gs=PAIR" class="${activeNav === 'GIFT' ? 'active' : ''}">Góc phối quà</a>
+        ${wsAllowed ? `<a href="/bang-gia-si/" class="${activeNav === 'WHOLESALE' ? 'active' : ''}">Giá sỉ</a>` : ''}
+        <a href="/lien-he/" class="${activeNav === 'CONTACT' ? 'active' : ''}">Liên hệ</a>
+        <a href="/?tab=TRACKING" class="nav-mob-only">Tra cứu đơn hàng</a>
+        <a href="/thu-vien/#da-luu" class="nav-mob-only">Ý tưởng đã lưu</a>
+      </nav>
+      <div class="sub-tools">
+        <a class="sub-icon sub-find" href="/?openSearch=1" aria-label="Tìm kiếm" title="Tìm kiếm">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.5 16.5 5 5"/></svg>
+        </a>
+        <a class="sub-icon sub-likes" id="subLikesLink" href="/thu-vien/#da-luu" aria-label="Ý tưởng đã lưu" title="Ý tưởng đã lưu">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.8A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 10 3.2C22 14 14 19 12 21Z"/></svg>
+        </a>
+        <a class="sub-icon sub-bag" href="/?openCart=1" aria-label="Mở sổ dự tính / giỏ hàng" title="Giỏ hàng &amp; Sổ dự tính">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M4 19a2 2 0 0 1 2-2h14M9 3v9l2.5-2 2.5 2V3"/></svg>
+          <b class="sub-badge" id="subCartCount">0</b>
+        </a>
+      </div>`
+    : `<nav class="nav" id="subNav" aria-label="Điều hướng chính">
+        <a href="/" class="${activeNav === 'HOME' || activeNav === 'CATEGORY' || activeNav === 'PRODUCT' ? 'active' : ''}">Sản phẩm</a>
+        <a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Góc phối quà</a>
+        ${wsAllowed ? `<a href="/bang-gia-si/" class="${activeNav === 'WHOLESALE' ? 'active' : ''}">Giá sỉ</a>` : ''}
+        <a href="/lien-he/" class="${activeNav === 'CONTACT' ? 'active' : ''}">Liên hệ</a>
+        <a class="cta" href="/?tab=TRACKING">Tra cứu đơn</a>
+      </nav>`
+
+  const footerColsHtml = isBomocV7
+    ? `<div class="ft-col">
+        <div class="ft-brand-row">${v7BrandMarkSvg}<span class="v7-brand-txt" style="color:#fff9eb;"><span>${escapeHtmlSeo(brandName.replace(/\s*decor\s*$/i, '').trim() || 'Bơ Mộc')}</span><small style="color:#d6dfcf;">DECOR</small></span></div>
+        <p>${escapeHtmlSeo(workshopName || 'Xưởng thủ công Bơ Mộc')}</p>
+        <p>Hũ, khay và nến thủ công từ xưởng tại TP. Hồ Chí Minh.</p>
+      </div>
+      <div class="ft-col">
+        <h3>Chọn quà</h3>
+        <p><a href="/">Tất cả sản phẩm</a></p>
+        <p><a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Thử phối màu</a></p>
+        <p><a href="/?tab=GIFT_STUDIO&amp;gs=BUDGET">Quà theo ngân sách</a></p>
+        ${wsAllowed ? `<p><a href="/bang-gia-si/">Bảng giá sỉ</a></p>` : ''}
+      </div>
+      <div class="ft-col">
+        <h3>Cùng làm tại nhà</h3>
+        <p><a href="/huong-dan-lam-nen-sen/">Làm nến hoa sen</a></p>
+        <p><a href="/nguyen-lieu/">Nguyên liệu &amp; dụng cụ</a></p>
+        <p><a href="/thu-vien/">Thư viện ý tưởng</a></p>
+        <p><a href="/goc-thanh-pham/">Góc thành phẩm</a></p>
+        <p><a href="/hoa-sen/">Mẫu hoa sen</a></p>
+      </div>
+      <div class="ft-col">
+        <h3>Liên hệ xưởng</h3>
+        <p><a href="/lien-he/">Câu chuyện &amp; Liên hệ xưởng</a></p>
+        <p><a href="/?tab=CONTACT">Hỏi xưởng &amp; Gia công OEM</a></p>
+        <p><a href="/?tab=TRACKING">Tra cứu đơn hàng</a></p>
+      </div>`
+    : `<div class="ft-col">
+        <div class="ft-brand-row"><h3 style="margin:0;">${escapeHtmlSeo(brandName)}</h3></div>
+        <p>${escapeHtmlSeo(workshopName || 'Chính hãng')}</p>
+      </div>
+      <div class="ft-col">
+        <h3>Chọn quà</h3>
+        <p><a href="/">Tất cả sản phẩm</a></p>
+        <p><a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Thử phối màu</a></p>
+        <p><a href="/?tab=GIFT_STUDIO&amp;gs=BUDGET">Quà theo ngân sách</a></p>
+        ${wsAllowed ? `<p><a href="/bang-gia-si/">Bảng giá sỉ</a></p>` : ''}
+      </div>
+      <div class="ft-col">
+        <h3>Liên hệ xưởng</h3>
+        <p><a href="/lien-he/">Liên hệ xưởng &amp; CSKH</a></p>
+        <p><a href="/?tab=TRACKING">Tra cứu trạng thái đơn hàng</a></p>
+      </div>`
 
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -737,35 +900,56 @@ function buildSharedSubpageLayoutHtml({
   <script type="application/ld+json">${ldJson}</script>
   ${counterTag}
   <style>${v7FontCss}
-    :root { --bg:#fdfbf6; --mist:#f4f2e9; --card:#ffffff; --text:#24372d; --muted:#556157; --line:#e1dfd2; --brand:#233f32; --brand-dark:#192e24; --brand-soft:#eef2ec; --accent:#8c4f1e; --ok:#233f32; --ok-soft:#eef2ec; --lora:"Lora",Georgia,serif; --radius:16px; }
+    :root { --bg:#fdfbf6; --mist:#f4f2e9; --card:#ffffff; --text:#24372d; --muted:#556157; --line:#e1dfd2; --brand:#233f32; --brand-dark:#192e24; --brand-soft:#eef2ec; --accent:#8c4f1e; --brown:#8a4a2f; --ok:#233f32; --ok-soft:#eef2ec; --lora:"Lora",Georgia,serif; --radius:16px; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    body { font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+    main { flex:1; }
     a { color:inherit; text-decoration:none; }
-    .container { max-width:1120px; margin:0 auto; padding:0 16px; }
+    button, input, select, textarea { font:inherit; color:inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline:2.5px solid #ad7447; outline-offset:2px; }
+    .container { max-width:${wideContainer ? '1380px' : '1160px'}; margin:0 auto; padding:0 clamp(14px,3.6vw,28px); }
+    .hdr-wrap { max-width:1420px; margin:0 auto; padding:0 clamp(14px,4vw,48px); }
     .v7-skip { position:fixed; top:-80px; left:12px; z-index:99; background:var(--brand); color:#fff; padding:9px 15px; border-radius:999px; font-size:13px; font-weight:600; transition:top .15s; }
     .v7-skip:focus { top:12px; }
-    .v7-top { background:var(--brand); color:#fff8e6; text-align:center; font-size:12px; font-weight:500; padding:7px 12px; letter-spacing:.015em; }
-    .hdr { position:sticky; top:0; z-index:20; background:rgba(253,251,246,0.97); backdrop-filter:blur(10px); border-bottom:1px solid rgba(35,63,50,0.1); }
-    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:10px 18px; min-height:72px; flex-wrap:wrap; padding:8px 0; }
-    .brand { display:flex; align-items:center; gap:9px; font-family:var(--lora); font-weight:500; font-size:22px; color:var(--brand); }
-    .v7-mark { width:38px; height:38px; color:var(--brand); flex-shrink:0; }
-    .v7-brand-txt { display:flex; flex-direction:column; align-items:center; line-height:1; font-family:var(--lora); font-weight:500; font-size:24px; letter-spacing:-.03em; color:var(--brand); }
+    .v7-top { background:var(--brand); color:#fff8e6; text-align:center; font-size:12.5px; font-weight:400; padding:7px 12px; letter-spacing:.015em; }
+    .v7-top a { display:inline-flex; align-items:center; justify-content:center; gap:9px; color:#fff8e6; }
+    .v7-top svg { color:#ead8b4; flex-shrink:0; }
+    .hdr { position:sticky; top:0; z-index:30; background:rgba(253,251,246,0.97); backdrop-filter:blur(10px); border-bottom:1px solid rgba(35,63,50,0.1); }
+    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:clamp(66px,5.4vw,82px); position:relative; }
+    .sub-menu-btn { display:none; width:38px; height:42px; border:none; background:transparent; color:var(--brand); cursor:pointer; align-items:center; justify-content:flex-start; padding:0; }
+    .brand { display:flex; align-items:center; gap:9px; font-family:var(--lora); font-weight:500; font-size:22px; color:var(--brand); flex:none; }
+    .v7-mark { width:clamp(36px,2.8vw,44px); height:auto; color:var(--brand); flex-shrink:0; }
+    .v7-brand-txt { display:flex; flex-direction:column; align-items:center; line-height:1; font-family:var(--lora); font-weight:500; font-size:clamp(21px,1.75vw,27px); letter-spacing:-.03em; color:var(--brand); }
     .v7-brand-txt small { font-family:"Be Vietnam Pro",sans-serif; font-size:8.5px; font-weight:500; letter-spacing:.42em; padding-left:.42em; margin-top:4px; }
     .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
     .brand-sub { display:block; font-family:"Be Vietnam Pro",sans-serif; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.02em; }
-    .nav { display:flex; align-items:center; gap:22px; flex-wrap:wrap; font-size:14.5px; font-weight:500; }
-    .nav a { padding:8px 0; color:#273930; position:relative; white-space:nowrap; transition:color .15s; }
-    .nav a::after { content:""; position:absolute; left:0; right:0; bottom:2px; height:1.5px; background:var(--brand); transform:scaleX(0); transition:transform .2s; }
+    .nav { display:flex; align-items:center; justify-content:center; gap:clamp(14px,1.8vw,28px); font-size:clamp(13px,0.94vw,15.5px); font-weight:500; flex:1; }
+    .nav a { padding:10px 0; color:#273930; position:relative; white-space:nowrap; transition:color .15s; }
+    .nav a::after { content:""; position:absolute; left:0; right:0; bottom:3px; height:1.5px; background:var(--brand); transform:scaleX(0); transition:transform .2s; }
     .nav a:hover { color:var(--accent); }
     .nav a.active { color:var(--brand); font-weight:600; }
     .nav a.active::after, .nav a:hover::after { transform:scaleX(1); }
     .nav a.cta { background:var(--brand); color:#fff; padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:600; }
     .nav a.cta::after { display:none; }
     .nav a.cta:hover { background:var(--brand-dark); color:#fff; }
-    @media (max-width:640px) {
-      .hdr-in { padding:8px 0 10px; gap:8px; }
-      .nav { width:100%; gap:14px; font-size:13px; }
-      .nav a.cta { padding:6px 13px; font-size:12.5px; margin-left:auto; }
+    .nav-mob-only { display:none; }
+    .sub-tools { display:flex; align-items:center; gap:clamp(6px,0.9vw,14px); flex:none; }
+    .sub-icon { position:relative; width:36px; height:40px; display:inline-flex; align-items:center; justify-content:center; color:var(--brand); transition:color .15s; }
+    .sub-icon:hover { color:var(--accent); }
+    .sub-likes.has-pins svg { fill:#993f2c; stroke:#993f2c; }
+    .sub-badge { position:absolute; top:2px; right:-2px; min-width:17px; height:17px; padding:0 4px; border-radius:999px; background:var(--brand); color:#fffefa; font-size:10px; font-weight:600; display:grid; place-items:center; font-variant-numeric:tabular-nums; }
+    @media (max-width:960px) {
+      .sub-menu-btn { display:inline-flex; order:0; }
+      .brand { position:absolute; left:50%; transform:translateX(-50%); }
+      .nav { display:none; position:absolute; left:0; right:0; top:100%; background:var(--bg); flex-direction:column; align-items:stretch; gap:0; padding:10px 20px 18px; border-bottom:1px solid var(--line); box-shadow:0 14px 28px rgba(30,36,20,0.12); z-index:40; }
+      .nav.open { display:flex; }
+      .nav a { padding:12px 0; border-bottom:1px solid #ece9dd; font-size:15px; }
+      .nav a::after { display:none; }
+      .nav a.active { color:var(--accent); }
+      .nav-mob-only { display:block; }
+      .sub-likes { display:none; }
+      .sub-find { position:absolute; left:46px; top:50%; transform:translateY(-50%); }
+      .sub-tools { margin-left:auto; }
     }
     .bc { padding:14px 0 8px; font-size:12.5px; color:var(--muted); }
     .bc ol { list-style:none; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
@@ -778,12 +962,12 @@ function buildSharedSubpageLayoutHtml({
     .info-card small { display:block; font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:3px; }
     .info-card strong, .info-card a { font-size:14px; font-weight:700; color:var(--text); word-break:break-word; }
     .info-card a { color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
-    .ft-grid { display:grid; grid-template-columns:1.45fr 1fr 1fr; gap:24px; }
-    @media (max-width:720px) { .ft-grid { grid-template-columns:1fr 1fr; } .ft-grid > .ft-col:first-child { grid-column:1/-1; } }
-    .ft-col h3 { font-family:var(--lora); font-size:14.5px; font-weight:600; color:#fffaf1; margin-bottom:8px; }
+    .ft-grid { display:grid; grid-template-columns:${isBomocV7 ? '1.45fr 1fr 1fr 1fr' : '1.45fr 1fr 1fr'}; gap:26px 3vw; }
+    @media (max-width:860px) { .ft-grid { grid-template-columns:1fr 1fr; } .ft-grid > .ft-col:first-child { grid-column:1/-1; } }
+    .ft-col h3 { font-family:var(--lora); font-size:15px; font-weight:600; color:#fffaf1; margin-bottom:9px; }
     .ft-col p { margin-bottom:6px; }
     .ft-col a { color:#d6dfcf; }
-    .ft-col a:hover { color:#fff9eb; text-decoration:underline; }
+    .ft-col a:hover { color:#fff9eb; text-decoration:underline; text-underline-offset:3px; }
     .ft-brand-row { display:flex; align-items:center; gap:8px; color:#fff9eb; margin-bottom:8px; }
     .ft-brand-row .v7-mark { color:#fff9eb; width:34px; height:34px; }
     .ft-end { grid-column:1/-1; border-top:1px solid rgba(255,255,255,0.16); padding-top:18px; margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; font-size:13px; color:#d6dfcf; }
@@ -798,16 +982,18 @@ function buildSharedSubpageLayoutHtml({
     .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:12px; font-weight:650; }
     .pill { padding:4px 10px; border-radius:999px; background:var(--brand-soft); color:var(--brand); border:1px solid #c6d3c4; }
     .pill.ok { background:#f8efe6; color:var(--accent); border-color:#e5cbb0; }
-    h1 { font-family:var(--lora); font-size:clamp(22px,3.1vw,30px); line-height:1.26; margin-bottom:10px; color:var(--brand); font-weight:600; }
-    h2 { font-family:var(--lora); font-size:19px; margin:22px 0 10px; color:var(--brand); font-weight:600; }
+    h1 { font-family:var(--lora); font-size:clamp(24px,3.1vw,34px); line-height:1.22; margin-bottom:10px; color:var(--brand); font-weight:500; letter-spacing:-0.025em; }
+    h2 { font-family:var(--lora); font-size:clamp(19px,2vw,26px); margin:22px 0 10px; color:var(--brand); font-weight:500; letter-spacing:-0.02em; }
+    .over-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); margin-bottom:8px; }
+    .over-eyebrow::before { content:""; width:28px; height:1px; background:currentColor; }
     .price-box { background:var(--mist); border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; }
     .price-now { font-size:26px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
     .ws-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; background:#fff; border-radius:10px; overflow:hidden; }
     .ws-table th, .ws-table td { padding:9px 11px; border-bottom:1px solid var(--line); text-align:left; }
     .ws-table th { background:var(--brand-soft); font-weight:700; color:var(--brand); }
     .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border-radius:999px; font-weight:650; font-size:14px; border:1px solid transparent; cursor:pointer; }
-    .btn-pri { background:var(--brand); color:#fff; flex:1; min-width:200px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; font-weight:600; font-size:14px; border:1px solid transparent; cursor:pointer; transition:background .18s, color .18s, border-color .18s; }
+    .btn-pri { background:var(--brand); color:#fff; flex:1; min-width:190px; }
     .btn-pri:hover { background:var(--brand-dark); }
     .btn-out { background:#fff; color:var(--brand); border-color:#c6d3c4; }
     .btn-out:hover { background:var(--brand-soft); }
@@ -822,18 +1008,26 @@ function buildSharedSubpageLayoutHtml({
     .p-card img { width:100%; aspect-ratio:1/1; object-fit:cover; background:var(--mist); }
     .p-card-b { padding:12px; display:flex; flex-direction:column; gap:6px; flex:1; }
     .p-card-t { font-size:14px; font-weight:700; color:var(--text); line-height:1.38; }
-    .p-card-p { font-size:15px; font-weight:800; color:var(--accent); margin-top:auto; }
+    .p-card-p { font-size:15px; font-weight:800; color:var(--accent); margin-top:auto; font-variant-numeric:tabular-nums; }
     details.faq { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; }
     details.faq summary { font-weight:700; cursor:pointer; color:var(--text); font-size:14.5px; }
     details.faq p { margin-top:8px; color:var(--muted); font-size:13.8px; }
-    footer { border-top:none; padding:34px 0 36px; margin-top:40px; color:#d6dfcf; font-size:13px; background:#1e382d; }
+    footer { border-top:none; padding:38px 0 34px; margin-top:44px; color:#d6dfcf; font-size:13.5px; background:#1e382d; }
+    ${extraHeadCss}
   </style>
 </head>
-<body id="top">
+<body id="top"${pageId ? ` data-page="${escapeHtmlSeo(pageId)}"` : ''}>
   <a href="#mainBody" class="v7-skip">Đến nội dung chính</a>
-  ${wsAllowed ? `<div class="v7-top">Giá sỉ tận xưởng · Gộp nhiều mẫu và màu tự do</div>` : ''}
+  ${
+    wsAllowed
+      ? `<div class="v7-top"><a href="/bang-gia-si/">${isBomocV7 ? v7SprigSvg : ''}<span>Giá sỉ từ 10 sản phẩm · Gộp nhiều mẫu và màu</span>${isBomocV7 ? v7ArrSvg : ''}</a></div>`
+      : ''
+  }
   <header class="hdr">
-    <div class="container hdr-in">
+    <div class="hdr-wrap hdr-in">
+      <button type="button" class="sub-menu-btn" id="subMenuBtn" aria-label="Mở menu" aria-controls="subNav" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
       <a class="brand" href="/">
         ${
           isBomocV7
@@ -841,13 +1035,7 @@ function buildSharedSubpageLayoutHtml({
             : `${shopLogoUrl ? `<img src="${escapeHtmlSeo(shopLogoUrl)}" alt="${escapeHtmlSeo(brandName)}" width="38" height="38" referrerpolicy="no-referrer" />` : ''}<span>${escapeHtmlSeo(brandName)}<span class="brand-sub">${escapeHtmlSeo(workshopName || 'Cửa hàng trực tuyến chính thức')}</span></span>`
         }
       </a>
-      <nav class="nav" aria-label="Điều hướng chính">
-        <a href="/" class="${activeNav === 'HOME' || activeNav === 'CATEGORY' || activeNav === 'PRODUCT' ? 'active' : ''}">Sản phẩm</a>
-        <a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Góc phối quà</a>
-        ${wsAllowed ? `<a href="/bang-gia-si/" class="${activeNav === 'WHOLESALE' ? 'active' : ''}">Giá sỉ</a>` : ''}
-        <a href="/lien-he/" class="${activeNav === 'CONTACT' ? 'active' : ''}">Liên hệ</a>
-        <a class="cta" href="/?tab=TRACKING">Tra cứu đơn</a>
-      </nav>
+      ${navHtml}
     </div>
   </header>
   <main class="container" id="mainBody">
@@ -855,28 +1043,8 @@ function buildSharedSubpageLayoutHtml({
     ${bodyContentHtml}
   </main>
   <footer>
-    <div class="container ft-grid">
-      <div class="ft-col">
-        <div class="ft-brand-row">${
-          isBomocV7
-            ? `${v7BrandMarkSvg}<span class="v7-brand-txt" style="color:#fff9eb;"><span>${escapeHtmlSeo(brandName.replace(/\s*decor\s*$/i, '').trim() || 'Bơ Mộc')}</span><small style="color:#d6dfcf;">DECOR</small></span>`
-            : `<h3 style="margin:0;">${escapeHtmlSeo(brandName)}</h3>`
-        }</div>
-        <p>${escapeHtmlSeo(workshopName || 'Chính hãng')}</p>
-        <p>Hũ, khay và nến thủ công từ xưởng tại TP. Hồ Chí Minh.</p>
-      </div>
-      <div class="ft-col">
-        <h3>Chọn quà</h3>
-        <p><a href="/">Tất cả sản phẩm</a></p>
-        <p><a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Thử phối màu</a></p>
-        <p><a href="/?tab=GIFT_STUDIO&amp;gs=BUDGET">Quà theo ngân sách</a></p>
-        ${wsAllowed ? `<p><a href="/bang-gia-si/">Bảng giá sỉ</a></p>` : ''}
-      </div>
-      <div class="ft-col">
-        <h3>Liên hệ xưởng</h3>
-        <p><a href="/lien-he/">Liên hệ xưởng &amp; CSKH</a></p>
-        <p><a href="/?tab=TRACKING">Tra cứu trạng thái đơn hàng</a></p>
-      </div>
+    <div class="hdr-wrap ft-grid">
+      ${footerColsHtml}
       <div class="ft-end">
         <a class="ft-end-brand" href="https://${escapeHtmlSeo(domain)}/">${escapeHtmlSeo(brandName)}</a>
         ${shopeeUrl ? `<a href="${escapeHtmlSeo(shopeeUrl)}" target="_blank" rel="noopener">Shopee&nbsp;↗</a>` : ''}
@@ -886,6 +1054,52 @@ function buildSharedSubpageLayoutHtml({
       </div>
     </div>
   </footer>
+  <script>
+    (function(){
+      var btn = document.getElementById('subMenuBtn');
+      var nav = document.getElementById('subNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function() {
+          var open = nav.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && nav.classList.contains('open')) {
+            nav.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('click', function(e) {
+          if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+            nav.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      function syncSubBadges() {
+        try {
+          var bag = document.getElementById('subCartCount');
+          if (bag) {
+            var raw = localStorage.getItem('openvn_sf_cart_v1_${safeCid}');
+            var arr = raw ? JSON.parse(raw) : [];
+            var tot = Array.isArray(arr) ? arr.reduce(function(s, x) { return s + (Number(x && x.quantity) || 0); }, 0) : 0;
+            bag.textContent = String(tot);
+          }
+          var likes = document.getElementById('subLikesLink');
+          if (likes) {
+            var rawPins = localStorage.getItem('bo-moc-ideas-v1');
+            var pins = rawPins ? JSON.parse(rawPins) : [];
+            likes.classList.toggle('has-pins', Array.isArray(pins) && pins.length > 0);
+          }
+        } catch (e) {}
+      }
+      window.__syncSubBadges = syncSubBadges;
+      syncSubBadges();
+      window.addEventListener('storage', syncSubBadges);
+      window.addEventListener('pageshow', syncSubBadges);
+    })();
+  </script>
+  ${extraBodyScript}
   ${
     safeCounterId
       ? `<script>
@@ -1156,6 +1370,7 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
     workshopName,
     shopLogoUrl: cfg.banners?.shopLogoUrl || '',
     domain,
+    cmsInstanceId: snapshot?.cmsInstanceId || 'default',
     pageTitle: `${fullName} | ${brandName}`,
     metaDescription: metaDesc,
     canonicalUrl,
@@ -1251,6 +1466,7 @@ export function generateCollectionSeoPageHtml(snapshot, hub) {
     workshopName,
     shopLogoUrl: cfg.banners?.shopLogoUrl || '',
     domain,
+    cmsInstanceId: snapshot?.cmsInstanceId || 'default',
     pageTitle: `${hub.title} | ${brandName}`,
     metaDescription: hub.description.slice(0, 165),
     canonicalUrl,
@@ -1373,6 +1589,7 @@ export function generateWholesaleSeoPageHtml(snapshot) {
     workshopName,
     shopLogoUrl: cfg.banners?.shopLogoUrl || '',
     domain,
+    cmsInstanceId: snapshot?.cmsInstanceId || 'default',
     pageTitle,
     metaDescription: metaDesc.slice(0, 165),
     canonicalUrl,
@@ -1488,6 +1705,7 @@ export function generateContactSeoPageHtml(snapshot) {
     workshopName,
     shopLogoUrl: cfg.banners?.shopLogoUrl || '',
     domain,
+    cmsInstanceId: snapshot?.cmsInstanceId || 'default',
     pageTitle: `Liên hệ & Xưởng Chế Tác Chính Hãng | ${brandName}`,
     metaDescription: `Kết nối trực tiếp với ${brandName}${cfg.contact?.address ? ` (${cfg.contact.address})` : ''}: tư vấn sản phẩm lẻ, đặt gia công quà tặng sỉ OEM và tra cứu đơn hàng 24/7.`.slice(
       0,

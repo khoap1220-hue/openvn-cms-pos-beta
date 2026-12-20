@@ -28,7 +28,12 @@ import {
   buildProductSeoSlug,
   generateCollectionSeoPageHtml,
   generateContactSeoPageHtml,
+  generateCustomerShowcasePageHtml,
+  generateDiyLotusCandlePageHtml,
+  generateIdeaLibraryPageHtml,
   generateLlmsTxt,
+  generateLotusShowcasePageHtml,
+  generateMaterialsHubPageHtml,
   generateProductSeoPageHtml,
   generateStandaloneStorefrontHtml,
   generateStorefrontRobotsTxt,
@@ -2276,6 +2281,35 @@ async function main() {
       },
       false
     )
+    const teaCmsSitemapXml = generateStorefrontSitemapXml({
+      storefrontClosed: false,
+      config: { customDomain: 'annhientra.vn', wholesaleEnabled: false },
+      products: [{ sku: 'TEA-01', name: 'Ấm Tử Sa' }],
+    })
+    const v7SubpagesMap: Record<string, string> = {
+      'huong-dan-lam-nen-sen': generateDiyLotusCandlePageHtml(livePubData),
+      'thu-vien': generateIdeaLibraryPageHtml(livePubData),
+      'hoa-sen': generateLotusShowcasePageHtml(livePubData),
+      'goc-thanh-pham': generateCustomerShowcasePageHtml(livePubData),
+      'nguyen-lieu': generateMaterialsHubPageHtml(livePubData),
+    }
+    let allV7PagesValid = true
+    for (const [slug, htmlStr] of Object.entries(v7SubpagesMap)) {
+      const h1Count = (htmlStr.match(/<h1[\s>]/g) || []).length
+      if (
+        h1Count !== 1 ||
+        !htmlStr.includes(`<link rel="canonical" href="https://bomocdecor.vn/${slug}/" />`) ||
+        htmlStr.includes('costPrice') ||
+        !htmlStr.includes('class="ft-end"') ||
+        !htmlStr.includes('id="subMenuBtn"')
+      ) {
+        allV7PagesValid = false
+      }
+      const scriptBlocks = Array.from(htmlStr.matchAll(/<script>([\s\S]*?)<\/script>/g))
+      for (const m of scriptBlocks) {
+        new vm.Script(m[1])
+      }
+    }
 
     assert(
       all18SlugsInSsrHome &&
@@ -2335,6 +2369,19 @@ async function main() {
         ) &&
         !llmsFullText.includes('costPrice') &&
         teaCmsLlmsText.includes('An Nhiên Trà Cụ') &&
+        liveStandaloneHtml.includes('id="home-library"') &&
+        liveStandaloneHtml.includes('id="v7LikesBtn"') &&
+        liveStandaloneHtml.includes('/huong-dan-lam-nen-sen/') &&
+        liveStandaloneHtml.includes('/thu-vien/') &&
+        liveStandaloneHtml.includes('/nguyen-lieu/') &&
+        allV7PagesValid &&
+        sitemapLiveXml.includes('https://bomocdecor.vn/huong-dan-lam-nen-sen/') &&
+        sitemapLiveXml.includes('https://bomocdecor.vn/thu-vien/') &&
+        sitemapLiveXml.includes('https://bomocdecor.vn/hoa-sen/') &&
+        sitemapLiveXml.includes('https://bomocdecor.vn/goc-thanh-pham/') &&
+        sitemapLiveXml.includes('https://bomocdecor.vn/nguyen-lieu/') &&
+        !teaCmsSitemapXml.includes('/huong-dan-lam-nen-sen/') &&
+        !teaCmsSitemapXml.includes('/thu-vien/') &&
         !teaCmsLlmsText.toLowerCase().includes('bơ mộc') &&
         !teaCmsLlmsText.toLowerCase().includes('nến bơ'),
       'S10-SEO-STATIC-PAGES-MERCHANT-SCHEMA-IMAGE-SITEMAP-AND-AI-LLMS-TXT',
