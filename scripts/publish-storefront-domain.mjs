@@ -1507,7 +1507,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         </div>
       </div>
       <div class="v7-scene v7-s3 hidden" data-v7-slide="2">
-        <img class="v7-photo side" src="/sf-v7/img/hero-duc-sen.jpg" alt="Quy trình chế tác và đúc nến hoa sen thủ công" loading="lazy" />
+        <div class="v7-photo pour" role="img" aria-label="Rót sáp bơ tự nhiên vào khuôn hoa sen thủ công"></div>
         <div class="v7-copy">
           <div class="v7-eyebrow">${v7SprigSvg}<span>Chiết khấu xưởng &amp; OEM</span></div>
           <h2>Giá sỉ tận xưởng,<br /><em>gộp mẫu tự do</em></h2>
@@ -1534,7 +1534,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       <button type="button" onclick="quickFilterKeyword('khay|đế|chân nến')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 37c2-5 22-22 33-24s24 4 21 13-22 24-31 26S2 49 5 37ZM5 37q-3 15 14 19 13 4 29-11 12-10 11-20M10 38c3-6 25-25 35-21s12 6 7 12S29 49 21 48 7 43 10 38Z"/><path stroke="#8c4f1e" d="M21 35l14-11M30 34l9-7"/></svg><span>Khay &amp; đế</span></button>
       <button type="button" onclick="quickFilterKeyword('nến')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 27c0-7 40-7 40 0s-40 7-40 0Zm0 0v23c0 9 40 9 40 0V27M32 26v-7M32 20c-11-3-3-8-1-16 1 4 12 13 1 16ZM19 37v10"/><path stroke="#8c4f1e" d="M34 49q-8-6-2-12 6 6 2 12Zm0 0q-7 1-10-7l5 1m5 6q7 1 10-7l-6 1"/></svg><span>Nến thủ công</span></button>
       <button type="button" onclick="openGiftStudio('PAIR')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30h44v25H10zM6 21h52v9H6zM28 21v34m8 0V21M32 21C21-7-4 17 32 21Zm0 0c11-28 36-4 0 0Z"/><path stroke="#8c4f1e" d="M34 20q-12 3-15 14m12-14q12 3 14 14M16 50h6"/></svg><span>Phối bộ quà</span></button>
-      <button type="button" onclick="openGiftStudio('BUDGET')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 15h29v7l6 12v17a4 4 0 0 1-4 4H10c-2 0-3-2-3-4V34l6-12ZM14 22h27M8 36q8-6 19-2t20-1"/><path stroke="#8c4f1e" d="M22 44h16M30 38v12"/></svg><span>Theo ngân sách</span></button>
+      <button type="button" onclick="openGiftStudio('BUDGET')"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 15h29v7l6 12v17a4 4 0 0 1-4 4H10c-2 0-3-2-3-4V34l6-12ZM14 22h27M8 36q8-6 19-2t20-1"/><path stroke="#8c4f1e" d="M22 44h16M30 38v12"/></svg><span>Ngân sách</span></button>
     </nav>`
       : ''
 
@@ -1597,7 +1597,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     /* Editorial v7.1 — 1:1 Reference Fidelity (scoped to body.v7-mode) */
     .v7-stage {
       position: relative; isolation: isolate; overflow: hidden;
-      height: clamp(500px, 40vw, 720px); background: #38402a; color: #fffbef;
+      height: clamp(460px, 38vw, 560px); background: #38402a; color: #fffbef;
     }
     .v7-scene {
       position: absolute; inset: 0; display: flex; align-items: center;
@@ -1609,6 +1609,23 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: right center; z-index: -2;
     }
+    .v7-photo.pour {
+      width: 65%; left: auto; right: 0; height: 100%;
+      background: url("/sf-v7/img/hero-duc-sen.jpg") left 86% / 202% auto no-repeat;
+      mask-image: linear-gradient(90deg, transparent, #000 28%);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%);
+    }
+    @media (max-width: 720px) {
+      .v7-photo.pour {
+        width: 100%; height: 55%; inset: 0 0 auto 0;
+        background-position: 0% 90%; background-size: 204% auto;
+        mask-image: linear-gradient(#000 66%, transparent 100%);
+        -webkit-mask-image: linear-gradient(#000 66%, transparent 100%);
+      }
+    }
+    body.v7-mode #tab-PRODUCTS > span { font-size: 0; }
+    body.v7-mode #tab-PRODUCTS > span::before { content: "Sản phẩm"; font-size: clamp(13.5px, 0.96vw, 16px); }
+    footer .footer-brand-row .v7-mark { color: #fff9eb !important; }
     .v7-photo.side {
       width: 65%; left: auto; right: 0; object-position: 50% 48%;
       mask-image: linear-gradient(90deg, transparent, #000 27%);
@@ -1790,7 +1807,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     body.v7-mode #sec-CONTACT,
     body.v7-mode #sec-TRACKING { max-width: 1280px; margin: 28px auto; padding: 0 clamp(14px, 4vw, 32px); }
     /* v7.1 Editorial Sections */
-    .v7-sec-pad { padding: clamp(46px, 5vw, 96px) clamp(18px, 5.5vw, 112px); }
+    .v7-sec-pad { padding: clamp(34px, 3.6vw, 68px) clamp(18px, 5.5vw, 112px); }
     .v7-over { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(11px, 0.85vw, 13px); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #8a4a2f; margin-bottom: 10px; }
     .v7-over::before { content: ""; width: 32px; height: 1px; background: currentColor; }
     .v7-cat-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px, 2.2vw, 42px); }
@@ -1839,7 +1856,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }
     .v7-making {
       position: relative; display: grid; place-items: center; min-height: clamp(280px, 31vw, 480px);
-      background: url("/sf-v7/img/hero-duc-sen.jpg") center / cover no-repeat; cursor: pointer; border: none;
+      background: url("/sf-v7/img/hero-duc-sen.jpg") left 86% / 202% auto no-repeat; cursor: pointer; border: none;
     }
     .v7-making::before { content: ""; position: absolute; inset: 0; background: rgba(40,22,8,0.12); }
     .v7-play-ring {
@@ -5703,8 +5720,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       STATE.data = live;
       if (live.brand) {
         if (live.brand.brandName) {
-          document.getElementById('brandNameHdr').textContent = live.brand.brandName;
-          document.getElementById('footerBrand').textContent = live.brand.brandName;
+          var isV7Body = Boolean(document.body && document.body.classList && document.body.classList.contains('v7-mode'));
+          var hdrBrandTxt = isV7Body ? String(live.brand.brandName).replace(/\s*decor\s*$/i, '').trim() : live.brand.brandName;
+          document.getElementById('brandNameHdr').textContent = hdrBrandTxt;
+          document.getElementById('footerBrand').textContent = hdrBrandTxt;
           document.title = live.brand.brandName + ' — Sản phẩm, Bảng Giá Sỉ & Liên hệ Chính thức';
         }
         if (live.brand.workshopName) {
