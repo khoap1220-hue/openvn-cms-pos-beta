@@ -2732,13 +2732,13 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       background: #0068ff; color: #fff;
       display: inline-flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 22px rgba(0, 104, 255, 0.3); border: 2px solid #fff;
-      transition: transform 0.16s ease, background 0.16s ease, bottom 0.18s ease;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
     .v7-zalo-fab:hover { background: #0052cc; transform: translateY(-2px); color: #fff; }
     body.has-zalo-fab .toast { bottom: 82px; }
     @media (max-width: 640px) {
       .v7-zalo-fab { right: 14px; bottom: 18px; width: 48px; height: 48px; }
-      body.has-mobile-bar .v7-zalo-fab { bottom: 96px; }
+      body.has-mobile-bar .v7-zalo-fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
       body.has-zalo-fab .toast { bottom: 152px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -5080,7 +5080,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         safeZalo ? {
           highlight: true,
           label: 'Zalo Tư vấn & Báo Sỉ trực tiếp' + (isV7 ? ' · Thái Mỹ' : ''),
-          html: '<a href="' + esc(safeZalo) + '" target="_blank" rel="noopener noreferrer" style="color:#0068ff;text-decoration:underline;text-underline-offset:2px;">Nhắn Zalo ngay (' + esc(safeZalo.replace(/^https?:\\/\\//i, '')) + ') ↗</a>' +
+          html: '<a href="' + esc(safeZalo) + '" target="_blank" rel="noopener noreferrer" style="color:#0068ff;text-decoration:underline;text-underline-offset:2px;">Nhắn Zalo ngay ↗</a>' +
             (isV7 ? '<div class="contact-zalo-qr"><img src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR Zalo Thái Mỹ — Bơ Mộc Decor" width="112" height="141" loading="lazy" /><div style="flex:1;min-width:150px;font-size:12.5px;color:#2b4368;"><strong>Quét mã trên điện thoại</strong><br/>Mở Zalo quét QR hoặc nhấn link bên trên để gặp trực tiếp xưởng.</div></div>' : '')
         } : null,
         (!c.hotline && !safeZalo) ? { highlight: true, label: 'Tư vấn trực tuyến 24/7 cùng ' + bName, html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng ' + esc(bName) + ' tiếp nhận ngay và phản hồi trực tiếp cho bạn.</span>' } : null,

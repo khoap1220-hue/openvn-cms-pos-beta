@@ -1682,7 +1682,7 @@ export function generateContactSeoPageHtml(snapshot) {
 
   const infoCards = [
     safeZaloUrl
-      ? `<div class="info-card accent"><small>Zalo tư vấn trực tiếp${isBomocV7 ? ' · Thái Mỹ' : ''}</small><a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo ngay (${escapeHtmlSeo(safeZaloUrl.replace(/^https?:\/\//i, ''))}) ↗</a></div>`
+      ? `<div class="info-card accent"><small>Zalo tư vấn trực tiếp${isBomocV7 ? ' · Thái Mỹ' : ''}</small><a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo ngay ↗</a></div>`
       : '',
     workshopName
       ? `<div class="info-card"><small>Đơn vị chế tác &amp; vận hành</small><strong>${escapeHtmlSeo(workshopName)}</strong></div>`
