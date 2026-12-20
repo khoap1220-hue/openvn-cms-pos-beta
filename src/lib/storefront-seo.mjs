@@ -902,6 +902,7 @@ export function buildSharedSubpageLayoutHtml({
   <style>${v7FontCss}
     :root { --bg:#fdfbf6; --mist:#f4f2e9; --card:#ffffff; --text:#24372d; --muted:#556157; --line:#e1dfd2; --brand:#233f32; --brand-dark:#192e24; --brand-soft:#eef2ec; --accent:#8c4f1e; --brown:#8a4a2f; --ok:#233f32; --ok-soft:#eef2ec; --lora:"Lora",Georgia,serif; --radius:16px; }
     * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
     body { font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
     main { flex:1; }
     a { color:inherit; text-decoration:none; }
