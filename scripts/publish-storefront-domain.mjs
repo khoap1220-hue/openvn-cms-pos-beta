@@ -1214,10 +1214,14 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       : ''
 
   const sameAsLinks = [
+    snapshot.config.contact?.zaloUrl,
     snapshot.config.contact?.shopeeUrl,
     snapshot.config.contact?.facebookUrl,
     snapshot.config.contact?.tiktokUrl,
-  ].filter((u) => typeof u === 'string' && u.startsWith('https://'))
+  ].filter((u) => typeof u === 'string' && /^https:\/\//i.test(u.trim()))
+  const safeInitZaloUrl = /^https:\/\//i.test(String(snapshot.config.contact?.zaloUrl || '').trim())
+    ? String(snapshot.config.contact.zaloUrl).trim()
+    : ''
 
   const productListElements =
     !snapshot.storefrontClosed && Array.isArray(sanitizedBootstrapSnapshot.products)
@@ -2683,7 +2687,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-weight: 750;
     }
     footer {
-      background: #1e382d; border-top: none; padding: 38px 0 34px; font-size: 13px; color: #d6dfcf; margin-top: 40px;
+      background: #1e382d; border-top: none; padding: 38px 0 74px; font-size: 13px; color: #d6dfcf; margin-top: 40px;
     }
     .footer-grid { display: grid; gap: 24px 28px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .footer-grid h3 { color: #fffaf1; font-size: 14.5px; font-weight: 700; margin-bottom: 10px; font-family: var(--lora); }
@@ -2721,6 +2725,33 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     .toast.open { display: flex; }
     @media (max-width: 640px) {
       .toast { left: 12px; right: 12px; bottom: 92px; max-width: none; }
+    }
+    .v7-zalo-fab {
+      position: fixed; right: 18px; bottom: 20px; z-index: 52;
+      width: 50px; height: 50px; border-radius: 50%;
+      background: #0068ff; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 104, 255, 0.3); border: 2px solid #fff;
+      transition: transform 0.16s ease, background 0.16s ease, bottom 0.18s ease;
+    }
+    .v7-zalo-fab:hover { background: #0052cc; transform: translateY(-2px); color: #fff; }
+    body.has-zalo-fab .toast { bottom: 82px; }
+    @media (max-width: 640px) {
+      .v7-zalo-fab { right: 14px; bottom: 18px; width: 48px; height: 48px; }
+      body.has-mobile-bar .v7-zalo-fab { bottom: 96px; }
+      body.has-zalo-fab .toast { bottom: 152px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v7-zalo-fab { transition: none; }
+      .v7-zalo-fab:hover { transform: none; }
+    }
+    .contact-zalo-qr {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px;
+      padding: 12px; border-radius: 12px; background: #f2f7ff; border: 1px solid #c9ddff;
+    }
+    .contact-zalo-qr img {
+      width: 112px; max-width: 100%; height: auto; border-radius: 10px;
+      border: 1px solid #d7e5ff; background: #fff; display: block; flex-shrink: 0;
     }
     .toast-cta {
       border: 1px solid rgba(255,255,255,0.3); background: var(--brand); color: #fff;
@@ -3304,12 +3335,14 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       }
       <div>
         <h3>Liên hệ xưởng</h3>
+        <p class="${safeInitZaloUrl ? '' : 'hidden'}" id="footerZaloColWrap"><a id="footerZaloCol" href="${escapeHtml(safeInitZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo trực tiếp ↗</a></p>
         ${footerHotlineHtml}
         <p><a href="/lien-he/" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('CONTACT');}">Hỏi xưởng &amp; Gia công OEM</a></p>
         <p><a href="/?tab=TRACKING" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();switchTab('TRACKING');}">Tra cứu đơn hàng</a></p>
       </div>
       <div class="v7-end">
         <a class="v7-end-brand" href="https://${domain}/">${brandName}</a>
+        <span class="${safeInitZaloUrl ? '' : 'hidden'}" id="footerZaloWrap"><a id="footerZalo" href="${escapeHtml(safeInitZaloUrl)}" target="_blank" rel="noopener noreferrer">Zalo&nbsp;↗</a></span>
         <span class="${snapshot.config.contact.shopeeUrl ? '' : 'hidden'}" id="footerShopeeWrap"><a id="footerShopee" href="${escapeHtml(snapshot.config.contact.shopeeUrl)}" target="_blank" rel="noopener">Shopee&nbsp;↗</a></span>
         <span class="${snapshot.config.contact.facebookUrl ? '' : 'hidden'}" id="footerFacebookWrap"><a id="footerFacebook" href="${escapeHtml(snapshot.config.contact.facebookUrl || '')}" target="_blank" rel="noopener">Facebook&nbsp;↗</a></span>
         <span class="${snapshot.config.contact.tiktokUrl ? '' : 'hidden'}" id="footerTiktokWrap"><a id="footerTiktok" href="${escapeHtml(snapshot.config.contact.tiktokUrl || '')}" target="_blank" rel="noopener">TikTok&nbsp;↗</a></span>
@@ -3363,6 +3396,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   </div>
 
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <a id="floatingZaloBtn" class="v7-zalo-fab${safeInitZaloUrl ? '' : ' hidden'}" href="${escapeHtml(safeInitZaloUrl || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo trực tiếp" title="Nhắn Zalo trực tiếp"><svg width="34" height="18" viewBox="0 0 38 18" aria-hidden="true"><text x="19" y="13.5" text-anchor="middle" fill="#fff" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.02em">Zalo</text></svg></a>
 
   <script>
     window.__OPENVN_STOREFRONT_BOOTSTRAP__ = ${jsonBootstrap};
@@ -5026,10 +5061,29 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     function renderContactSection() {
       var c = (STATE.data.config && STATE.data.config.contact) || {};
       var bName = (STATE.data.brand && STATE.data.brand.brandName) || 'Xưởng';
+      var isV7 = Boolean(document.body && document.body.classList && document.body.classList.contains('v7-mode'));
+      var safeZalo = /^https:\\/\\//i.test(String(c.zaloUrl || '').trim()) ? String(c.zaloUrl).trim() : '';
+      var zaloFab = document.getElementById('floatingZaloBtn');
+      if (zaloFab) {
+        if (safeZalo) {
+          zaloFab.href = safeZalo;
+          zaloFab.classList.remove('hidden');
+        } else {
+          zaloFab.classList.add('hidden');
+        }
+      }
+      if (document.body && document.body.classList) {
+        document.body.classList.toggle('has-zalo-fab', Boolean(safeZalo));
+      }
       var items = [
         c.hotline ? { label: 'Hotline Tư vấn & Đặt sỉ nhanh', html: '<a href="tel:' + esc(c.hotline.replace(/\\s+/g,'')) + '">' + esc(c.hotline) + '</a>' } : null,
-        c.zaloUrl ? { label: 'Zalo Báo Sỉ & CSKH Trực Tuyến', html: '<a href="' + esc(c.zaloUrl) + '" target="_blank" rel="noopener" style="color:#8c4f1e">' + esc(c.zaloUrl) + ' ↗</a>' } : null,
-        (!c.hotline && !c.zaloUrl) ? { highlight: true, label: 'Tư vấn trực tuyến 24/7 cùng ' + bName, html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng ' + esc(bName) + ' tiếp nhận ngay và phản hồi trực tiếp cho bạn.</span>' } : null,
+        safeZalo ? {
+          highlight: true,
+          label: 'Zalo Tư vấn & Báo Sỉ trực tiếp' + (isV7 ? ' · Thái Mỹ' : ''),
+          html: '<a href="' + esc(safeZalo) + '" target="_blank" rel="noopener noreferrer" style="color:#0068ff;text-decoration:underline;text-underline-offset:2px;">Nhắn Zalo ngay (' + esc(safeZalo.replace(/^https?:\\/\\//i, '')) + ') ↗</a>' +
+            (isV7 ? '<div class="contact-zalo-qr"><img src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR Zalo Thái Mỹ — Bơ Mộc Decor" width="112" height="141" loading="lazy" /><div style="flex:1;min-width:150px;font-size:12.5px;color:#2b4368;"><strong>Quét mã trên điện thoại</strong><br/>Mở Zalo quét QR hoặc nhấn link bên trên để gặp trực tiếp xưởng.</div></div>' : '')
+        } : null,
+        (!c.hotline && !safeZalo) ? { highlight: true, label: 'Tư vấn trực tuyến 24/7 cùng ' + bName, html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng ' + esc(bName) + ' tiếp nhận ngay và phản hồi trực tiếp cho bạn.</span>' } : null,
         c.shopeeUrl ? { label: 'Gian hàng Shopee Chính hãng', html: '<a href="' + esc(c.shopeeUrl) + '" target="_blank" rel="noopener" style="color:#c2410c">' + esc(c.shopeeUrl) + ' ↗</a>' } : null,
         c.facebookUrl ? { label: 'Fanpage Facebook Chính thức', html: '<a href="' + esc(c.facebookUrl) + '" target="_blank" rel="noopener" style="color:#1d4ed8">' + esc(c.facebookUrl) + ' ↗</a>' } : null,
         c.tiktokUrl ? { label: 'Kênh TikTok Chính thức', html: '<a href="' + esc(c.tiktokUrl) + '" target="_blank" rel="noopener" style="color:#1c1917">' + esc(c.tiktokUrl) + ' ↗</a>' } : null,
@@ -5944,6 +5998,23 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         if (safeDescEl) safeDescEl.textContent = copyLive.safePromiseDesc;
 
         if (live.config.contact) {
+          var liveZalo = /^https:\\/\\//i.test(String(live.config.contact.zaloUrl || '').trim()) ? String(live.config.contact.zaloUrl).trim() : '';
+          var ftZalo = document.getElementById('footerZalo');
+          var ftZaloWrap = document.getElementById('footerZaloWrap');
+          var ftZaloCol = document.getElementById('footerZaloCol');
+          var ftZaloColWrap = document.getElementById('footerZaloColWrap');
+          var fabZalo = document.getElementById('floatingZaloBtn');
+          if (ftZaloWrap) ftZaloWrap.classList.toggle('hidden', !liveZalo);
+          if (ftZalo && liveZalo) ftZalo.href = liveZalo;
+          if (ftZaloColWrap) ftZaloColWrap.classList.toggle('hidden', !liveZalo);
+          if (ftZaloCol && liveZalo) ftZaloCol.href = liveZalo;
+          if (fabZalo) {
+            fabZalo.classList.toggle('hidden', !liveZalo);
+            if (liveZalo) fabZalo.href = liveZalo;
+          }
+          if (document.body && document.body.classList) {
+            document.body.classList.toggle('has-zalo-fab', Boolean(liveZalo));
+          }
           var spLink = document.getElementById('heroShopeeLink');
           var ftShopee = document.getElementById('footerShopee');
           var ftShopeeWrap = document.getElementById('footerShopeeWrap');

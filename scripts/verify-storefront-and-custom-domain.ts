@@ -1581,6 +1581,8 @@ async function main() {
       'Xóa cứng số mẫu giả 0909 686 868 & email giả khỏi DEFAULT_STOREFRONT_CONFIG, giữ nguyên số thật của shop khác'
     )
 
+    const preScrubSf = await getStorefrontConfigForCurrentCms()
+    const preScrubContact = { ...preScrubSf.config.contact }
     await saveStorefrontConfigForCurrentCms({
       contact: {
         ...DEFAULT_STOREFRONT_CONFIG.contact,
@@ -1615,6 +1617,8 @@ async function main() {
       'S6-UX-F02-LEGACY-PLACEHOLDER-SCRUBBED-AND-JSONLD-CLEAN',
       'Tự động lọc bỏ số mẫu cũ 0909686868 trong __storefront_v1 khi company_phone trống & lược bỏ telephone/email rỗng khỏi JSON-LD Store'
     )
+    await saveStorefrontConfigForCurrentCms({ contact: preScrubContact })
+    invalidateApiCache('storefront:')
 
     // F-03 & F-16: Storefront bankTransfer inside __storefront_v1 (0 new AppSetting rows) + settings cache invalidation
     const patchBankRes = await storefrontConfigPatch(
@@ -2330,6 +2334,10 @@ async function main() {
         sampleContactPageHtml.includes('class="info-grid"') &&
         sampleContactPageHtml.includes('facebook.com/bomocdecor') &&
         sampleContactPageHtml.includes('tiktok.com/@bomocdecor') &&
+        sampleContactPageHtml.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
+        sampleContactPageHtml.includes('/sf-v7/img/zalo-qr.jpg') &&
+        sampleContactPageHtml.includes('class="v7-zalo-fab"') &&
+        sampleContactPageHtml.includes('Zalo&nbsp;↗') &&
         !sampleContactPageHtml.includes('Hộp thư CMS') &&
         sampleContactPageHtml.includes('.btn-row .btn-pri') &&
         sampleContactPageHtml.includes('min-width:0') &&
@@ -2350,6 +2358,9 @@ async function main() {
         liveStandaloneHtml.includes('Lora-VariableFont_wght.ttf') &&
         liveStandaloneHtml.includes('id="footerFacebook"') &&
         liveStandaloneHtml.includes('id="footerTiktok"') &&
+        liveStandaloneHtml.includes('id="footerZalo"') &&
+        liveStandaloneHtml.includes('id="floatingZaloBtn"') &&
+        liveStandaloneHtml.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
         !liveStandaloneHtml.includes('Hộp thư CMS') &&
         !liveStandaloneHtml.includes('Cổng Quản trị Nhân sự CMS') &&
         sampleContactPageHtml.includes('--brand:#233f32;') &&
@@ -2371,7 +2382,9 @@ async function main() {
           (p) => llmsSummaryText.includes(p.sku) && llmsFullText.includes(p.sku)
         ) &&
         !llmsFullText.includes('costPrice') &&
+        llmsSummaryText.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
         teaCmsLlmsText.includes('An Nhiên Trà Cụ') &&
+        !teaCmsLlmsText.includes('zaloapp.com/qr/p/u7tlq8y8k5gr') &&
         liveStandaloneHtml.includes('id="home-library"') &&
         liveStandaloneHtml.includes('id="v7LikesBtn"') &&
         liveStandaloneHtml.includes('/huong-dan-lam-nen-sen/') &&

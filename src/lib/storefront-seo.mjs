@@ -596,6 +596,9 @@ export function generateLlmsTxt(snapshot, fullMode = false) {
   if (workshop) lines.push(`- Xưởng chế tác / Đơn vị vận hành: ${workshop}`)
   if (cfg.contact?.address) lines.push(`- Khu vực / Địa chỉ: ${cfg.contact.address}`)
   if (cfg.contact?.workingHours) lines.push(`- Giờ làm việc: ${cfg.contact.workingHours}`)
+  if (cfg.contact?.zaloUrl && /^https:\/\//i.test(String(cfg.contact.zaloUrl).trim())) {
+    lines.push(`- Zalo liên hệ trực tiếp: ${String(cfg.contact.zaloUrl).trim()}`)
+  }
   if (cfg.contact?.shopeeUrl) lines.push(`- Gian hàng Shopee chính hãng: ${cfg.contact.shopeeUrl}`)
   if (cfg.contact?.facebookUrl) lines.push(`- Facebook chính thức: ${cfg.contact.facebookUrl}`)
   if (cfg.contact?.tiktokUrl) lines.push(`- TikTok chính thức: ${cfg.contact.tiktokUrl}`)
@@ -745,11 +748,15 @@ export function buildSharedSubpageLayoutHtml({
   shopeeUrl = '',
   facebookUrl = '',
   tiktokUrl = '',
+  zaloUrl = '',
   extraHeadCss = '',
   extraBodyScript = '',
   wideContainer = false,
   pageId = '',
 }) {
+  const safeZaloUrl = /^https:\/\//i.test(String(zaloUrl || '').trim())
+    ? String(zaloUrl).trim()
+    : ''
   const safeCounterId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     String(counterDevId || '').trim()
   )
@@ -851,6 +858,7 @@ export function buildSharedSubpageLayoutHtml({
       </div>
       <div class="ft-col">
         <h3>Liên hệ xưởng</h3>
+        ${safeZaloUrl ? `<p><a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo trực tiếp ↗</a></p>` : ''}
         <p><a href="/lien-he/">Câu chuyện &amp; Liên hệ xưởng</a></p>
         <p><a href="/?tab=CONTACT">Hỏi xưởng &amp; Gia công OEM</a></p>
         <p><a href="/?tab=TRACKING">Tra cứu đơn hàng</a></p>
@@ -868,6 +876,7 @@ export function buildSharedSubpageLayoutHtml({
       </div>
       <div class="ft-col">
         <h3>Liên hệ xưởng</h3>
+        ${safeZaloUrl ? `<p><a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo trực tiếp ↗</a></p>` : ''}
         <p><a href="/lien-he/">Liên hệ xưởng &amp; CSKH</a></p>
         <p><a href="/?tab=TRACKING">Tra cứu trạng thái đơn hàng</a></p>
       </div>`
@@ -1018,7 +1027,18 @@ export function buildSharedSubpageLayoutHtml({
     details.faq { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; }
     details.faq summary { font-weight:700; cursor:pointer; color:var(--text); font-size:14.5px; }
     details.faq p { margin-top:8px; color:var(--muted); font-size:13.8px; }
-    footer { border-top:none; padding:38px 0 34px; margin-top:44px; color:#d6dfcf; font-size:13.5px; background:#1e382d; }
+    footer { border-top:none; padding:38px 0 74px; margin-top:44px; color:#d6dfcf; font-size:13.5px; background:#1e382d; }
+    .btn-zalo { background:#0068ff; color:#fff; border-color:#0068ff; }
+    .btn-zalo:hover { background:#0052cc; border-color:#0052cc; color:#fff; }
+    .zalo-qr-panel { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-top:16px; padding:18px; border-radius:16px; background:#f2f7ff; border:1px solid #c9ddff; }
+    .zalo-qr-img { width:204px; max-width:100%; height:auto; border-radius:14px; border:1px solid #d7e5ff; background:#fff; box-shadow:0 8px 22px rgba(0,104,255,0.12); display:block; flex-shrink:0; }
+    .zalo-qr-meta { flex:1; min-width:220px; display:grid; gap:8px; }
+    .zalo-qr-meta h2 { margin:0; font-size:clamp(18px,2vw,22px); color:#0b3b8c; }
+    .zalo-qr-meta p { margin:0; font-size:13.5px; color:#2b4368; }
+    @media (max-width:600px) { .zalo-qr-panel { justify-content:center; text-align:center; padding:16px; } .zalo-qr-meta { justify-items:center; } }
+    .v7-zalo-fab { position:fixed; right:18px; bottom:20px; z-index:48; width:50px; height:50px; border-radius:50%; background:#0068ff; color:#fff; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,104,255,0.3); border:2px solid #fff; transition:transform .16s ease, background .16s ease; }
+    .v7-zalo-fab:hover { background:#0052cc; transform:translateY(-2px); color:#fff; }
+    @media (prefers-reduced-motion:reduce) { .v7-zalo-fab { transition:none; } .v7-zalo-fab:hover { transform:none; } }
     ${extraHeadCss}
   </style>
 </head>
@@ -1053,6 +1073,7 @@ export function buildSharedSubpageLayoutHtml({
       ${footerColsHtml}
       <div class="ft-end">
         <a class="ft-end-brand" href="https://${escapeHtmlSeo(domain)}/">${escapeHtmlSeo(brandName)}</a>
+        ${safeZaloUrl ? `<a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Zalo&nbsp;↗</a>` : ''}
         ${shopeeUrl ? `<a href="${escapeHtmlSeo(shopeeUrl)}" target="_blank" rel="noopener">Shopee&nbsp;↗</a>` : ''}
         ${facebookUrl ? `<a href="${escapeHtmlSeo(facebookUrl)}" target="_blank" rel="noopener">Facebook&nbsp;↗</a>` : ''}
         ${tiktokUrl ? `<a href="${escapeHtmlSeo(tiktokUrl)}" target="_blank" rel="noopener">TikTok&nbsp;↗</a>` : ''}
@@ -1060,6 +1081,7 @@ export function buildSharedSubpageLayoutHtml({
       </div>
     </div>
   </footer>
+  ${safeZaloUrl ? `<a class="v7-zalo-fab" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo trực tiếp" title="Nhắn Zalo trực tiếp"><svg width="34" height="18" viewBox="0 0 38 18" aria-hidden="true"><text x="19" y="13.5" text-anchor="middle" fill="#fff" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.02em">Zalo</text></svg></a>` : ''}
   <script>
     (function(){
       var btn = document.getElementById('subMenuBtn');
@@ -1179,10 +1201,11 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
   ]
 
   const sameAs = [
+    cfg.contact?.zaloUrl,
     cfg.contact?.shopeeUrl,
     cfg.contact?.facebookUrl,
     cfg.contact?.tiktokUrl,
-  ].filter((u) => typeof u === 'string' && u.startsWith('https://'))
+  ].filter((u) => typeof u === 'string' && /^https:\/\//i.test(u.trim()))
 
   const structuredDataObj = {
     '@context': 'https://schema.org',
@@ -1393,6 +1416,7 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
     shopeeUrl: cfg.contact?.shopeeUrl || '',
     facebookUrl: cfg.contact?.facebookUrl || '',
     tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: cfg.contact?.zaloUrl || '',
   })
 }
 
@@ -1491,6 +1515,7 @@ export function generateCollectionSeoPageHtml(snapshot, hub) {
     shopeeUrl: cfg.contact?.shopeeUrl || '',
     facebookUrl: cfg.contact?.facebookUrl || '',
     tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: cfg.contact?.zaloUrl || '',
   })
 }
 
@@ -1614,6 +1639,7 @@ export function generateWholesaleSeoPageHtml(snapshot) {
     shopeeUrl: cfg.contact?.shopeeUrl || '',
     facebookUrl: cfg.contact?.facebookUrl || '',
     tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: cfg.contact?.zaloUrl || '',
   })
 }
 
@@ -1649,7 +1675,15 @@ export function generateContactSeoPageHtml(snapshot) {
     ],
   }
 
+  const isBomocV7 = domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')
+  const safeZaloUrl = /^https:\/\//i.test(String(cfg.contact?.zaloUrl || '').trim())
+    ? String(cfg.contact.zaloUrl).trim()
+    : ''
+
   const infoCards = [
+    safeZaloUrl
+      ? `<div class="info-card accent"><small>Zalo tư vấn trực tiếp${isBomocV7 ? ' · Thái Mỹ' : ''}</small><a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo ngay (${escapeHtmlSeo(safeZaloUrl.replace(/^https?:\/\//i, ''))}) ↗</a></div>`
+      : '',
     workshopName
       ? `<div class="info-card"><small>Đơn vị chế tác &amp; vận hành</small><strong>${escapeHtmlSeo(workshopName)}</strong></div>`
       : '',
@@ -1686,10 +1720,23 @@ export function generateContactSeoPageHtml(snapshot) {
       <p style="color:var(--muted);font-size:14px;">Hỗ trợ tư vấn chọn mẫu bán lẻ, báo giá sỉ đại lý / spa và thiết kế gia công hộp quà tặng doanh nghiệp (OEM) trên toàn quốc.</p>
       <div class="info-grid">${infoCards}</div>
       <div class="btn-row">
+        ${safeZaloUrl ? `<a class="btn btn-zalo" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo trực tiếp ↗</a>` : ''}
         <a class="btn btn-pri" href="/?tab=CONTACT">Gửi tin nhắn tư vấn trực tuyến →</a>
         ${wsAllowed ? `<a class="btn btn-out" href="/bang-gia-si/">Xem bảng giá sỉ &amp; OEM</a>` : ''}
         <a class="btn btn-out" href="/?tab=TRACKING">Tra cứu mã đơn hàng</a>
       </div>
+      ${
+        isBomocV7 && safeZaloUrl
+          ? `<div class="zalo-qr-panel">
+              <img class="zalo-qr-img" src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR danh thiếp Zalo Thái Mỹ — Bơ Mộc Decor" width="204" height="257" loading="lazy" />
+              <div class="zalo-qr-meta">
+                <h2>Quét mã Zalo trên điện thoại</h2>
+                <p>Mở ứng dụng Zalo, quét mã bên cạnh hoặc nhấn nút dưới để nhắn trực tiếp cho <strong>Thái Mỹ — Bơ Mộc Decor</strong> về đơn lẻ, chọn màu và báo giá sỉ OEM.</p>
+                <div><a class="btn btn-zalo" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Mở Zalo trực tiếp ↗</a></div>
+              </div>
+            </div>`
+          : ''
+      }
     </section>
     ${
       faqs.length > 0
@@ -1733,5 +1780,6 @@ export function generateContactSeoPageHtml(snapshot) {
     shopeeUrl: cfg.contact?.shopeeUrl || '',
     facebookUrl: cfg.contact?.facebookUrl || '',
     tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: safeZaloUrl,
   })
 }

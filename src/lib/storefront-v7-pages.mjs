@@ -76,6 +76,9 @@ function sharedMeta(snapshot) {
     shopeeUrl: cfg.contact?.shopeeUrl || '',
     facebookUrl: cfg.contact?.facebookUrl || '',
     tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: /^https:\/\//i.test(String(cfg.contact?.zaloUrl || '').trim())
+      ? String(cfg.contact.zaloUrl).trim()
+      : '',
   }
 }
 
@@ -400,8 +403,9 @@ export function generateDiyLotusCandlePageHtml(snapshot) {
       <textarea id="kitExtras" maxlength="420" rows="3" placeholder="Ví dụ: Mình muốn làm 10 bông, nhờ xưởng tư vấn lượng sáp phù hợp."></textarea>
       <p style="font-size:12.5px;color:var(--muted);margin:10px 0 12px;">Sao chép danh sách rồi gửi trực tiếp qua trang liên hệ hoặc Zalo/Shopee của xưởng để nhận báo giá.</p>
       <button type="button" id="copyKitBtn" class="btn btn-pri" style="width:100%;">Sao chép danh sách</button>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--brown);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--brown);">
         <button type="button" id="downloadKitBtn" style="border:none;background:transparent;color:var(--brown);font-weight:600;cursor:pointer;text-decoration:underline;">Tải tệp .txt</button>
+        ${meta.zaloUrl ? `<a href="${escapeHtmlSeo(meta.zaloUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0068ff;text-decoration:underline;">Nhắn Zalo gửi xưởng ↗</a>` : ''}
         <a href="/?tab=CONTACT" style="text-decoration:underline;">Gửi tin nhắn cho xưởng →</a>
       </div>
       <div id="reviewStatus" role="status" style="font-size:13px;color:var(--brand);margin-top:10px;"></div>
@@ -1329,6 +1333,7 @@ export function generateLotusShowcasePageHtml(snapshot) {
       <textarea id="msgText" rows="7" aria-label="Nội dung yêu cầu"></textarea>
       <button type="button" id="copyMsgBtn" class="btn btn-pri" style="width:100%;">Sao chép lời nhắn</button>
       <div id="msgFeedback" role="status" style="font-size:13px;color:var(--brand);margin-top:10px;"></div>
+      ${meta.zaloUrl ? `<a class="btn btn-zalo" href="${escapeHtmlSeo(meta.zaloUrl)}" target="_blank" rel="noopener noreferrer" style="width:100%;margin-top:10px;">Nhắn Zalo gửi xưởng ↗</a>` : ''}
       <a href="/?tab=CONTACT" style="display:block;text-align:center;color:var(--brown);font-weight:600;margin-top:12px;text-decoration:underline;">Mở trang liên hệ xưởng →</a>
     </dialog>
   `
@@ -1602,6 +1607,7 @@ export function generateCustomerShowcasePageHtml(snapshot) {
           <span>Tôi có quyền sử dụng ảnh và đồng ý để Bơ Mộc Decor đăng ảnh, tên hiển thị và mẹo phối màu này trong Góc thành phẩm.</span>
         </label>
         <button type="button" id="downloadWorkBtn" class="btn btn-pri" style="width:100%;" disabled>Tải mô tả gửi xưởng (.txt)</button>
+        ${meta.zaloUrl ? `<a class="btn btn-zalo" href="${escapeHtmlSeo(meta.zaloUrl)}" target="_blank" rel="noopener noreferrer" style="width:100%;margin-top:10px;">Nhắn Zalo gửi xưởng ↗</a>` : ''}
         <a href="/lien-he/" style="display:block;text-align:center;color:var(--brown);font-weight:600;margin-top:12px;text-decoration:underline;">Mở trang liên hệ xưởng ↗</a>
       </div>
       <div id="workErr" role="alert" style="color:#963116;font-size:13px;margin-top:10px;"></div>
