@@ -2306,6 +2306,8 @@ async function main() {
         liveStandaloneHtml.includes('name="theme-color"') &&
         liveStandaloneHtml.includes('class="v7-skip"') &&
         liveStandaloneHtml.includes('function normalizeViText(') &&
+        liveStandaloneHtml.includes('qTokens.every(') &&
+        liveStandaloneHtml.includes('prevSlugBySku') &&
         liveStandaloneHtml.includes("addEventListener('touchstart'") &&
         liveStandaloneHtml.includes('--brand: #233f32;') &&
         liveStandaloneHtml.includes('Lora-VariableFont_wght.ttf') &&

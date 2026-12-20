@@ -20,6 +20,7 @@ import {
   getStorefrontConfigForCurrentCms,
   resolveActiveWholesaleTier,
 } from '@/lib/storefront-config'
+import { buildProductSeoSlug } from '@/lib/storefront-seo.mjs'
 import {
   extractProductGalleryImages,
   extractProductPhysicalMeta,
@@ -334,6 +335,12 @@ export async function GET(req: NextRequest) {
               return {
                 id: prod.id,
                 sku: prod.sku,
+                seoSlug: buildProductSeoSlug({
+                  name: prod.name,
+                  cleanTitle,
+                  variantLabel,
+                  sku: prod.sku,
+                }),
                 parentSku: physicalMeta.parentSku,
                 tierVariationName: physicalMeta.tierVariationName,
                 name: prod.name,

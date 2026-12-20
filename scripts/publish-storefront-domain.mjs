@@ -4785,11 +4785,13 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       var activeCol = STATE.selectedCollectionId === 'ALL' ? null : cols.find(function(x) {
         return x.id === STATE.selectedCollectionId && allProds.some(function(p) { return matchesColFilter(p, x); });
       });
+      var qTokens = normalizeViText(q).split(/\\s+/).filter(Boolean);
       var list = allProds.filter(function(p) {
         if (STATE.selectedCat !== 'ALL' && p.categoryId !== STATE.selectedCat) return false;
         if (activeCol && !matchesColFilter(p, activeCol)) return false;
-        if (!q) return true;
-        return p.name.toLowerCase().indexOf(q) >= 0 || (p.cleanTitle || '').toLowerCase().indexOf(q) >= 0 || p.sku.toLowerCase().indexOf(q) >= 0 || (p.description || '').toLowerCase().indexOf(q) >= 0;
+        if (!qTokens.length) return true;
+        var hay = normalizeViText((p.name || '') + ' ' + (p.cleanTitle || '') + ' ' + (p.variantLabel || '') + ' ' + (p.sku || '') + ' ' + (p.description || ''));
+        return qTokens.every(function(tk) { return hay.indexOf(tk) >= 0; });
       });
       if (sort === 'PRICE_ASC') list.sort(function(a, b) { return a.retailPrice - b.retailPrice; });
       if (sort === 'PRICE_DESC') list.sort(function(a, b) { return b.retailPrice - a.retailPrice; });
@@ -5725,6 +5727,17 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     function applyLiveStorefrontData(live) {
       if (!live || !live.ok || !Array.isArray(live.products)) return;
       syncCheckoutDraftFromDom();
+      var prevSlugBySku = {};
+      if (STATE.data && Array.isArray(STATE.data.products)) {
+        STATE.data.products.forEach(function(op) {
+          if (op && op.sku && op.seoSlug) prevSlugBySku[String(op.sku).toUpperCase()] = op.seoSlug;
+        });
+      }
+      live.products.forEach(function(np) {
+        if (np && np.sku && !np.seoSlug && prevSlugBySku[String(np.sku).toUpperCase()]) {
+          np.seoSlug = prevSlugBySku[String(np.sku).toUpperCase()];
+        }
+      });
       STATE.data = live;
       if (live.brand) {
         if (live.brand.brandName) {
@@ -6144,9 +6157,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       var qRaw = String((inp && inp.value) || '').trim();
       var q = normalizeViText(qRaw);
       var prods = (STATE.data && STATE.data.products) || [];
-      var matches = q
+      var qTokens = q.split(/\\s+/).filter(Boolean);
+      var matches = qTokens.length
         ? prods.filter(function(p) {
-            return normalizeViText(p.name + ' ' + (p.cleanTitle || '') + ' ' + (p.variantLabel || '') + ' ' + p.sku).indexOf(q) >= 0;
+            var hay = normalizeViText(p.name + ' ' + (p.cleanTitle || '') + ' ' + (p.variantLabel || '') + ' ' + p.sku);
+            return qTokens.every(function(tk) { return hay.indexOf(tk) >= 0; });
           })
         : prods.slice(0, 8);
       if (!matches.length) {
