@@ -90,6 +90,11 @@ export async function OPTIONS(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   const corsHeaders = buildStorefrontCorsHeaders(req)
+  const privateCorsHeaders = { ...corsHeaders, 'Cache-Control': 'no-store' }
+  const publicCatalogHeaders = {
+    ...corsHeaders,
+    'Cache-Control': 'public, max-age=30, stale-while-revalidate=120',
+  }
   try {
     // 1. Tra cứu trạng thái đơn hàng / yêu cầu báo giá sỉ theo mã tham chiếu + 4 số cuối SĐT
     const lookupCode = req.nextUrl.searchParams.get('lookupCode')?.trim().toUpperCase()
@@ -223,7 +228,7 @@ export async function GET(req: NextRequest) {
     // 2. Đọc dữ liệu Cửa hàng Công khai (L1 Cache 15 giây, ẩn tuyệt đối 100% giá vốn & secret)
     const cached = getApiCache<Record<string, unknown>>('storefront:public')
     if (cached) {
-      return NextResponse.json(cached, { headers: corsHeaders })
+      return NextResponse.json(cached, { headers: publicCatalogHeaders })
     }
 
     const [
@@ -446,7 +451,7 @@ export async function GET(req: NextRequest) {
     if (getContinuityShieldStatus().pendingFailoverCount > 0) {
       void flushFailoverSpoolToDatabase().catch(() => null)
     }
-    return NextResponse.json(responsePayload, { headers: corsHeaders })
+    return NextResponse.json(responsePayload, { headers: publicCatalogHeaders })
   } catch (error) {
     console.error('Public Storefront GET error:', error)
     const lkg = getLastKnownGoodStorefrontPayload()
@@ -457,12 +462,12 @@ export async function GET(req: NextRequest) {
           degradedMode: true,
           lkgSavedAt: lkg.savedAt,
         },
-        { headers: corsHeaders }
+        { headers: publicCatalogHeaders }
       )
     }
     return NextResponse.json(
       { ok: false, error: 'Không thể tải dữ liệu cửa hàng trực tuyến.' },
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: privateCorsHeaders }
     )
   }
 }

@@ -714,6 +714,7 @@ function buildSharedSubpageLayoutHtml({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fdfbf6" />
   <title>${escapeHtmlSeo(pageTitle)}</title>
   <meta name="description" content="${escapeHtmlSeo(metaDescription)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -741,23 +742,30 @@ function buildSharedSubpageLayoutHtml({
     body { font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
     .container { max-width:1120px; margin:0 auto; padding:0 16px; }
-    .v7-top { background:var(--brand); color:#fff8e6; text-align:center; font-size:12px; font-weight:500; padding:6px 12px; letter-spacing:.015em; }
-    .hdr { position:sticky; top:0; z-index:20; background:rgba(253,251,246,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(35,63,50,0.1); }
-    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:10px 14px; min-height:64px; flex-wrap:wrap; padding:8px 0; }
-    .brand { display:flex; align-items:center; gap:10px; font-family:var(--lora); font-weight:600; font-size:20px; color:var(--brand); }
-    .v7-mark { width:34px; height:34px; color:var(--brand); flex-shrink:0; }
+    .v7-skip { position:fixed; top:-80px; left:12px; z-index:99; background:var(--brand); color:#fff; padding:9px 15px; border-radius:999px; font-size:13px; font-weight:600; transition:top .15s; }
+    .v7-skip:focus { top:12px; }
+    .v7-top { background:var(--brand); color:#fff8e6; text-align:center; font-size:12px; font-weight:500; padding:7px 12px; letter-spacing:.015em; }
+    .hdr { position:sticky; top:0; z-index:20; background:rgba(253,251,246,0.97); backdrop-filter:blur(10px); border-bottom:1px solid rgba(35,63,50,0.1); }
+    .hdr-in { display:flex; align-items:center; justify-content:space-between; gap:10px 18px; min-height:72px; flex-wrap:wrap; padding:8px 0; }
+    .brand { display:flex; align-items:center; gap:9px; font-family:var(--lora); font-weight:500; font-size:22px; color:var(--brand); }
+    .v7-mark { width:38px; height:38px; color:var(--brand); flex-shrink:0; }
+    .v7-brand-txt { display:flex; flex-direction:column; align-items:center; line-height:1; font-family:var(--lora); font-weight:500; font-size:24px; letter-spacing:-.03em; color:var(--brand); }
+    .v7-brand-txt small { font-family:"Be Vietnam Pro",sans-serif; font-size:8.5px; font-weight:500; letter-spacing:.42em; padding-left:.42em; margin-top:4px; }
     .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
     .brand-sub { display:block; font-family:"Be Vietnam Pro",sans-serif; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.02em; }
-    .nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; font-weight:600; }
-    .nav a { padding:6px 12px; border-radius:999px; color:var(--muted); border:1px solid transparent; transition:background .15s,color .15s; white-space:nowrap; }
-    .nav a:hover { background:var(--mist); color:var(--brand); }
-    .nav a.active { background:var(--brand-soft); color:var(--brand); border-color:#c6d3c4; font-weight:700; }
-    .nav a.cta { background:var(--brand); color:#fff; }
-    .nav a.cta:hover { background:var(--brand-dark); }
+    .nav { display:flex; align-items:center; gap:22px; flex-wrap:wrap; font-size:14.5px; font-weight:500; }
+    .nav a { padding:8px 0; color:#273930; position:relative; white-space:nowrap; transition:color .15s; }
+    .nav a::after { content:""; position:absolute; left:0; right:0; bottom:2px; height:1.5px; background:var(--brand); transform:scaleX(0); transition:transform .2s; }
+    .nav a:hover { color:var(--accent); }
+    .nav a.active { color:var(--brand); font-weight:600; }
+    .nav a.active::after, .nav a:hover::after { transform:scaleX(1); }
+    .nav a.cta { background:var(--brand); color:#fff; padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:600; }
+    .nav a.cta::after { display:none; }
+    .nav a.cta:hover { background:var(--brand-dark); color:#fff; }
     @media (max-width:640px) {
       .hdr-in { padding:8px 0 10px; gap:8px; }
-      .nav { width:100%; gap:5px; font-size:12px; }
-      .nav a { padding:6px 10px; }
+      .nav { width:100%; gap:14px; font-size:13px; }
+      .nav a.cta { padding:6px 13px; font-size:12.5px; margin-left:auto; }
     }
     .bc { padding:14px 0 8px; font-size:12.5px; color:var(--muted); }
     .bc ol { list-style:none; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
@@ -770,13 +778,17 @@ function buildSharedSubpageLayoutHtml({
     .info-card small { display:block; font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:3px; }
     .info-card strong, .info-card a { font-size:14px; font-weight:700; color:var(--text); word-break:break-word; }
     .info-card a { color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
-    .ft-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:22px; }
+    .ft-grid { display:grid; grid-template-columns:1.45fr 1fr 1fr; gap:24px; }
+    @media (max-width:720px) { .ft-grid { grid-template-columns:1fr 1fr; } .ft-grid > .ft-col:first-child { grid-column:1/-1; } }
     .ft-col h3 { font-family:var(--lora); font-size:14.5px; font-weight:600; color:#fffaf1; margin-bottom:8px; }
     .ft-col p { margin-bottom:6px; }
     .ft-col a { color:#d6dfcf; }
     .ft-col a:hover { color:#fff9eb; text-decoration:underline; }
-    .ft-brand-row { display:flex; align-items:center; gap:8px; color:#fff9eb; margin-bottom:6px; }
-    .ft-brand-row .v7-mark { color:#fff9eb; width:30px; height:30px; }
+    .ft-brand-row { display:flex; align-items:center; gap:8px; color:#fff9eb; margin-bottom:8px; }
+    .ft-brand-row .v7-mark { color:#fff9eb; width:34px; height:34px; }
+    .ft-end { grid-column:1/-1; border-top:1px solid rgba(255,255,255,0.16); padding-top:18px; margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; font-size:13px; color:#d6dfcf; }
+    .ft-end a { white-space:nowrap; }
+    .ft-end .ft-end-brand { margin-right:auto; color:#fff9eb; font-weight:500; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:0 8px 24px rgba(35,63,50,0.05); }
     .pd-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; margin:10px 0 28px; }
     @media (min-width:820px) { .pd-grid { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); } }
@@ -817,50 +829,60 @@ function buildSharedSubpageLayoutHtml({
     footer { border-top:none; padding:34px 0 36px; margin-top:40px; color:#d6dfcf; font-size:13px; background:#1e382d; }
   </style>
 </head>
-<body>
+<body id="top">
+  <a href="#mainBody" class="v7-skip">Đến nội dung chính</a>
   ${wsAllowed ? `<div class="v7-top">Giá sỉ tận xưởng · Gộp nhiều mẫu và màu tự do</div>` : ''}
   <header class="hdr">
     <div class="container hdr-in">
       <a class="brand" href="/">
-        ${v7BrandMarkSvg || (shopLogoUrl ? `<img src="${escapeHtmlSeo(shopLogoUrl)}" alt="${escapeHtmlSeo(brandName)}" width="38" height="38" referrerpolicy="no-referrer" />` : '')}
-        <span>${escapeHtmlSeo(brandName)}<span class="brand-sub">${escapeHtmlSeo(workshopName || 'Cửa hàng trực tuyến chính thức')}</span></span>
+        ${
+          isBomocV7
+            ? `${v7BrandMarkSvg}<span class="v7-brand-txt"><span>${escapeHtmlSeo(brandName.replace(/\s*decor\s*$/i, '').trim() || 'Bơ Mộc')}</span><small>DECOR</small></span>`
+            : `${shopLogoUrl ? `<img src="${escapeHtmlSeo(shopLogoUrl)}" alt="${escapeHtmlSeo(brandName)}" width="38" height="38" referrerpolicy="no-referrer" />` : ''}<span>${escapeHtmlSeo(brandName)}<span class="brand-sub">${escapeHtmlSeo(workshopName || 'Cửa hàng trực tuyến chính thức')}</span></span>`
+        }
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
         <a href="/" class="${activeNav === 'HOME' || activeNav === 'CATEGORY' || activeNav === 'PRODUCT' ? 'active' : ''}">Sản phẩm</a>
-        ${wsAllowed ? `<a href="/bang-gia-si/" class="${activeNav === 'WHOLESALE' ? 'active' : ''}">Bảng giá sỉ</a>` : ''}
+        <a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Góc phối quà</a>
+        ${wsAllowed ? `<a href="/bang-gia-si/" class="${activeNav === 'WHOLESALE' ? 'active' : ''}">Giá sỉ</a>` : ''}
         <a href="/lien-he/" class="${activeNav === 'CONTACT' ? 'active' : ''}">Liên hệ</a>
         <a class="cta" href="/?tab=TRACKING">Tra cứu đơn</a>
       </nav>
     </div>
   </header>
-  <main class="container">
+  <main class="container" id="mainBody">
     ${bcHtml}
     ${bodyContentHtml}
   </main>
   <footer>
     <div class="container ft-grid">
       <div class="ft-col">
-        <div class="ft-brand-row">${v7BrandMarkSvg}<h3 style="margin:0;">${escapeHtmlSeo(brandName)}</h3></div>
+        <div class="ft-brand-row">${
+          isBomocV7
+            ? `${v7BrandMarkSvg}<span class="v7-brand-txt" style="color:#fff9eb;"><span>${escapeHtmlSeo(brandName.replace(/\s*decor\s*$/i, '').trim() || 'Bơ Mộc')}</span><small style="color:#d6dfcf;">DECOR</small></span>`
+            : `<h3 style="margin:0;">${escapeHtmlSeo(brandName)}</h3>`
+        }</div>
         <p>${escapeHtmlSeo(workshopName || 'Chính hãng')}</p>
-        <p>Website: <a href="https://${escapeHtmlSeo(domain)}/">https://${escapeHtmlSeo(domain)}/</a></p>
+        <p>Hũ, khay và nến thủ công từ xưởng tại TP. Hồ Chí Minh.</p>
       </div>
       <div class="ft-col">
-        <h3>Chọn quà nhanh</h3>
+        <h3>Chọn quà</h3>
         <p><a href="/">Tất cả sản phẩm</a></p>
-        <p><a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Góc phối màu bộ quà</a></p>
-        <p><a href="/?tab=GIFT_STUDIO&amp;gs=BUDGET">Tìm quà theo ngân sách</a></p>
+        <p><a href="/?tab=GIFT_STUDIO&amp;gs=PAIR">Thử phối màu</a></p>
+        <p><a href="/?tab=GIFT_STUDIO&amp;gs=BUDGET">Quà theo ngân sách</a></p>
+        ${wsAllowed ? `<p><a href="/bang-gia-si/">Bảng giá sỉ</a></p>` : ''}
       </div>
       <div class="ft-col">
-        <h3>Dành cho Khách hàng</h3>
-        ${wsAllowed ? `<p><a href="/bang-gia-si/">Bảng giá sỉ &amp; Gia công OEM</a></p>` : ''}
+        <h3>Liên hệ xưởng</h3>
         <p><a href="/lien-he/">Liên hệ xưởng &amp; CSKH</a></p>
         <p><a href="/?tab=TRACKING">Tra cứu trạng thái đơn hàng</a></p>
       </div>
-      <div class="ft-col">
-        <h3>Kênh Chính Thức</h3>
-        ${shopeeUrl ? `<p><a href="${escapeHtmlSeo(shopeeUrl)}" target="_blank" rel="noopener" style="color:#f6e3b7;font-weight:700;">Shopee Chính hãng ↗</a></p>` : ''}
-        ${facebookUrl ? `<p><a href="${escapeHtmlSeo(facebookUrl)}" target="_blank" rel="noopener">Facebook: ${escapeHtmlSeo(facebookUrl.replace(/^https?:\/\//i, ''))} ↗</a></p>` : ''}
-        ${tiktokUrl ? `<p><a href="${escapeHtmlSeo(tiktokUrl)}" target="_blank" rel="noopener">TikTok: ${escapeHtmlSeo(tiktokUrl.replace(/^https?:\/\//i, ''))} ↗</a></p>` : ''}
+      <div class="ft-end">
+        <a class="ft-end-brand" href="https://${escapeHtmlSeo(domain)}/">${escapeHtmlSeo(brandName)}</a>
+        ${shopeeUrl ? `<a href="${escapeHtmlSeo(shopeeUrl)}" target="_blank" rel="noopener">Shopee&nbsp;↗</a>` : ''}
+        ${facebookUrl ? `<a href="${escapeHtmlSeo(facebookUrl)}" target="_blank" rel="noopener">Facebook&nbsp;↗</a>` : ''}
+        ${tiktokUrl ? `<a href="${escapeHtmlSeo(tiktokUrl)}" target="_blank" rel="noopener">TikTok&nbsp;↗</a>` : ''}
+        <a href="#top">Về đầu trang&nbsp;↑</a>
       </div>
     </div>
   </footer>

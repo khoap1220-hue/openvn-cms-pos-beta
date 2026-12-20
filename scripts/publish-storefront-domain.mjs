@@ -1543,6 +1543,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fdfbf6" />
   <title>${brandName} — Sản phẩm Thủ công, Bảng Giá Sỉ &amp; Liên hệ Chính thức (${domain})</title>
   <meta name="description" content="${heroSub}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -1595,6 +1596,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }
     .hero h1, .v7-copy h1, .v7-copy h2, .panel h2, .seo-faq-wrap h2, .gs-head h2 { font-family: var(--lora); letter-spacing: -0.02em; }
     /* Editorial v7.1 — 1:1 Reference Fidelity (scoped to body.v7-mode) */
+    .v7-skip { position: fixed; top: -80px; left: 12px; z-index: 999; background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: top 0.15s; }
+    .v7-skip:focus { top: 12px; }
     .v7-stage {
       position: relative; isolation: isolate; overflow: hidden;
       height: clamp(460px, 38vw, 560px); background: #38402a; color: #fffbef;
@@ -2773,6 +2776,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   </style>
 </head>
 <body class="${isBomocV7 && !isClosedInit ? 'v7-mode' : ''}" id="top">
+  <a href="#mainContent" class="v7-skip">Đến nội dung chính</a>
   <div class="topbar" id="announcementBar">${
     isBomocV7 && wsAllowedInit
       ? `<button type="button" onclick="switchTab('WHOLESALE')" style="border:none;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-weight:400;">${v7SprigSvg}<span>Giá sỉ từ ${minWsQtyInit} sản phẩm · Gộp nhiều mẫu và màu</span>${v7ArrSvg}</button>`
@@ -2863,7 +2867,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
             <span id="heroBadge">${escapeHtml(snapshot.config.heroBadge)}</span>
           </div>
-          <h1 id="heroTitle">${heroTitle}</h1>
+          ${
+            isBomocV7 && !isClosedInit
+              ? `<p id="heroTitle" style="font-size:28px;font-weight:700;">${heroTitle}</p>`
+              : `<h1 id="heroTitle">${heroTitle}</h1>`
+          }
           <p class="hero-sub" id="heroSubtitle">${heroSub}</p>
 
           <div class="hero-highlights">
@@ -3232,7 +3240,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       <p style="font-size:12.5px;color:var(--muted);">Tìm theo tên, màu sắc hoặc mã SKU (VD: sen trắng, khay oval, nến bơ).</p>
       <div class="v7-s7-input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556157" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="search7Input" placeholder="Thử tìm hũ sen, khay oval, tealight..." autocomplete="off" oninput="renderSearchModalResults()" aria-label="Tìm kiếm nhanh sản phẩm" />
+        <input type="search" id="search7Input" placeholder="Thử tìm hũ sen, khay oval, tealight..." autocomplete="off" oninput="renderSearchModalResults()" onkeydown="onSearchModalKeydown(event)" aria-label="Tìm kiếm nhanh sản phẩm" />
       </div>
       <div id="search7Results" class="v7-s7-results"></div>
     </div>
@@ -5892,6 +5900,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     document.addEventListener('keydown', function(ev) {
       var prodOpen = document.getElementById('prodModal') && document.getElementById('prodModal').classList.contains('open');
       var searchOpen = document.getElementById('search7Modal') && document.getElementById('search7Modal').classList.contains('open');
+      var navOpen = document.getElementById('mainNavTabs') && document.getElementById('mainNavTabs').classList.contains('v7-open');
       if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
         ev.preventDefault();
         openSearchModal();
@@ -5906,11 +5915,23 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           closeProdModal();
         } else if (document.getElementById('cartModal').classList.contains('open')) {
           closeCartModal();
+        } else if (navOpen) {
+          closeV7Menu();
         }
       } else if (prodOpen && ev.key === 'ArrowLeft') {
         stepModalImg(-1);
       } else if (prodOpen && ev.key === 'ArrowRight') {
         stepModalImg(1);
+      } else if (!searchOpen && !prodOpen && STATE.tab === 'PRODUCTS' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName || '')) {
+        if (ev.key === 'ArrowLeft') stepV7Slide(-1);
+        else if (ev.key === 'ArrowRight') stepV7Slide(1);
+      }
+    });
+    document.addEventListener('click', function(ev) {
+      var nav = document.getElementById('mainNavTabs');
+      var mBtn = document.getElementById('v7MenuBtn');
+      if (nav && nav.classList.contains('v7-open') && !nav.contains(ev.target) && (!mBtn || !mBtn.contains(ev.target))) {
+        closeV7Menu();
       }
     });
 
@@ -6014,7 +6035,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
               return '<button type="button" class="gs-pill' + (isAct ? ' active' : '') + '" style="min-height:24px;padding:0 8px;font-size:11px;" onclick="selectV7Swatch(\\'' + jsAttr(g.key) + '\\',\\'' + jsAttr(it.id) + '\\')">' + esc(it.variantLabel || it.sku) + '</button>';
             }).join('') + '<span class="v7-sw-lbl">' + esc(cur.variantLabel || '') + '</span></div>'
           : '<div class="v7-swatches"><span class="v7-sw-lbl" style="margin:0;">' + esc(cur.variantLabel || cur.stockLabel || 'Sẵn sàng đặt') + '</span></div>';
-        return '<article class="v7-item">' +
+        var swSeoLinks = g.items.length > 1
+          ? '<span class="sr-only">' + g.items.map(function(it) { return '<a href="/san-pham/' + esc(it.seoSlug || it.sku || 'san-pham') + '/">' + esc(g.title + (it.variantLabel ? ' ' + it.variantLabel : '')) + '</a>'; }).join(' ') + '</span>'
+          : '';
+        return '<article class="v7-item">' + swSeoLinks +
           '<a href="' + pHref + '" class="v7-cardpic" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(cur.id) + '\\');}">' +
             (cur.image ? '<img src="' + esc(cur.image) + '" alt="' + esc(g.title) + '" width="420" height="420" loading="lazy" referrerpolicy="no-referrer" />' : '') +
           '</a>' +
@@ -6077,11 +6101,19 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       scrollToCatalog();
     }
 
+    function normalizeViText(s) {
+      var txt = String(s || '').toLowerCase();
+      try { txt = txt.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+      return txt.replace(/đ/g, 'd').trim();
+    }
+
     function openSearchModal() {
       var m = document.getElementById('search7Modal');
       if (!m) return;
+      STATE.lastSearchTrigger = document.activeElement || null;
       m.classList.add('open');
       m.setAttribute('aria-hidden', 'false');
+      if (document.body && document.body.style) document.body.style.overflow = 'hidden';
       renderSearchModalResults();
       var inp = document.getElementById('search7Input');
       if (inp && inp.focus) setTimeout(function() { inp.focus(); }, 40);
@@ -6092,21 +6124,33 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (!m) return;
       m.classList.remove('open');
       m.setAttribute('aria-hidden', 'true');
+      if (document.body && document.body.style) document.body.style.overflow = '';
+      if (STATE.lastSearchTrigger && STATE.lastSearchTrigger.focus) {
+        try { STATE.lastSearchTrigger.focus(); } catch (e) {}
+      }
+    }
+
+    function onSearchModalKeydown(ev) {
+      if (ev && ev.key === 'Enter') {
+        var first = document.querySelector && document.querySelector('#search7Results .v7-s7-row');
+        if (first && first.click) { ev.preventDefault(); first.click(); }
+      }
     }
 
     function renderSearchModalResults() {
       var box = document.getElementById('search7Results');
       var inp = document.getElementById('search7Input');
       if (!box) return;
-      var q = String((inp && inp.value) || '').trim().toLowerCase();
+      var qRaw = String((inp && inp.value) || '').trim();
+      var q = normalizeViText(qRaw);
       var prods = (STATE.data && STATE.data.products) || [];
       var matches = q
         ? prods.filter(function(p) {
-            return (p.name + ' ' + (p.cleanTitle || '') + ' ' + (p.variantLabel || '') + ' ' + p.sku).toLowerCase().indexOf(q) >= 0;
+            return normalizeViText(p.name + ' ' + (p.cleanTitle || '') + ' ' + (p.variantLabel || '') + ' ' + p.sku).indexOf(q) >= 0;
           })
         : prods.slice(0, 8);
       if (!matches.length) {
-        box.innerHTML = '<p style="padding:14px;color:var(--muted);font-size:13px;">Chưa tìm thấy sản phẩm khớp với "' + esc(q) + '".</p>';
+        box.innerHTML = '<p style="padding:14px;color:var(--muted);font-size:13px;">Chưa tìm thấy sản phẩm khớp với "' + esc(qRaw) + '".</p>';
         return;
       }
       box.innerHTML = matches.slice(0, 12).map(function(p) {
@@ -6335,6 +6379,26 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       }
     }
 
+    // Touch swipe support for v7 editorial hero stage
+    (function() {
+      var st = document.getElementById('v7Stage');
+      if (!st || !st.addEventListener) return;
+      var sx = 0, sy = 0;
+      st.addEventListener('touchstart', function(ev) {
+        if (!ev.touches || !ev.touches.length) return;
+        sx = ev.touches[0].clientX; sy = ev.touches[0].clientY;
+        STATE.v7Paused = true;
+      }, { passive: true });
+      st.addEventListener('touchend', function(ev) {
+        if (!ev.changedTouches || !ev.changedTouches.length) return;
+        var dx = ev.changedTouches[0].clientX - sx;
+        var dy = ev.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stepV7Slide(dx < 0 ? 1 : -1);
+        }
+        STATE.v7Paused = false;
+      }, { passive: true });
+    })();
     // Auto-rotate v7 hero every 6s when visible
     setInterval(function() {
       if (STATE.v7Paused || STATE.tab !== 'PRODUCTS' || prefersReducedMotionClient()) return;
@@ -6362,10 +6426,16 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     if (window.addEventListener) {
       window.addEventListener('online', function() { flushOfflineOutboxClient(); });
     }
-    fetch(apiEndpoint(), { cache: 'no-store' })
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(d) { if (d) applyLiveStorefrontData(d); })
-      .catch(function() {});
+    setTimeout(function() {
+      try {
+        var ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var t = ac ? setTimeout(function() { ac.abort(); }, 10000) : null;
+        fetch(apiEndpoint(), ac ? { signal: ac.signal } : {})
+          .then(function(r) { if (t) clearTimeout(t); return r.ok ? r.json() : null; })
+          .then(function(d) { if (d) applyLiveStorefrontData(d); })
+          .catch(function() { if (t) clearTimeout(t); });
+      } catch (e) {}
+    }, 450);
   </script>
 </body>
 </html>

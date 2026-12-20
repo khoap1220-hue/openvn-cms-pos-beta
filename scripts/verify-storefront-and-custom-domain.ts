@@ -2302,6 +2302,11 @@ async function main() {
         liveStandaloneHtml.includes('id="tab-GIFT_STUDIO"') &&
         liveStandaloneHtml.includes('id="sec-GIFT_STUDIO"') &&
         liveStandaloneHtml.includes('id="search7Modal"') &&
+        (liveStandaloneHtml.match(/<h1[\s>]/g) || []).length === 1 &&
+        liveStandaloneHtml.includes('name="theme-color"') &&
+        liveStandaloneHtml.includes('class="v7-skip"') &&
+        liveStandaloneHtml.includes('function normalizeViText(') &&
+        liveStandaloneHtml.includes("addEventListener('touchstart'") &&
         liveStandaloneHtml.includes('--brand: #233f32;') &&
         liveStandaloneHtml.includes('Lora-VariableFont_wght.ttf') &&
         liveStandaloneHtml.includes('id="footerFacebook"') &&
@@ -2310,6 +2315,9 @@ async function main() {
         !liveStandaloneHtml.includes('Cổng Quản trị Nhân sự CMS') &&
         sampleContactPageHtml.includes('--brand:#233f32;') &&
         sampleContactPageHtml.includes('Lora-VariableFont_wght.ttf') &&
+        sampleContactPageHtml.includes('class="ft-end"') &&
+        sampleContactPageHtml.includes('name="theme-color"') &&
+        sampleContactPageHtml.includes('class="v7-skip"') &&
         robotsTxtLive.includes('User-agent: OAI-SearchBot') &&
         robotsTxtLive.includes('User-agent: PerplexityBot') &&
         robotsTxtLive.includes('User-agent: ClaudeBot') &&
