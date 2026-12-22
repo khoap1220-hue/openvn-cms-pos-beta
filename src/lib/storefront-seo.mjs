@@ -757,6 +757,9 @@ export function buildSharedSubpageLayoutHtml({
   const safeZaloUrl = /^https:\/\//i.test(String(zaloUrl || '').trim())
     ? String(zaloUrl).trim()
     : ''
+  const zaloQrMatch = safeZaloUrl.match(/^https:\/\/zaloapp\.com\/qr\/([A-Za-z0-9/_-]{4,48})$/i)
+  const zaloQrPath = zaloQrMatch ? zaloQrMatch[1] : ''
+  const zaloAppScheme = zaloQrPath ? `zalo://qr/${zaloQrPath}` : ''
   const safeCounterId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     String(counterDevId || '').trim()
   )
@@ -1038,6 +1041,18 @@ export function buildSharedSubpageLayoutHtml({
     @media (max-width:600px) { .zalo-qr-panel { justify-content:center; text-align:center; padding:16px; } .zalo-qr-meta { justify-items:center; } }
     .v7-zalo-fab { position:fixed; right:18px; bottom:20px; z-index:48; width:50px; height:50px; border-radius:50%; background:#0068ff; color:#fff; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,104,255,0.3); border:2px solid #fff; transition:transform .16s ease, background .16s ease; }
     .v7-zalo-fab:hover { background:#0052cc; transform:translateY(-2px); color:#fff; }
+    dialog.zalo-qr-dlg { border:none; border-radius:20px; padding:22px; width:min(94vw,430px); max-height:92dvh; overflow:auto; margin:auto; background:#fff; color:var(--text); box-shadow:0 24px 60px rgba(15,23,42,0.32); }
+    dialog.zalo-qr-dlg::backdrop { background:rgba(15,23,42,0.62); backdrop-filter:blur(3px); }
+    .zalo-dlg-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    .zalo-dlg-head h2 { margin:0; font-size:20px; color:#0b3b8c; font-family:var(--lora); }
+    .zalo-dlg-close { width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:#f8fafc; color:var(--text); cursor:pointer; font-size:16px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .zalo-dlg-close:hover { background:#e2e8f0; }
+    .zalo-dlg-qr-wrap { text-align:center; padding:12px; border-radius:14px; background:#f2f7ff; border:1px solid #c9ddff; margin-bottom:12px; }
+    .zalo-dlg-qr-wrap img { width:min(240px,100%); height:auto; border-radius:12px; border:1px solid #d7e5ff; background:#fff; margin:0 auto; display:block; }
+    .zalo-dlg-actions { display:grid; gap:8px; margin-top:10px; }
+    .zalo-dlg-actions .btn { width:100%; }
+    .zalo-dlg-note { font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.5; }
+    .zalo-dlg-status { font-size:12.5px; color:var(--brand); font-weight:600; text-align:center; min-height:18px; margin-top:6px; }
     @media (prefers-reduced-motion:reduce) { .v7-zalo-fab { transition:none; } .v7-zalo-fab:hover { transform:none; } }
     ${extraHeadCss}
   </style>
@@ -1082,6 +1097,31 @@ export function buildSharedSubpageLayoutHtml({
     </div>
   </footer>
   ${safeZaloUrl ? `<a class="v7-zalo-fab" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo trực tiếp" title="Nhắn Zalo trực tiếp"><svg width="34" height="18" viewBox="0 0 38 18" aria-hidden="true"><text x="19" y="13.5" text-anchor="middle" fill="#fff" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.02em">Zalo</text></svg></a>` : ''}
+  ${
+    zaloQrPath
+      ? `<dialog id="zaloQrModal" class="zalo-qr-dlg" aria-labelledby="zaloQrModalTitle">
+    <div class="zalo-dlg-head">
+      <h2 id="zaloQrModalTitle">Liên hệ Zalo${isBomocV7 ? ' · Thái Mỹ' : ''}</h2>
+      <button type="button" class="zalo-dlg-close" id="closeZaloQrModal" aria-label="Đóng hộp thoại Zalo">✕</button>
+    </div>
+    ${
+      isBomocV7
+        ? `<div class="zalo-dlg-qr-wrap">
+      <img src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR danh thiếp Zalo Thái Mỹ — Bơ Mộc Decor" width="240" height="303" />
+    </div>`
+        : ''
+    }
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin:0;">${isBomocV7 ? 'Mở Zalo quét mã trên điện thoại, tải ảnh QR để quét trong Zalo PC, hoặc nhấn nút dưới để mở ứng dụng.' : 'Nhấn nút dưới để mở ứng dụng Zalo hoặc sao chép liên kết Zalo QR.'}</p>
+    <div class="zalo-dlg-actions">
+      <a class="btn btn-zalo" id="zaloOpenAppBtn" href="${escapeHtmlSeo(zaloAppScheme)}">Mở ứng dụng Zalo ↗</a>
+      ${isBomocV7 ? `<a class="btn btn-out" href="/sf-v7/img/zalo-qr.jpg" download="zalo-thai-my-bomoc-decor.jpg">Tải ảnh mã QR</a>` : ''}
+      <button type="button" class="btn btn-out" id="copyZaloQrBtn">Sao chép link Zalo QR</button>
+    </div>
+    <div class="zalo-dlg-status" id="zaloQrStatus" role="status" aria-live="polite"></div>
+    <p class="zalo-dlg-note"><a href="/?tab=CONTACT" style="color:var(--brown);font-weight:600;text-decoration:underline;">Hoặc gửi tin nhắn trực tiếp trên web →</a></p>
+  </dialog>`
+      : ''
+  }
   <script>
     (function(){
       var btn = document.getElementById('subMenuBtn');
@@ -1125,6 +1165,67 @@ export function buildSharedSubpageLayoutHtml({
       syncSubBadges();
       window.addEventListener('storage', syncSubBadges);
       window.addEventListener('pageshow', syncSubBadges);
+      var zDlg = document.getElementById('zaloQrModal');
+      if (zDlg) {
+        var zOpenBtn = document.getElementById('zaloOpenAppBtn');
+        var zCloseBtn = document.getElementById('closeZaloQrModal');
+        var zCopyBtn = document.getElementById('copyZaloQrBtn');
+        var zStatus = document.getElementById('zaloQrStatus');
+        var zCurUrl = ${JSON.stringify(safeZaloUrl)};
+        function openZaloDlg(rawUrl) {
+          var m = String(rawUrl || '').match(/^https:\\/\\/zaloapp\\.com\\/qr\\/([A-Za-z0-9\\/_-]{4,48})$/i);
+          if (!m) return false;
+          zCurUrl = String(rawUrl).trim();
+          var qrPath = m[1];
+          var ua = String((navigator && navigator.userAgent) || '').toLowerCase();
+          if (zOpenBtn) {
+            if (ua.indexOf('android') !== -1) {
+              zOpenBtn.href = 'intent://zaloapp.com/qr/' + qrPath + '#Intent;scheme=zalo;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.zing.zalo;end';
+            } else {
+              zOpenBtn.href = 'zalo://qr/' + qrPath;
+            }
+          }
+          if (zStatus) zStatus.textContent = '';
+          if (typeof zDlg.showModal === 'function') {
+            if (!zDlg.open) zDlg.showModal();
+          } else {
+            zDlg.setAttribute('open', 'open');
+          }
+          return true;
+        }
+        function closeZaloDlg() {
+          if (typeof zDlg.close === 'function' && zDlg.open) zDlg.close();
+          else zDlg.removeAttribute('open');
+        }
+        if (zCloseBtn) zCloseBtn.addEventListener('click', closeZaloDlg);
+        zDlg.addEventListener('click', function(ev) {
+          if (ev.target === zDlg) closeZaloDlg();
+        });
+        if (zCopyBtn) {
+          zCopyBtn.addEventListener('click', function() {
+            if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(zCurUrl).then(function() {
+                if (zStatus) zStatus.textContent = 'Đã sao chép link Zalo QR!';
+              }).catch(function() {
+                if (zStatus) zStatus.textContent = zCurUrl;
+              });
+            } else if (zStatus) {
+              zStatus.textContent = zCurUrl;
+            }
+          });
+        }
+        document.addEventListener('click', function(ev) {
+          if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+          var el = ev.target;
+          while (el && el.tagName !== 'A') el = el.parentElement;
+          if (!el || zDlg.contains(el)) return;
+          var href = el.getAttribute('href') || '';
+          if (/^https:\\/\\/zaloapp\\.com\\/qr\\/[A-Za-z0-9\\/_-]{4,48}$/i.test(href.trim())) {
+            ev.preventDefault();
+            openZaloDlg(href.trim());
+          }
+        });
+      }
     })();
   </script>
   ${extraBodyScript}

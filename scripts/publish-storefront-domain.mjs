@@ -1222,6 +1222,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   const safeInitZaloUrl = /^https:\/\//i.test(String(snapshot.config.contact?.zaloUrl || '').trim())
     ? String(snapshot.config.contact.zaloUrl).trim()
     : ''
+  const initZaloQrMatch = safeInitZaloUrl.match(
+    /^https:\/\/zaloapp\.com\/qr\/([A-Za-z0-9/_-]{4,48})$/i
+  )
+  const initZaloAppScheme = initZaloQrMatch ? `zalo://qr/${initZaloQrMatch[1]}` : ''
 
   const productListElements =
     !snapshot.storefrontClosed && Array.isArray(sanitizedBootstrapSnapshot.products)
@@ -2753,6 +2757,26 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       width: 112px; max-width: 100%; height: auto; border-radius: 10px;
       border: 1px solid #d7e5ff; background: #fff; display: block; flex-shrink: 0;
     }
+    .zalo-qr-modal-box { max-width: 430px; padding: 22px; }
+    .zalo-qr-modal-box h2 { font-family: var(--lora); font-size: 21px; color: #0b3b8c; margin: 0 0 10px; }
+    .zalo-qr-stage { text-align: center; padding: 12px; border-radius: 14px; background: #f2f7ff; border: 1px solid #c9ddff; margin-bottom: 12px; }
+    .zalo-qr-stage img { width: min(240px, 100%); height: auto; border-radius: 12px; border: 1px solid #d7e5ff; background: #fff; display: block; margin: 0 auto; }
+    .zalo-qr-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .btn-zalo-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #0068ff;
+      background: #0068ff; color: #fff; font-weight: 650; font-size: 14px; cursor: pointer;
+    }
+    .btn-zalo-primary:hover { background: #0052cc; border-color: #0052cc; color: #fff; }
+    .btn-zalo-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #c6d3c4;
+      background: #fff; color: var(--brand); font-weight: 600; font-size: 13.5px; cursor: pointer;
+    }
+    .btn-zalo-outline:hover { background: var(--brand-soft); }
+    .zalo-qr-status { font-size: 12.5px; color: var(--brand); font-weight: 600; text-align: center; min-height: 18px; margin-top: 8px; }
+    .zalo-qr-fallback { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+    .zalo-qr-fallback button { border: none; background: transparent; color: #8c4f1e; font-weight: 650; cursor: pointer; text-decoration: underline; }
     .toast-cta {
       border: 1px solid rgba(255,255,255,0.3); background: var(--brand); color: #fff;
       border-radius: 8px; padding: 5px 10px; font-size: 11.5px; font-weight: 750; cursor: pointer; white-space: nowrap;
@@ -3393,6 +3417,27 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   <!-- Cart & Checkout Modal -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle" aria-hidden="true" onclick="if(event.target===this)closeCartModal()">
     <div class="modal modal-cart" id="cartModalContent"></div>
+  </div>
+
+  <!-- Zalo QR Direct Contact Modal -->
+  <div class="modal-backdrop" id="zaloQrModal" role="dialog" aria-modal="true" aria-labelledby="zaloQrModalTitle" aria-hidden="true" style="z-index:95;" onclick="if(event.target===this)closeZaloQrModal()">
+    <div class="modal zalo-qr-modal-box">
+      <button type="button" class="modal-close" aria-label="Đóng hộp thoại Zalo" onclick="closeZaloQrModal()">✕</button>
+      <h2 id="zaloQrModalTitle">Liên hệ Zalo${isBomocV7 ? ' · Thái Mỹ' : ''}</h2>
+      ${
+        isBomocV7
+          ? `<div class="zalo-qr-stage"><img src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR danh thiếp Zalo Thái Mỹ — Bơ Mộc Decor" width="240" height="303" /></div>`
+          : ''
+      }
+      <p style="font-size:13px;color:var(--muted);text-align:center;margin:0;">${isBomocV7 ? 'Mở Zalo quét mã trên điện thoại, tải ảnh QR để quét trong Zalo PC, hoặc nhấn nút dưới để mở ứng dụng.' : 'Nhấn nút dưới để mở ứng dụng Zalo hoặc sao chép liên kết Zalo QR.'}</p>
+      <div class="zalo-qr-actions">
+        <a class="btn-zalo-primary" id="zaloOpenAppBtn" href="${escapeHtml(initZaloAppScheme || '#')}">Mở ứng dụng Zalo ↗</a>
+        ${isBomocV7 ? `<a class="btn-zalo-outline" href="/sf-v7/img/zalo-qr.jpg" download="zalo-thai-my-bomoc-decor.jpg">Tải ảnh mã QR</a>` : ''}
+        <button type="button" class="btn-zalo-outline" onclick="copyZaloQrLink()">Sao chép link Zalo QR</button>
+      </div>
+      <div class="zalo-qr-status" id="zaloQrStatus" role="status" aria-live="polite"></div>
+      <p class="zalo-qr-fallback"><button type="button" onclick="closeZaloQrModal();switchTab('CONTACT');">Hoặc gửi tin nhắn trực tiếp trên web →</button></p>
+    </div>
   </div>
 
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
@@ -6082,8 +6127,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         return;
       }
       if (ev.key === 'Escape') {
+        var zaloModalEl = document.getElementById('zaloQrModal');
         if (STATE.zoomOpen) {
           closeZoomModal();
+        } else if (zaloModalEl && zaloModalEl.classList.contains('open')) {
+          closeZaloQrModal();
         } else if (searchOpen) {
           closeSearchModal();
         } else if (prodOpen) {
@@ -6102,11 +6150,63 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         else if (ev.key === 'ArrowRight') stepV7Slide(1);
       }
     });
+    var ACTIVE_ZALO_QR_URL = '';
+    function openZaloQrModal(rawUrl) {
+      var m = String(rawUrl || '').trim().match(/^https:\\/\\/zaloapp\\.com\\/qr\\/([A-Za-z0-9\\/_-]{4,48})$/i);
+      var modal = document.getElementById('zaloQrModal');
+      if (!m || !modal) return false;
+      ACTIVE_ZALO_QR_URL = String(rawUrl).trim();
+      var qrPath = m[1];
+      var openBtn = document.getElementById('zaloOpenAppBtn');
+      var ua = String((typeof navigator !== 'undefined' && navigator.userAgent) || '').toLowerCase();
+      if (openBtn) {
+        if (ua.indexOf('android') !== -1) {
+          openBtn.href = 'intent://zaloapp.com/qr/' + qrPath + '#Intent;scheme=zalo;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.zing.zalo;end';
+        } else {
+          openBtn.href = 'zalo://qr/' + qrPath;
+        }
+      }
+      var st = document.getElementById('zaloQrStatus');
+      if (st) st.textContent = '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      return true;
+    }
+    function closeZaloQrModal() {
+      var modal = document.getElementById('zaloQrModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    function copyZaloQrLink() {
+      var st = document.getElementById('zaloQrStatus');
+      var u = ACTIVE_ZALO_QR_URL || ((STATE.data.config && STATE.data.config.contact && STATE.data.config.contact.zaloUrl) || '');
+      if (!u) return;
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u).then(function() {
+          if (st) st.textContent = 'Đã sao chép link Zalo QR!';
+        }).catch(function() {
+          if (st) st.textContent = u;
+        });
+      } else if (st) {
+        st.textContent = u;
+      }
+    }
     document.addEventListener('click', function(ev) {
       var nav = document.getElementById('mainNavTabs');
       var mBtn = document.getElementById('v7MenuBtn');
       if (nav && nav.classList.contains('v7-open') && !nav.contains(ev.target) && (!mBtn || !mBtn.contains(ev.target))) {
         closeV7Menu();
+      }
+      if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      var zModal = document.getElementById('zaloQrModal');
+      var el = ev.target;
+      while (el && el.tagName !== 'A') el = el.parentElement;
+      if (!el || (zModal && zModal.contains(el))) return;
+      var href = (typeof el.getAttribute === 'function' ? el.getAttribute('href') : el.href) || '';
+      if (/^https:\\/\\/zaloapp\\.com\\/qr\\/[A-Za-z0-9\\/_-]{4,48}$/i.test(String(href).trim())) {
+        ev.preventDefault();
+        openZaloQrModal(String(href).trim());
       }
     });
 

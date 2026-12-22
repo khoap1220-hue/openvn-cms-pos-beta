@@ -2336,6 +2336,8 @@ async function main() {
         sampleContactPageHtml.includes('tiktok.com/@bomocdecor') &&
         sampleContactPageHtml.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
         sampleContactPageHtml.includes('/sf-v7/img/zalo-qr.jpg') &&
+        sampleContactPageHtml.includes('id="zaloQrModal"') &&
+        sampleContactPageHtml.includes('zalo://qr/p/u7tlq8y8k5gr') &&
         sampleContactPageHtml.includes('class="v7-zalo-fab"') &&
         sampleContactPageHtml.includes('Zalo&nbsp;↗') &&
         !sampleContactPageHtml.includes('Hộp thư CMS') &&
@@ -2360,6 +2362,9 @@ async function main() {
         liveStandaloneHtml.includes('id="footerTiktok"') &&
         liveStandaloneHtml.includes('id="footerZalo"') &&
         liveStandaloneHtml.includes('id="floatingZaloBtn"') &&
+        liveStandaloneHtml.includes('id="zaloQrModal"') &&
+        liveStandaloneHtml.includes('zalo://qr/p/u7tlq8y8k5gr') &&
+        liveStandaloneHtml.includes('function openZaloQrModal(') &&
         liveStandaloneHtml.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
         !liveStandaloneHtml.includes('Hộp thư CMS') &&
         !liveStandaloneHtml.includes('Cổng Quản trị Nhân sự CMS') &&
