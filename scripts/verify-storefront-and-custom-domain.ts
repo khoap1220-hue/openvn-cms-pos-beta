@@ -2270,6 +2270,19 @@ async function main() {
       : ''
     const sampleWsPageHtml = generateWholesaleSeoPageHtml(livePubData)
     const sampleContactPageHtml = generateContactSeoPageHtml(livePubData)
+    const liveZaloUrl = String(
+      (livePubData.config as { contact?: { zaloUrl?: string } } | undefined)?.contact?.zaloUrl || ''
+    ).trim()
+    const qrFallbackContactHtml = generateContactSeoPageHtml({
+      ...livePubData,
+      config: {
+        ...livePubData.config,
+        contact: {
+          ...((livePubData.config as { contact?: Record<string, unknown> } | undefined)?.contact || {}),
+          zaloUrl: 'https://zaloapp.com/qr/p/testqr1234',
+        },
+      },
+    })
     const robotsTxtLive = generateStorefrontRobotsTxt('bomocdecor.vn')
     const sitemapLiveXml = generateStorefrontSitemapXml(livePubData)
     const llmsSummaryRes = await llmsTxtGet(new NextRequest('http://localhost:3010/llms.txt'))
@@ -2334,10 +2347,12 @@ async function main() {
         sampleContactPageHtml.includes('class="info-grid"') &&
         sampleContactPageHtml.includes('facebook.com/bomocdecor') &&
         sampleContactPageHtml.includes('tiktok.com/@bomocdecor') &&
-        sampleContactPageHtml.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
+        /^https:\/\/zalo\.me\//i.test(liveZaloUrl) &&
+        sampleContactPageHtml.includes(liveZaloUrl) &&
         sampleContactPageHtml.includes('/sf-v7/img/zalo-qr.jpg') &&
-        sampleContactPageHtml.includes('id="zaloQrModal"') &&
-        sampleContactPageHtml.includes('zalo://qr/p/u7tlq8y8k5gr') &&
+        !sampleContactPageHtml.includes('id="zaloQrModal"') &&
+        qrFallbackContactHtml.includes('id="zaloQrModal"') &&
+        qrFallbackContactHtml.includes('zalo://qr/p/testqr1234') &&
         sampleContactPageHtml.includes('class="v7-zalo-fab"') &&
         sampleContactPageHtml.includes('Zalo&nbsp;↗') &&
         !sampleContactPageHtml.includes('Hộp thư CMS') &&
@@ -2363,9 +2378,8 @@ async function main() {
         liveStandaloneHtml.includes('id="footerZalo"') &&
         liveStandaloneHtml.includes('id="floatingZaloBtn"') &&
         liveStandaloneHtml.includes('id="zaloQrModal"') &&
-        liveStandaloneHtml.includes('zalo://qr/p/u7tlq8y8k5gr') &&
         liveStandaloneHtml.includes('function openZaloQrModal(') &&
-        liveStandaloneHtml.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
+        liveStandaloneHtml.includes(liveZaloUrl) &&
         !liveStandaloneHtml.includes('Hộp thư CMS') &&
         !liveStandaloneHtml.includes('Cổng Quản trị Nhân sự CMS') &&
         sampleContactPageHtml.includes('--brand:#233f32;') &&
@@ -2387,9 +2401,9 @@ async function main() {
           (p) => llmsSummaryText.includes(p.sku) && llmsFullText.includes(p.sku)
         ) &&
         !llmsFullText.includes('costPrice') &&
-        llmsSummaryText.includes('https://zaloapp.com/qr/p/u7tlq8y8k5gr') &&
+        llmsSummaryText.includes(liveZaloUrl) &&
         teaCmsLlmsText.includes('An Nhiên Trà Cụ') &&
-        !teaCmsLlmsText.includes('zaloapp.com/qr/p/u7tlq8y8k5gr') &&
+        !teaCmsLlmsText.includes(liveZaloUrl) &&
         liveStandaloneHtml.includes('id="home-library"') &&
         liveStandaloneHtml.includes('id="v7LikesBtn"') &&
         liveStandaloneHtml.includes('/huong-dan-lam-nen-sen/') &&
