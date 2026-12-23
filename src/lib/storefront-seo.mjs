@@ -146,8 +146,15 @@ export function matchesCollectionRuleSeo(prod, col) {
   }
   if (cName.includes('nguyên liệu') || cName.includes('diy')) {
     return (
+      sku.startsWith('bm-nl-') ||
+      sku.includes('vinnapas') ||
       clean.includes('nguyên liệu') ||
       clean.includes('bột thạch cao') ||
+      clean.includes('xi măng trắng') ||
+      clean.includes('phụ gia') ||
+      clean.includes('vinnapas') ||
+      clean.includes('metakaolin') ||
+      clean.includes('calcium stearate') ||
       clean.includes('khuôn') ||
       clean.includes('diy') ||
       desc.includes('bột thạch cao nguyên liệu') ||
@@ -208,6 +215,9 @@ export function resolveSeoCategoryHubs(snapshot) {
       } else if (/khay|đế nến/i.test(rawName)) {
         seoTitle = 'Khay Decor & Đế Nến Thạch Cao Thủ Công'
         seoDesc = `Tuyển chọn ${matched.length} mẫu khay thạch cao oval, chân nến hoa sen và đế lót nến chịu nhiệt trang trí bàn trà, phòng ngủ, chụp ảnh sản phẩm.`
+      } else if (/nguyên liệu|diy/i.test(rawName)) {
+        seoTitle = 'Nguyên Liệu & Phụ Gia Đúc Thạch Cao, Xi Măng DIY'
+        seoDesc = `Đầy đủ ${matched.length} phân loại bột thạch cao Thái Lan siêu mịn, xi măng trắng và phụ gia tăng cứng, kháng nước, phá bọt cho xưởng & người tự làm tại nhà.`
       }
     }
     const slug = slugifyVietnameseSeo(seoTitle).slice(0, 64)

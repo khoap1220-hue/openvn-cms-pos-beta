@@ -358,8 +358,15 @@ export function matchesCollectionBannerProduct(
   // Bộ sưu tập Nguyên Liệu DIY (chỉ khớp nguyên liệu thô/bột/khuôn/sáp rời, không khớp hũ/cốc thành phẩm có chữ "đổ nến")
   if (colName.includes('nguyên liệu') || colName.includes('diy')) {
     return (
+      skuLower.startsWith('bm-nl-') ||
+      skuLower.includes('vinnapas') ||
       cleanTitle.includes('nguyên liệu') ||
       cleanTitle.includes('bột thạch cao') ||
+      cleanTitle.includes('xi măng trắng') ||
+      cleanTitle.includes('phụ gia') ||
+      cleanTitle.includes('vinnapas') ||
+      cleanTitle.includes('metakaolin') ||
+      cleanTitle.includes('calcium stearate') ||
       cleanTitle.includes('khuôn') ||
       cleanTitle.includes('diy') ||
       descLower.includes('bột thạch cao nguyên liệu') ||

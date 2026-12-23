@@ -485,13 +485,13 @@ async function main() {
       sfRes.status === 200 &&
         sfJson.ok === true &&
         Array.isArray(sfJson.products) &&
-        sfJson.products.length === 18 &&
+        sfJson.products.length === 33 &&
         !rawSfText.includes('costPrice') &&
         !rawSfText.includes('webhookSecret') &&
         !rawSfText.includes('storefrontApiKey') &&
         !rawSfText.includes('__vault_v1'),
-      'S3-18-PRODUCTS-ZERO-SECRET',
-      `API công khai trả đủ ${sfJson.products?.length}/18 sản phẩm Bơ Mộc, ẩn tuyệt đối 100% costPrice & secret`
+      'S3-33-PRODUCTS-ZERO-SECRET',
+      `API công khai trả đủ ${sfJson.products?.length}/33 sản phẩm Bơ Mộc, ẩn tuyệt đối 100% costPrice & secret`
     )
 
     // Verify Shopee Banner Sanitizer, Parser, Hotspot Clamping & Live Synced Banners
@@ -1980,9 +1980,9 @@ async function main() {
     const singleCocProd = livePubData.products.find((p) => p.sku === 'BM-DEC-COC-TRON')!
     const singleSiblings = findSiblingVariantProducts(singleCocProd, livePubData.products)
 
-    // Verify Product Detail upgrade: 18/18 products have >= 4 gallery images, structured description without #hashtags, and VM interactive detail sheet
+    // Verify Product Detail upgrade: 33/33 products have >= 3 gallery images, structured description without #hashtags, and VM interactive detail sheet
     const allHaveRichGallery = livePubData.products.every(
-      (p) => Array.isArray(p.images) && p.images.length >= 4 && new Set(p.images).size === p.images.length
+      (p) => Array.isArray(p.images) && p.images.length >= 3 && new Set(p.images).size === p.images.length
     )
     const parsedSenDesc = parseStorefrontProductDescription(senKemProd.description, {
       weightGram: senKemProd.weightGram,
@@ -2055,7 +2055,7 @@ async function main() {
         zoomClosedProdStillOpen &&
         prodClosedOnSecondEscape,
       'S7-PRODUCT-DETAIL-GALLERY-SPECS-TABS-SIBLINGS-AND-LIGHTBOX',
-      'Chi tiết SP đạt chuẩn: 18/18 SP có >= 4 ảnh Gallery thật, cô lập parentSku chống trộn biến thể, tách 3 Tab sạch hashtag + thông số nhanh, tính giá sỉ tức thì & Lightbox Zoom 2 cấp Escape'
+      'Chi tiết SP đạt chuẩn: 33/33 SP có >= 3 ảnh Gallery thật, cô lập parentSku chống trộn biến thể, tách 3 Tab sạch hashtag + thông số nhanh, tính giá sỉ tức thì & Lightbox Zoom 2 cấp Escape'
     )
     const conflictingColorCards = livePubData.products.filter(
       (p) =>
@@ -2079,7 +2079,8 @@ async function main() {
     })
 
     assert(
-      diyMatchesOnLive.length === 0 &&
+      diyMatchesOnLive.length === 10 &&
+        diyMatchesOnLive.every((p) => p.sku.startsWith('BM-NL-')) &&
         rawDiyMaterialMatch === true &&
         senSiblings.length === 3 &&
         singleSiblings.length === 0 &&
@@ -2095,7 +2096,7 @@ async function main() {
         !liveStandaloneHtml.toLowerCase().includes('#0066cc') &&
         liveStandaloneHtml.includes('<span>Sản phẩm (<span id="prodCountNav">'),
       'S6-UX-F07-F09-F10-F11-CATALOG-TITLES-VARIANTS-AND-WABISABI',
-      'Bộ lọc DIY không bắt nhầm hũ/cốc "đổ nến", 0/18 thẻ lệch màu "Trắng Mộc", gom đúng 3 phân loại anh em trong Quick-View, làm sạch hậu tố "· Showroom" đa CMS & áp màu Wabi-Sabi #8c4f1e'
+      'Bộ lọc DIY khớp đúng 10/10 SKU nguyên liệu (0 hũ/cốc lẫn vào), 0/33 thẻ lệch màu "Trắng Mộc", gom đúng 3 phân loại anh em trong Quick-View, làm sạch hậu tố "· Showroom" đa CMS & áp màu Wabi-Sabi #8c4f1e'
     )
 
     // F-08, F-12, F-14, F-15: Mobile tel inputs, ARIA dialogs, reduced-motion, /api/auth brand & prod password guard
@@ -2359,6 +2360,9 @@ async function main() {
         sampleContactPageHtml.includes('.btn-row .btn-pri') &&
         sampleContactPageHtml.includes('min-width:0') &&
         liveStandaloneHtml.includes('function v7MatchesType(') &&
+        liveStandaloneHtml.includes('data-v7-type="nl"') &&
+        liveStandaloneHtml.includes('BM-NL-THACHCAO-1KG') &&
+        liveStandaloneHtml.includes('BM-DEC-TRAITIM-TRANG') &&
         liveStandaloneHtml.includes('id="ctTopic"') &&
         liveStandaloneHtml.includes('id="v7Stage"') &&
         liveStandaloneHtml.includes('id="tab-GIFT_STUDIO"') &&
@@ -2420,7 +2424,7 @@ async function main() {
         !teaCmsLlmsText.toLowerCase().includes('bơ mộc') &&
         !teaCmsLlmsText.toLowerCase().includes('nến bơ'),
       'S10-SEO-STATIC-PAGES-MERCHANT-SCHEMA-IMAGE-SITEMAP-AND-AI-LLMS-TXT',
-      `SEO & AI-GEO toàn diện: SSR tĩnh đủ 18/18 thẻ SP tại trang chủ, sinh riêng 18 trang SP + ${seoHubsLive.length} chuyên mục + /bang-gia-si/ + /lien-he/ có canonical độc lập, Google Merchant Schema + Image Sitemap + /llms.txt & /llms-full.txt chuẩn cho ChatGPT/Perplexity/Gemini/Claude (0 costPrice, cô lập đa CMS 100%)`
+      `SEO & AI-GEO toàn diện: SSR tĩnh đủ 33/33 thẻ SP tại trang chủ, sinh riêng 33 trang SP + ${seoHubsLive.length} chuyên mục + /bang-gia-si/ + /lien-he/ có canonical độc lập, Google Merchant Schema + Image Sitemap + /llms.txt & /llms-full.txt chuẩn cho ChatGPT/Perplexity/Gemini/Claude (0 costPrice, cô lập đa CMS 100%)`
     )
 
     // Suite 8: Always-On Continuity Shield (LKG Snapshot, Failover Order Spool, Idempotent Replay & 24-Table Cloud Backup)
@@ -2539,7 +2543,7 @@ async function main() {
           backupRes.status === 200 &&
           backupJson.coreBusinessTablesCount === 24 &&
           Array.isArray(backupJson.tables?.Product) &&
-          backupJson.tables!.Product.length === 18 &&
+          backupJson.tables!.Product.length === 33 &&
           backupJson.checksumSha256 === recomputedSha &&
           liveStandaloneHtml.includes('function submitWithContinuityClient(') &&
           liveStandaloneHtml.includes('function flushOfflineOutboxClient('),

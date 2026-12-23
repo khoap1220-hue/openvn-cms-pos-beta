@@ -1229,7 +1229,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 
   const productListElements =
     !snapshot.storefrontClosed && Array.isArray(sanitizedBootstrapSnapshot.products)
-      ? sanitizedBootstrapSnapshot.products.slice(0, 30).map((p, idx) => {
+      ? sanitizedBootstrapSnapshot.products.slice(0, 60).map((p, idx) => {
           const cleanLdDesc = String(p.description || p.cleanTitle || p.name)
             .split('\n')
             .filter((ln) => !/^#[A-Za-z0-9_\u00C0-\u024F]+/.test(ln.trim()))
@@ -3095,6 +3095,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
                   <button type="button" data-v7-type="khay" onclick="setV7CatalogType('khay')">Khay và đế</button>
                   <button type="button" data-v7-type="nen" onclick="setV7CatalogType('nen')">Nến</button>
                   <button type="button" data-v7-type="decor" onclick="setV7CatalogType('decor')">Trang trí</button>
+                  <button type="button" data-v7-type="nl" onclick="setV7CatalogType('nl')">Nguyên liệu</button>
                 </div>
               </div>
               <div id="v7EditorialGrid" class="v7-tiles"></div>
@@ -4371,7 +4372,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         return clean === 'nến' || clean.indexOf('nến ') === 0 || sku.indexOf('-tea-') >= 0 || sku.indexOf('nen-') === 0;
       }
       if (cName.indexOf('nguyên liệu') >= 0 || cName.indexOf('diy') >= 0) {
-        return clean.indexOf('nguyên liệu') >= 0 || clean.indexOf('bột thạch cao') >= 0 || clean.indexOf('khuôn') >= 0 || clean.indexOf('diy') >= 0 || desc.indexOf('bột thạch cao nguyên liệu') >= 0 || desc.indexOf('khuôn silicone') >= 0;
+        return sku.indexOf('bm-nl-') === 0 || sku.indexOf('vinnapas') >= 0 || clean.indexOf('nguyên liệu') >= 0 || clean.indexOf('bột thạch cao') >= 0 || clean.indexOf('xi măng trắng') >= 0 || clean.indexOf('phụ gia') >= 0 || clean.indexOf('vinnapas') >= 0 || clean.indexOf('metakaolin') >= 0 || clean.indexOf('calcium stearate') >= 0 || clean.indexOf('khuôn') >= 0 || clean.indexOf('diy') >= 0 || desc.indexOf('bột thạch cao nguyên liệu') >= 0 || desc.indexOf('khuôn silicone') >= 0;
       }
       var expr = String(col.filterKeyword || col.name || '').toLowerCase().replace(/\\bvà\\b/g, '|');
       var toks = expr.split(/[|,;/+&]+/).map(function(t) { return t.trim(); }).filter(function(t) { return t.length >= 2; });
@@ -6267,10 +6268,12 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (!activeType || activeType === 'all') return true;
       var t = String((p && (p.cleanTitle || p.name)) || '').toLowerCase();
       var sku = String((p && p.sku) || '').toLowerCase();
-      if (activeType === 'nen') return /nến bơ|tealight|nến sáp/.test(t) || sku.indexOf('-tea-') >= 0;
-      if (activeType === 'khay') return /khay|đế nến|chân nến/.test(t);
-      if (activeType === 'hu') return /hũ|cốc/.test(t);
-      if (activeType === 'decor') return /decor|trang trí|hoa sen|búp sen|chân nến/.test(t) && sku.indexOf('-tea-') < 0;
+      var isRaw = sku.indexOf('bm-nl-') === 0 || sku.indexOf('vinnapas') >= 0 || /bột thạch cao|xi măng trắng|phụ gia|bột tăng kết dính|bột kháng nước|metakaolin/.test(t);
+      if (activeType === 'nl') return isRaw;
+      if (activeType === 'nen') return !isRaw && (/nến bơ|tealight|nến sáp/.test(t) || sku.indexOf('-tea-') >= 0);
+      if (activeType === 'khay') return !isRaw && /khay|đế nến|đế hoa sen|chân nến/.test(t);
+      if (activeType === 'hu') return !isRaw && /hũ|cốc/.test(t);
+      if (activeType === 'decor') return !isRaw && /decor|trang trí|hoa sen|búp sen|chân nến|trái tim/.test(t) && sku.indexOf('-tea-') < 0;
       return true;
     }
     function selectV7Swatch(groupKey, prodId) {
@@ -6302,15 +6305,19 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         var cur = g.items.find(function(x) { return x.id === selId; }) || g.items[0];
         var pHref = '/san-pham/' + esc(cur.seoSlug || cur.sku || 'san-pham') + '/';
         var subLine = cur.dimensionsLabel || (cur.unit ? ('Đơn vị: ' + cur.unit) : 'Chế tác thủ công');
+        var swHexes = g.items.map(function(it) { return v7SwatchColorHex(it.variantLabel); });
+        var uniqueHexCount = new Set(swHexes.filter(Boolean)).size;
+        var useColorDots = swHexes.every(Boolean) && uniqueHexCount === g.items.length;
         var swHtml = g.items.length > 1
-          ? '<div class="v7-swatches">' + g.items.map(function(it) {
-              var hex = v7SwatchColorHex(it.variantLabel);
+          ? '<div class="v7-swatches">' + g.items.map(function(it, sIdx) {
+              var hex = swHexes[sIdx];
               var isAct = it.id === cur.id;
-              if (hex) {
+              if (useColorDots && hex) {
                 return '<button type="button" class="v7-sw' + (isAct ? ' active' : '') + '" title="' + esc(it.variantLabel || it.sku) + '" aria-label="' + esc(it.variantLabel || it.sku) + '" onclick="selectV7Swatch(\\'' + jsAttr(g.key) + '\\',\\'' + jsAttr(it.id) + '\\')"><i style="background:' + hex + '"></i></button>';
               }
-              return '<button type="button" class="gs-pill' + (isAct ? ' active' : '') + '" style="min-height:24px;padding:0 8px;font-size:11px;" onclick="selectV7Swatch(\\'' + jsAttr(g.key) + '\\',\\'' + jsAttr(it.id) + '\\')">' + esc(it.variantLabel || it.sku) + '</button>';
-            }).join('') + '<span class="v7-sw-lbl">' + esc(cur.variantLabel || '') + '</span></div>'
+              var pillTxt = String(it.variantLabel || it.sku).replace(/^Trắng\s*,\s*/i, '').trim() || it.variantLabel || it.sku;
+              return '<button type="button" class="gs-pill' + (isAct ? ' active' : '') + '" style="min-height:24px;padding:0 8px;font-size:11px;" onclick="selectV7Swatch(\\'' + jsAttr(g.key) + '\\',\\'' + jsAttr(it.id) + '\\')">' + esc(pillTxt) + '</button>';
+            }).join('') + (useColorDots ? '<span class="v7-sw-lbl">' + esc(cur.variantLabel || '') + '</span>' : '') + '</div>'
           : '<div class="v7-swatches"><span class="v7-sw-lbl" style="margin:0;">' + esc(cur.variantLabel || cur.stockLabel || 'Sẵn sàng đặt') + '</span></div>';
         var swSeoLinks = g.items.length > 1
           ? '<span class="sr-only">' + g.items.map(function(it) { return '<a href="/san-pham/' + esc(it.seoSlug || it.sku || 'san-pham') + '/">' + esc(g.title + (it.variantLabel ? ' ' + it.variantLabel : '')) + '</a>'; }).join(' ') + '</span>'
