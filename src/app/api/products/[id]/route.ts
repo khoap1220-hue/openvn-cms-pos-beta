@@ -306,7 +306,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const nameChanged =
       name !== undefined && typeof name === 'string' && Boolean(name.trim()) && name.trim() !== existing.name
     const imageChanged = imageInput !== undefined && imageInput !== (existing.image || null)
-    const syncImageToShopee = body.syncImageToShopee !== false
+    const syncImageToShopee = body.syncImageToShopee === true
 
     if (existing.attributes || imageChanged || nameChanged) {
       try {
@@ -314,9 +314,11 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
           ? (JSON.parse(existing.attributes) as Record<string, unknown>)
           : ({} as Record<string, unknown>)
         let attrsMutated = false
+        const shopeeItemId = String(latestAttrs.shopeeItemId || '').trim()
+        const shopeeModelId = String(latestAttrs.shopeeModelId || '').trim()
 
         if (nameChanged) {
-          if (!latestAttrs.lastSyncedShopeeName && latestAttrs.shopeeItemId && existing.name) {
+          if (!latestAttrs.lastSyncedShopeeName && shopeeItemId && existing.name) {
             latestAttrs.lastSyncedShopeeName = existing.name
           }
           latestAttrs.cmsCustomName = true
@@ -327,12 +329,18 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         if (imageChanged) {
           latestAttrs.cmsCustomImage = Boolean(imageInput)
           latestAttrs.lastCmsImageUpdatedAt = new Date().toISOString()
-          latestAttrs.pendingCdnOffload = Boolean(imageInput && imageInput.startsWith('data:image/'))
+          if (!shopeeItemId) {
+            // Media chỉnh/thêm cho SP CMS chỉ giữ trên Web/kênh riêng — không đẩy lên Shopee
+            latestAttrs.mediaScope = 'WEB_CMS_ONLY'
+            latestAttrs.pendingCdnOffload = false
+          } else {
+            latestAttrs.pendingCdnOffload = Boolean(
+              imageInput && imageInput.startsWith('data:image/') && syncImageToShopee
+            )
+          }
           attrsMutated = true
         }
 
-        const shopeeItemId = String(latestAttrs.shopeeItemId || '').trim()
-        const shopeeModelId = String(latestAttrs.shopeeModelId || '').trim()
         if (shopeeItemId) {
           const shopeeListing = currentListings.find((l) => l.channel.key === 'SHOPEE')
           const currentShopeePrice = shopeeListing?.price ?? null
@@ -683,8 +691,9 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
           }
         }
 
-        // Nếu ảnh sản phẩm đang ở chế độ dự phòng Micro-WebP (data:image/...), tự động đẩy ngầm lên Shopee Media CDN để giải phóng DB về con trỏ 75 bytes
-        if (product.image && product.image.startsWith('data:image/')) {
+        // Chỉ đẩy ảnh ngầm lên Shopee Media CDN khi SP có liên kết shopeeItemId VÀ được bật syncImageToShopee tường minh;
+        // mọi SP/media thêm từ CMS chỉ giữ trên Web/kênh riêng.
+        if (product.image && product.image.startsWith('data:image/') && syncImageToShopee) {
           bgTasks.push(
             (async () => {
               try {
@@ -693,6 +702,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
                   : ({} as Record<string, unknown>)
                 const sItemId = String(parsedAttrs.shopeeItemId || '').trim()
                 const sModelId = String(parsedAttrs.shopeeModelId || '').trim()
+                if (!sItemId || parsedAttrs.mediaScope === 'WEB_CMS_ONLY') return
                 const res = await fetch(`${process.env.SHOPEE_SYNC_PORT ? `http://127.0.0.1:${process.env.SHOPEE_SYNC_PORT}` : 'http://127.0.0.1:51898'}/shopee/upload-image`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
@@ -701,7 +711,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
                     filename: `${product.sku}.webp`,
                     shopeeItemId: sItemId,
                     shopeeModelId: sModelId,
-                    syncToShopee: Boolean(sItemId) && syncImageToShopee,
+                    syncToShopee: true,
                   }),
                   signal: AbortSignal.timeout(7000),
                 })

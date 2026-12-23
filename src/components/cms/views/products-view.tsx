@@ -336,7 +336,7 @@ export function ProductsView({
   const [syncingChannelStockId, setSyncingChannelStockId] = useState<string | null>(null)
   const [syncingChannelStatusId, setSyncingChannelStatusId] = useState<string | null>(null)
   const [uploadingImage, setUploadingImage] = useState(false)
-  const [syncImageToShopee, setSyncImageToShopee] = useState(true)
+  const [syncImageToShopee, setSyncImageToShopee] = useState(false)
   const [imageStorageInfo, setImageStorageInfo] = useState<string | null>(null)
   const productImageInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -1058,7 +1058,7 @@ export function ProductsView({
     setEditing(null)
     setEditingListings([])
     setImageStorageInfo(null)
-    setSyncImageToShopee(true)
+    setSyncImageToShopee(false)
     setForm(EMPTY_FORM)
     setDialogOpen(true)
   }
@@ -1067,7 +1067,7 @@ export function ProductsView({
     setEditing(p)
     setEditingListings(p.listings ?? [])
     setImageStorageInfo(null)
-    setSyncImageToShopee(true)
+    setSyncImageToShopee(false)
     // Giá kênh: listing có price → String(price), không có → '' (theo giá chung)
     const prices: Record<string, string> = {}
     for (const l of p.listings ?? []) {
@@ -1320,6 +1320,19 @@ export function ProductsView({
         }
       }
 
+      // Sản phẩm / media thêm từ CMS chỉ giữ trên Web/kênh riêng — tuyệt đối không tải lên Shopee CDN nếu không chọn tường minh trên SP đã liên kết.
+      if (!shopeeItemId || !syncImageToShopee) {
+        if (microDataUrl) {
+          const kb = (microDataUrl.length / 1024).toFixed(1)
+          setImageStorageInfo(`Nội bộ Web / CMS (${kb} KB · Không đẩy Shopee)`)
+          toast({
+            title: 'Đã lưu ảnh nội bộ Web / CMS',
+            description: `Chỉ dùng cho website quảng cáo / kênh riêng (${kb} KB) — không tải lên Shopee. Nhớ bấm "Lưu" để áp dụng.`,
+          })
+        }
+        return
+      }
+
       const res = await apiPost<{
         ok: boolean
         url: string
@@ -1332,7 +1345,7 @@ export function ProductsView({
         filename: file.name,
         shopeeItemId,
         shopeeModelId,
-        syncToShopee: Boolean(shopeeItemId) && syncImageToShopee,
+        syncToShopee: true,
       })
 
       if (res.url) {
@@ -3553,7 +3566,7 @@ export function ProductsView({
                         </label>
                       ) : (
                         <span className="rounded bg-sky-100 px-2 py-0.5 text-[10px] font-semibold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
-                          SP không liên kết Sàn · Lưu CDN siêu nhẹ (Không tạo SP trên sàn)
+                          Chỉ giữ trên Web / CMS (Quảng cáo & kênh riêng · Không đẩy Shopee)
                         </span>
                       )}
                     </div>

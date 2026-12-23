@@ -3369,34 +3369,9 @@ export async function POST(req: NextRequest) {
               ? p.image
               : undefined
 
-        // Nếu sản phẩm KHÔNG liên kết Shopee nhưng có ảnh Micro-WebP dự phòng cần offload lên Shopee Media CDN
+        // BẤT BIẾN: Sản phẩm & media thêm từ CMS (không liên kết Shopee) chỉ giữ trên Web/kênh riêng — tuyệt đối không đẩy lên Shopee CDN.
         const isLinkedShopee = Boolean(shopeeItemId && shopeeItemId !== '0')
         if (!isLinkedShopee) {
-          if (targetImage && (isMicroWebp || hasPendingCdn)) {
-            const outboxId = explicitByProductId.get(p.id) || `IMAGE_OFFLOAD_${p.id}_${Date.now()}`
-            jobs.push({
-              outboxId,
-              productId: p.id,
-              sku: p.sku,
-              name: p.name,
-              shopeeItemId: '',
-              shopeeModelId: '',
-              locationId: 'VNZ',
-              targetStock: Math.max(0, p.stock),
-              lastSyncedStock: Math.max(0, p.stock),
-              targetPrice: p.sellPrice,
-              lastSyncedPrice: p.sellPrice,
-              targetUnlisted: false,
-              lastSyncedUnlisted: false,
-              targetImage,
-              stockDrifted: false,
-              priceDrifted: false,
-              unlistedDrifted: false,
-              explicitUnlistIntent: false,
-              imageDrifted: true,
-              idempotencyKey: `IMAGE_OFFLOAD_${p.id}_${p.sku}`,
-            })
-          }
           continue
         }
 

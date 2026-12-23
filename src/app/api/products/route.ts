@@ -303,8 +303,21 @@ export async function POST(req: NextRequest) {
         initialAttrs = { ...(body.attributes as Record<string, unknown>) }
       }
     }
+    const hasShopeeItemId = Boolean(String(initialAttrs.shopeeItemId || '').trim())
+    const explicitSyncImageToShopee = body.syncImageToShopee === true
     initialAttrs.cmsCustomImage = Boolean(imageInput)
-    initialAttrs.pendingCdnOffload = Boolean(imageInput && imageInput.startsWith('data:image/'))
+    if (!hasShopeeItemId) {
+      // Sản phẩm & media thêm từ CMS chỉ giữ trên Web/kênh riêng — không đẩy lên Shopee
+      initialAttrs.mediaScope = 'WEB_CMS_ONLY'
+      initialAttrs.pendingCdnOffload = false
+      initialAttrs.pendingOutboxSync = false
+    } else {
+      initialAttrs.pendingCdnOffload = Boolean(
+        imageInput &&
+          imageInput.startsWith('data:image/') &&
+          (initialAttrs.pendingCdnOffload === true || explicitSyncImageToShopee)
+      )
+    }
 
     const product = await db.product.create({
       data: {
@@ -328,7 +341,9 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    if (imageInput && imageInput.startsWith('data:image/')) {
+    // Chỉ đẩy ảnh ngầm lên Shopee Media CDN khi SP có liên kết shopeeItemId VÀ bật syncImageToShopee tường minh;
+    // sản phẩm & media thêm từ CMS chỉ giữ trên Web/kênh riêng (quảng cáo/bán trực tiếp).
+    if (imageInput && imageInput.startsWith('data:image/') && hasShopeeItemId && explicitSyncImageToShopee) {
       void (async () => {
         try {
           const res = await fetch(`${process.env.SHOPEE_SYNC_PORT ? `http://127.0.0.1:${process.env.SHOPEE_SYNC_PORT}` : 'http://127.0.0.1:51898'}/shopee/upload-image`, {
@@ -337,9 +352,9 @@ export async function POST(req: NextRequest) {
             body: JSON.stringify({
               dataUrl: imageInput,
               filename: `${product.sku}.webp`,
-              shopeeItemId: '',
-              shopeeModelId: '',
-              syncToShopee: false,
+              shopeeItemId: String(initialAttrs.shopeeItemId || '').trim(),
+              shopeeModelId: String(initialAttrs.shopeeModelId || '').trim(),
+              syncToShopee: true,
             }),
             signal: AbortSignal.timeout(7000),
           })
