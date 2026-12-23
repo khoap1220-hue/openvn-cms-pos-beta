@@ -727,8 +727,9 @@ export function generateIdeaLibraryPageHtml(snapshot) {
       {
         '@type': 'CollectionPage',
         name: `Thư viện ý tưởng phối quà & nến thủ công — ${meta.brandName}`,
-        description:
-          'Tuyển tập clip ngắn và ý tưởng phối hũ Búp Sen, khay thạch cao oval và nến bơ thực vật, hỗ trợ tính giá sỉ tự động 1 đến 500 phần.',
+        description: meta.wsAllowed
+          ? 'Tuyển tập clip ngắn và ý tưởng phối hũ Búp Sen, khay thạch cao oval và nến bơ thực vật, hỗ trợ tính giá sỉ tự động 1 đến 500 phần.'
+          : 'Tuyển tập clip ngắn và ý tưởng phối hũ Búp Sen, khay thạch cao oval và nến bơ thực vật, hỗ trợ ước tính chi phí bộ quà 1 đến 500 phần.',
         url: canonicalUrl,
       },
     ],
@@ -945,7 +946,7 @@ export function generateIdeaLibraryPageHtml(snapshot) {
       ideas.push({
         id: 'sku-' + p.sku.toLowerCase(),
         title: p.name + (p.variant ? ' · ' + p.variant : ''),
-        desc: 'Mẫu thủ công mã ' + p.sku + ' · Niêm yết ' + fmtVND(p.price) + '/' + p.unit + '. Có thể gộp tự do từ 10 sản phẩm để hưởng chiết khấu sỉ tận xưởng.',
+        desc: 'Mẫu thủ công mã ' + p.sku + ' · Niêm yết ' + fmtVND(p.price) + '/' + p.unit + (CAT.wsEnabled ? '. Có thể gộp tự do từ 10 sản phẩm để hưởng chiết khấu sỉ tận xưởng.' : '. Mua sỉ vui lòng liên hệ trực tiếp qua Zalo.'),
         skus: [p.sku],
         img: p.img,
         topics: [p.type]
@@ -994,7 +995,7 @@ export function generateIdeaLibraryPageHtml(snapshot) {
             var p = pair[0], q = pair[1];
             return '<div class="gf-row">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" />' : '<span></span>') + '<div><strong>' + esc(p.name) + '</strong><div style="font-size:12px;color:var(--muted);">' + q + ' × ' + esc(p.variant || p.unit) + '</div></div><strong>' + fmtVND(netPrice(p.price * q, bill.qty)) + '</strong></div>';
           }).join('') +
-          '<div class="gf-sum"><div style="display:flex;justify-content:space-between;align-items:center;font-size:15px;"><span>Tạm tính ' + curN + ' phần</span><strong style="font-size:18px;">' + fmtVND(bill.total) + '</strong></div><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:5px;"><span>≈ ' + fmtVND(Math.round(bill.total / curN)) + ' / phần</span><span>' + (d > 0 ? ('Đã giảm sỉ ' + d + '%') : 'Giá bán lẻ') + '</span></div></div>' +
+          '<div class="gf-sum"><div style="display:flex;justify-content:space-between;align-items:center;font-size:15px;"><span>Tạm tính ' + curN + ' phần</span><strong style="font-size:18px;">' + fmtVND(bill.total) + '</strong></div><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:5px;"><span>≈ ' + fmtVND(Math.round(bill.total / curN)) + ' / phần</span><span>' + (d > 0 ? ('Đã giảm sỉ ' + d + '%') : (CAT.wsEnabled ? 'Giá bán lẻ' : 'Liên hệ báo giá SL lớn')) + '</span></div></div>' +
           '<button type="button" id="gfAddBtn" class="btn btn-pri" style="width:100%;">+ Thêm vào Giỏ hàng / Sổ dự tính</button>' +
           (recipeKey === 'sen' ? '<a href="/?tab=GIFT_STUDIO&gs=PAIR" style="display:block;text-align:center;color:var(--brown);font-size:13.5px;font-weight:600;margin-top:12px;">Đổi màu hũ và khay →</a>' : '');
         dlg.querySelector('#gfClose').onclick = function() { dlg.close(); };
@@ -1168,8 +1169,9 @@ export function generateIdeaLibraryPageHtml(snapshot) {
   return buildSharedSubpageLayoutHtml({
     ...meta,
     pageTitle: `Thư viện ý tưởng & Clip phối quà | ${meta.brandName}`,
-    metaDescription:
-      'Xem clip ngắn và ý tưởng phối bộ quà hũ Búp Sen, khay oval, nến bơ thủ công. Chọn làm theo mẫu 1–500 phần và tự tính chiết khấu giá sỉ tận xưởng.',
+    metaDescription: meta.wsAllowed
+      ? 'Xem clip ngắn và ý tưởng phối bộ quà hũ Búp Sen, khay oval, nến bơ thủ công. Chọn làm theo mẫu 1–500 phần và tự tính chiết khấu giá sỉ tận xưởng.'
+      : 'Xem clip ngắn và ý tưởng phối bộ quà hũ Búp Sen, khay oval, nến bơ thủ công. Liên hệ trực tiếp xưởng để được tư vấn và báo giá theo số lượng.',
     canonicalUrl,
     ogImage: `https://${meta.domain}/sf-v7/img/hero-sen-khay.jpg`,
     structuredDataObj,
@@ -1387,7 +1389,7 @@ export function generateLotusShowcasePageHtml(snapshot) {
         : (n + ' × ' + r.name + ' · ' + sTxt);
       document.getElementById('senAdvice').textContent = diy
         ? 'Danh sách gợi ý. Xưởng sẽ xác nhận vật liệu, định lượng và giá theo quy cách.'
-        : 'Hỏi xưởng về kích thước, giá theo số lượng (sỉ từ 10 SP) và thời gian chuẩn bị.';
+        : 'Hỏi xưởng qua Zalo về kích thước, giá số lượng lớn và thời gian chuẩn bị.';
       document.getElementById('prepareQuoteBtn').disabled = diy && !needed.length;
     }
     function render(first) {

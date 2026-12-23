@@ -459,6 +459,10 @@ async function main() {
       'CORS Preflight cho phép https://bomocdecor.vn gọi trực tiếp sang CMS Backend'
     )
 
+    // Temporarily enable wholesale inside Suite 3..10 engine tests (finally restores origWebCred!)
+    await saveStorefrontConfigForCurrentCms({ wholesaleEnabled: true })
+    invalidateApiCache('storefront:')
+
     const sfRes = await publicStorefrontGet(
       new NextRequest('http://localhost:3010/api/public/storefront', {
         headers: { Origin: 'https://bomocdecor.vn' },
@@ -2304,6 +2308,25 @@ async function main() {
       config: { customDomain: 'annhientra.vn', wholesaleEnabled: false },
       products: [{ sku: 'TEA-01', name: 'Ấm Tử Sa' }],
     })
+    const noWsSnapshot = {
+      ...livePubData,
+      config: { ...livePubData.config, wholesaleEnabled: false },
+      products: livePubData.products.map((p) => ({ ...p, wholesalePrices: [] })),
+    }
+    const noWsHomeHtml = generateStandaloneStorefrontHtml(noWsSnapshot)
+    const noWsContactHtml = generateContactSeoPageHtml(noWsSnapshot)
+    const noWsLlmsText = generateLlmsTxt(noWsSnapshot, false)
+    const noWsSitemapXml = generateStorefrontSitemapXml(noWsSnapshot)
+    const noWsHomeMarkup = noWsHomeHtml.replace(/<script[\s\S]*?<\/script>/gi, '')
+    const noWsValid =
+      !noWsSitemapXml.includes('/bang-gia-si/') &&
+      !noWsLlmsText.includes('/bang-gia-si/') &&
+      !noWsHomeMarkup.includes('Giá sỉ từ ') &&
+      !noWsHomeHtml.includes('Bảng Giá Sỉ &amp; Liên hệ') &&
+      noWsHomeMarkup.includes('Mua sỉ qua Zalo') &&
+      noWsHomeHtml.includes('Liên hệ Zalo báo giá') &&
+      !noWsContactHtml.includes('/bang-gia-si/') &&
+      !noWsContactHtml.includes('báo giá sỉ đại lý')
     const v7SubpagesMap: Record<string, string> = {
       'huong-dan-lam-nen-sen': generateDiyLotusCandlePageHtml(livePubData),
       'thu-vien': generateIdeaLibraryPageHtml(livePubData),
@@ -2422,7 +2445,8 @@ async function main() {
         !teaCmsSitemapXml.includes('/huong-dan-lam-nen-sen/') &&
         !teaCmsSitemapXml.includes('/thu-vien/') &&
         !teaCmsLlmsText.toLowerCase().includes('bơ mộc') &&
-        !teaCmsLlmsText.toLowerCase().includes('nến bơ'),
+        !teaCmsLlmsText.toLowerCase().includes('nến bơ') &&
+        noWsValid,
       'S10-SEO-STATIC-PAGES-MERCHANT-SCHEMA-IMAGE-SITEMAP-AND-AI-LLMS-TXT',
       `SEO & AI-GEO toàn diện: SSR tĩnh đủ 33/33 thẻ SP tại trang chủ, sinh riêng 33 trang SP + ${seoHubsLive.length} chuyên mục + /bang-gia-si/ + /lien-he/ có canonical độc lập, Google Merchant Schema + Image Sitemap + /llms.txt & /llms-full.txt chuẩn cho ChatGPT/Perplexity/Gemini/Claude (0 costPrice, cô lập đa CMS 100%)`
     )

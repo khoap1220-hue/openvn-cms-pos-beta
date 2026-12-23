@@ -1564,7 +1564,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fdfbf6" />
-  <title>${brandName} — Sản phẩm Thủ công, Bảng Giá Sỉ &amp; Liên hệ Chính thức (${domain})</title>
+  <title>${brandName} — ${wsAllowedInit ? 'Sản phẩm Thủ công, Bảng Giá Sỉ &amp; Liên hệ Chính thức' : 'Sản phẩm Thủ công &amp; Liên hệ Chính thức'} (${domain})</title>
   <meta name="description" content="${heroSub}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   ${safeGscMetaTag}
@@ -1939,18 +1939,18 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       background: #f7f5ee; border-top: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(3, 1fr); padding: clamp(22px, 2.2vw, 34px) clamp(18px, 5.5vw, 112px);
     }
-    .v7-promise-band button {
+    .v7-promise-band button, .v7-promise-band a {
       border: none; background: transparent; cursor: pointer; color: var(--brand);
-      display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px 16px; text-align: left;
+      display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px 16px; text-align: left; text-decoration: none;
     }
-    .v7-promise-band button + button { border-left: 1px solid #d6d7c8; }
+    .v7-promise-band > * + * { border-left: 1px solid #d6d7c8; }
     .v7-promise-band svg { width: 30px; height: 30px; color: #8a4a2f; flex-shrink: 0; }
     .v7-promise-band strong { display: block; font-size: 15px; font-weight: 600; color: var(--brand); }
     .v7-promise-band small { display: block; font-size: 13px; color: #625d52; }
     @media (max-width: 720px) {
       .v7-promise-band { grid-template-columns: 1fr; padding: 14px 20px; }
-      .v7-promise-band button { justify-content: flex-start; padding: 12px 0; }
-      .v7-promise-band button + button { border-left: none; border-top: 1px solid #d6d7c8; }
+      .v7-promise-band button, .v7-promise-band a { justify-content: flex-start; padding: 12px 0; }
+      .v7-promise-band > * + * { border-left: none; border-top: 1px solid #d6d7c8; }
     }
     /* Footer bottom hairline bar */
     .v7-end {
@@ -2874,7 +2874,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   <div class="topbar" id="announcementBar">${
     isBomocV7 && wsAllowedInit
       ? `<button type="button" onclick="switchTab('WHOLESALE')" style="border:none;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-weight:400;">${v7SprigSvg}<span>Giá sỉ từ ${minWsQtyInit} sản phẩm · Gộp nhiều mẫu và màu</span>${v7ArrSvg}</button>`
-      : escapeHtml(heroCopyInit.effectiveAnnouncementBar)
+      : isBomocV7 && !isClosedInit && safeInitZaloUrl
+        ? `<a href="${escapeHtml(safeInitZaloUrl)}" target="_blank" rel="noopener noreferrer" style="color:inherit;display:inline-flex;align-items:center;gap:9px;font-weight:400;">${v7SprigSvg}<span>Mua sỉ liên hệ trực tiếp qua Zalo</span>${v7ArrSvg}</a>`
+        : isBomocV7 && !isClosedInit
+          ? `<button type="button" onclick="switchTab('CONTACT')" style="border:none;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-weight:400;">${v7SprigSvg}<span>${escapeHtml(heroCopyInit.effectiveAnnouncementBar)}</span>${v7ArrSvg}</button>`
+          : escapeHtml(heroCopyInit.effectiveAnnouncementBar)
   }</div>
 
   <header>
@@ -3163,10 +3167,22 @@ export function generateStandaloneStorefrontHtml(snapshot) {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3"/></svg>
                 <span><strong>Số đo từng mẫu</strong><small>Xem cả lòng hũ và lòng khay</small></span>
               </button>
-              <button type="button" onclick="switchTab('WHOLESALE')">
+              ${
+                wsAllowedInit
+                  ? `<button type="button" onclick="switchTab('WHOLESALE')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
                 <span><strong>Giá sỉ từ ${minWsQtyInit} món</strong><small>Gộp nhiều mẫu và màu tùy ý</small></span>
-              </button>
+              </button>`
+                  : safeInitZaloUrl
+                    ? `<a href="${escapeHtml(safeInitZaloUrl)}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span><strong>Mua sỉ qua Zalo</strong><small>Nhắn Zalo báo giá riêng ↗</small></span>
+              </a>`
+                    : `<button type="button" onclick="switchTab('CONTACT')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span><strong>Đặt số lượng lớn</strong><small>Liên hệ xưởng báo giá riêng</small></span>
+              </button>`
+              }
               <button type="button" onclick="switchTab('CONTACT')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.5 7v10L12 22l9.5-5V7zM2.5 7l9.5 5 9.5-5M12 12v10M7 4.7 16.5 10v4"/></svg>
                 <span><strong>Đổi hàng nứt vỡ</strong><small>Trong 7 ngày nếu do vận chuyển</small></span>
@@ -3184,7 +3200,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         <div class="gs-head">
           <div>
             <h2 id="giftStudioHeading">Góc Phối Quà &amp; Tìm Theo Ngân Sách</h2>
-            <p>Tính toán trực tiếp từ bảng giá lẻ &amp; chiết khấu sỉ thực tế tại cửa hàng.</p>
+            <p>Tính toán trực tiếp từ bảng giá hiện hành tại cửa hàng.</p>
           </div>
           <div class="gs-switch" role="tablist" aria-label="Chế độ chọn quà">
             <button type="button" role="tab" id="gsTabPair" class="active" aria-selected="true" onclick="setGiftStudioMode('PAIR')">Phối màu bộ quà</button>
@@ -3307,8 +3323,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     <!-- TAB 4: TRACKING -->
     <section id="sec-TRACKING" class="hidden">
       <div class="panel panel-narrow">
-        <h2>Tra Cứu Đơn Hàng &amp; Yêu Cầu Báo Giá Sỉ</h2>
-        <p class="desc">Nhập mã đơn (VD: BM-WEB-... hoặc BM-SI-...) kèm số điện thoại đặt hàng để xem trạng thái.</p>
+        <h2>${wsAllowedInit ? 'Tra Cứu Đơn Hàng &amp; Yêu Cầu Báo Giá Sỉ' : 'Tra Cứu Đơn Hàng &amp; Yêu Cầu Liên Hệ'}</h2>
+        <p class="desc">${wsAllowedInit ? 'Nhập mã đơn (VD: BM-WEB-... hoặc BM-SI-...) kèm số điện thoại đặt hàng để xem trạng thái.' : 'Nhập mã đơn (VD: BM-WEB-...) kèm số điện thoại đặt hàng để xem trạng thái.'}</p>
         <form onsubmit="submitLookup(event)" class="form-grid">
           <div class="field full">
             <label for="lkCode">Mã đơn hàng / Mã yêu cầu *</label>
@@ -4302,6 +4318,9 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     }
 
     function switchTab(tab) {
+      if (tab === 'WHOLESALE' && !isWholesaleAllowed()) {
+        tab = 'CONTACT';
+      }
       var prevTab = STATE.tab;
       STATE.tab = tab;
       var heroSec = document.getElementById('heroSection');
@@ -5936,7 +5955,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           var hdrBrandTxt = isV7Body ? String(live.brand.brandName).replace(/\s*decor\s*$/i, '').trim() : live.brand.brandName;
           document.getElementById('brandNameHdr').textContent = hdrBrandTxt;
           document.getElementById('footerBrand').textContent = hdrBrandTxt;
-          document.title = live.brand.brandName + ' — Sản phẩm, Bảng Giá Sỉ & Liên hệ Chính thức';
+          document.title = live.brand.brandName + ((live.config && live.config.wholesaleEnabled !== false && !live.storefrontClosed) ? ' — Sản phẩm, Bảng Giá Sỉ & Liên hệ Chính thức' : ' — Sản phẩm Thủ công & Liên hệ Chính thức');
         }
         if (live.brand.workshopName) {
           document.getElementById('footerWorkshop').textContent = live.brand.workshopName;
@@ -5944,7 +5963,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       }
       if (live.config) {
         var copyLive = resolveHeroCopyClient(live);
-        document.getElementById('announcementBar').textContent = copyLive.effectiveAnnouncementBar;
+        var annEl = document.getElementById('announcementBar');
+        if (annEl && !(typeof annEl.querySelector === 'function' && annEl.querySelector('a,button'))) {
+          annEl.textContent = copyLive.effectiveAnnouncementBar;
+        }
         if (live.config.heroBadge) {
           document.getElementById('heroBadge').textContent = live.config.heroBadge;
           var subHdr = document.getElementById('brandSubHdr');
@@ -6619,7 +6641,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             '</div>' +
             '<div class="gs-summary">' +
               '<div class="gs-summary-row"><span>Tổng số sản phẩm (gộp mẫu)</span><strong>' + totalUnits + ' SP</strong></div>' +
-              '<div class="gs-summary-row"><span>Chiết khấu sỉ áp dụng</span><strong style="color:var(--brand);">' + (discPct > 0 ? ('-' + discPct + '% (tiết kiệm ' + fmtVND(saved) + ')') : 'Mua lẻ (từ 10 SP giảm sỉ)') + '</strong></div>' +
+              '<div class="gs-summary-row">' + (isWholesaleAllowed()
+                ? ('<span>Chiết khấu sỉ áp dụng</span><strong style="color:var(--brand);">' + (discPct > 0 ? ('-' + discPct + '% (tiết kiệm ' + fmtVND(saved) + ')') : 'Mua lẻ (từ 10 SP giảm sỉ)') + '</strong>')
+                : ('<span>Mua sỉ số lượng lớn?</span>' + ((STATE.data.config && STATE.data.config.contact && /^https:\\/\\//i.test(String(STATE.data.config.contact.zaloUrl || '').trim()))
+                    ? '<a href="' + esc(String(STATE.data.config.contact.zaloUrl).trim()) + '" target="_blank" rel="noopener noreferrer" style="color:#0068ff;font-weight:700;text-decoration:underline;">Liên hệ Zalo báo giá ↗</a>'
+                    : '<button type="button" class="link-btn" style="color:var(--brown);" onclick="switchTab(\\'CONTACT\\')">Liên hệ xưởng báo giá riêng →</button>'))) + '</div>' +
               '<div class="gs-summary-row"><span>Đơn giá mỗi bộ</span><strong>' + fmtVND(Math.round(finalTotal / batch)) + ' / bộ</strong></div>' +
               '<div class="gs-summary-row gs-summary-total"><span>Tạm tính ' + batch + ' bộ</span><span>' + fmtVND(finalTotal) + '</span></div>' +
             '</div>' +

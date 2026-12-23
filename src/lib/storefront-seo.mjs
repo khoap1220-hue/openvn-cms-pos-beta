@@ -203,8 +203,11 @@ export function resolveSeoCategoryHubs(snapshot) {
     const matched = products.filter((p) => matchesCollectionRuleSeo(p, col))
     if (matched.length === 0) continue
     const rawName = String(col.name || '').trim()
+    const wsAllowedHub = !isClosed && snapshot?.config?.wholesaleEnabled !== false
     let seoTitle = rawName
-    let seoDesc = `Tuyển chọn ${matched.length} sản phẩm ${rawName} chính hãng, đặt mua lẻ và chiết khấu giá sỉ trực tiếp tại xưởng.`
+    let seoDesc = wsAllowedHub
+      ? `Tuyển chọn ${matched.length} sản phẩm ${rawName} chính hãng, đặt mua lẻ và chiết khấu giá sỉ trực tiếp tại xưởng.`
+      : `Tuyển chọn ${matched.length} sản phẩm ${rawName} chính hãng tại xưởng — liên hệ trực tiếp để được tư vấn và báo giá số lượng lớn.`
     if (isCandleAtelier) {
       if (rawName === 'Nến' || col.filterKeyword === '__CANDLE_ONLY__') {
         seoTitle = 'Nến Bơ Thực Vật & Nến Tealight Không Khói'
@@ -720,7 +723,7 @@ export function generateLlmsTxt(snapshot, fullMode = false) {
     lines.push('')
     lines.push('## Hướng dẫn Thủ công, Thư viện Ý tưởng & Nguyên liệu Tự làm')
     lines.push(`- [Hướng dẫn Tự làm Nến Hoa Sen 4 bước](${baseUrl}/huong-dan-lam-nen-sen/): Video minh họa 4 bước, danh sách 5 món nguyên liệu trọn bộ / từng món và mẹo đúc nến an toàn.`)
-    lines.push(`- [Thư viện Ý tưởng & Clip phối quà](${baseUrl}/thu-vien/): Tuyển tập clip & ảnh phối bộ quà thủ công, tính chi phí 1–500 phần có chiết khấu sỉ tự động.`)
+    lines.push(`- [Thư viện Ý tưởng & Clip phối quà](${baseUrl}/thu-vien/): Tuyển tập clip & ảnh phối bộ quà thủ công, tính chi phí 1–500 phần${wsAllowed ? ' có chiết khấu sỉ tự động' : ''}.`)
     lines.push(`- [Mẫu Hoa Sen Hai Màu (Nến bơ · Nến sáp · Trang trí)](${baseUrl}/hoa-sen/): Chọn thành phẩm vàng trắng / hồng trắng hoặc chọn 6 nhóm nguyên liệu tự làm tại nhà.`)
     lines.push(`- [Nguyên liệu & Dụng cụ Đúc Nến Thủ công](${baseUrl}/nguyen-lieu/): 7 nhóm vật liệu sáp, bấc, khuôn silicone, màu hương, chén hũ và hộp quà tặng.`)
     lines.push(`- [Góc Thành Phẩm & Phối Quà Khách Hàng](${baseUrl}/goc-thanh-pham/): Bộ sưu tập mẫu phối thực tế và công cụ thử khung trưng bày cục bộ.`)
@@ -1072,7 +1075,9 @@ export function buildSharedSubpageLayoutHtml({
   ${
     wsAllowed
       ? `<div class="v7-top"><a href="/bang-gia-si/">${isBomocV7 ? v7SprigSvg : ''}<span>Giá sỉ từ 10 sản phẩm · Gộp nhiều mẫu và màu</span>${isBomocV7 ? v7ArrSvg : ''}</a></div>`
-      : ''
+      : safeZaloUrl
+        ? `<div class="v7-top"><a href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">${isBomocV7 ? v7SprigSvg : ''}<span>Mua sỉ vui lòng liên hệ trực tiếp qua Zalo</span>${isBomocV7 ? v7ArrSvg : ''}</a></div>`
+        : ''
   }
   <header class="hdr">
     <div class="hdr-wrap hdr-in">
@@ -1492,7 +1497,13 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
           </div>
           <div class="btn-row">
             <a class="btn btn-pri" href="/?sku=${encodeURIComponent(product.sku)}">Đặt mua trực tuyến ngay →</a>
-            ${wsAllowed ? `<a class="btn btn-out" href="/bang-gia-si/">Nhận báo giá sỉ / OEM</a>` : ''}
+            ${
+              wsAllowed
+                ? `<a class="btn btn-out" href="/bang-gia-si/">Nhận báo giá sỉ / OEM</a>`
+                : /^https:\/\//i.test(String(cfg.contact?.zaloUrl || '').trim())
+                  ? `<a class="btn btn-zalo" href="${escapeHtmlSeo(String(cfg.contact.zaloUrl).trim())}" target="_blank" rel="noopener noreferrer">Mua sỉ qua Zalo ↗</a>`
+                  : ''
+            }
             ${product.shopeeUrl ? `<a class="btn btn-out" href="${escapeHtmlSeo(product.shopeeUrl)}" target="_blank" rel="noopener">Xem trên Shopee ↗</a>` : ''}
           </div>
           <div style="font-size:12.5px;color:var(--muted);">
@@ -1828,12 +1839,16 @@ export function generateContactSeoPageHtml(snapshot) {
     <section class="card" style="margin-bottom:22px;">
       <span class="pill">Kết nối trực tiếp 24/7</span>
       <h1 style="margin-top:10px;">Thông Tin Liên Hệ &amp; Xưởng Chế Tác — ${escapeHtmlSeo(brandName)}</h1>
-      <p style="color:var(--muted);font-size:14px;">Hỗ trợ tư vấn chọn mẫu bán lẻ, báo giá sỉ đại lý / spa và thiết kế gia công hộp quà tặng doanh nghiệp (OEM) trên toàn quốc.</p>
+      <p style="color:var(--muted);font-size:14px;">${wsAllowed ? 'Hỗ trợ tư vấn chọn mẫu bán lẻ, báo giá sỉ đại lý / spa và thiết kế gia công hộp quà tặng doanh nghiệp (OEM) trên toàn quốc.' : 'Hỗ trợ tư vấn chọn mẫu, đặt hàng số lượng lớn và gia công quà tặng theo yêu cầu trên toàn quốc.'}</p>
       <div class="info-grid">${infoCards}</div>
       <div class="btn-row">
         ${safeZaloUrl ? `<a class="btn btn-zalo" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo trực tiếp ↗</a>` : ''}
         <a class="btn btn-pri" href="/?tab=CONTACT">Gửi tin nhắn tư vấn trực tuyến →</a>
-        ${wsAllowed ? `<a class="btn btn-out" href="/bang-gia-si/">Xem bảng giá sỉ &amp; OEM</a>` : ''}
+        ${
+          wsAllowed
+            ? `<a class="btn btn-out" href="/bang-gia-si/">Xem bảng giá sỉ &amp; OEM</a>`
+            : ''
+        }
         <a class="btn btn-out" href="/?tab=TRACKING">Tra cứu mã đơn hàng</a>
       </div>
       ${
@@ -1842,7 +1857,7 @@ export function generateContactSeoPageHtml(snapshot) {
               <img class="zalo-qr-img" src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR danh thiếp Zalo Thái Mỹ — Bơ Mộc Decor" width="204" height="257" loading="lazy" />
               <div class="zalo-qr-meta">
                 <h2>Quét mã Zalo trên điện thoại</h2>
-                <p>Mở ứng dụng Zalo, quét mã bên cạnh hoặc nhấn nút dưới để nhắn trực tiếp cho <strong>Thái Mỹ — Bơ Mộc Decor</strong> về đơn lẻ, chọn màu và báo giá sỉ OEM.</p>
+                <p>Mở ứng dụng Zalo, quét mã bên cạnh hoặc nhấn nút dưới để nhắn trực tiếp cho <strong>Thái Mỹ — Bơ Mộc Decor</strong> về đơn lẻ, chọn màu và ${wsAllowed ? 'báo giá sỉ OEM' : 'báo giá số lượng lớn'}.</p>
                 <div><a class="btn btn-zalo" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Mở Zalo trực tiếp ↗</a></div>
               </div>
             </div>`
@@ -1871,7 +1886,7 @@ export function generateContactSeoPageHtml(snapshot) {
     domain,
     cmsInstanceId: snapshot?.cmsInstanceId || 'default',
     pageTitle: `Liên hệ & Xưởng Chế Tác Chính Hãng | ${brandName}`,
-    metaDescription: `Kết nối trực tiếp với ${brandName}${cfg.contact?.address ? ` (${cfg.contact.address})` : ''}: tư vấn sản phẩm lẻ, đặt gia công quà tặng sỉ OEM và tra cứu đơn hàng 24/7.`.slice(
+    metaDescription: `Kết nối trực tiếp với ${brandName}${cfg.contact?.address ? ` (${cfg.contact.address})` : ''}: tư vấn sản phẩm, đặt số lượng lớn và tra cứu đơn hàng 24/7.`.slice(
       0,
       165
     ),
