@@ -52,3 +52,8 @@ export function generateCollectionSeoPageHtml(
 ): string
 export function generateWholesaleSeoPageHtml(snapshot: Record<string, unknown>): string
 export function generateContactSeoPageHtml(snapshot: Record<string, unknown>): string
+export function generateArticlesIndexPageHtml(snapshot: Record<string, unknown>): string
+export function generateArticleSeoPageHtml(
+  snapshot: Record<string, unknown>,
+  article: Record<string, unknown>
+): string

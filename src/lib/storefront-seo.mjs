@@ -535,6 +535,28 @@ export function generateStorefrontSitemapXml(snapshot) {
       })
     }
 
+    if (Array.isArray(snapshot?.articles) && snapshot.articles.length > 0) {
+      entries.push({
+        loc: `https://${domain}/bai-viet/`,
+        changefreq: 'weekly',
+        priority: '0.82',
+        lastmod,
+        images: [],
+      })
+      for (const art of snapshot.articles.slice(0, 60)) {
+        const aSlug = slugifyVietnameseSeo(art?.slug || art?.title || '')
+        if (!aSlug) continue
+        const cover = typeof art?.coverImage === 'string' && art.coverImage.startsWith('https://') ? art.coverImage : ''
+        entries.push({
+          loc: `https://${domain}/bai-viet/${encodeURIComponent(aSlug)}/`,
+          changefreq: 'monthly',
+          priority: '0.78',
+          lastmod: art?.publishedAt ? String(art.publishedAt).slice(0, 10) : lastmod,
+          images: cover ? [{ loc: cover, title: String(art.title || aSlug) }] : [],
+        })
+      }
+    }
+
     if (Array.isArray(snapshot?.products)) {
       for (const p of snapshot.products.slice(0, 200)) {
         if (!p?.sku) continue
@@ -728,6 +750,17 @@ export function generateLlmsTxt(snapshot, fullMode = false) {
   }
 
   const isBomocDomain = domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')
+  if (Array.isArray(snapshot?.articles) && snapshot.articles.length > 0) {
+    lines.push('')
+    lines.push('## Bài viết Hướng dẫn & Kinh nghiệm từ Xưởng')
+    lines.push(`- [Tổng hợp bài viết & kinh nghiệm](${baseUrl}/bai-viet/)`)
+    for (const art of snapshot.articles.slice(0, fullMode ? 30 : 12)) {
+      const aSlug = slugifyVietnameseSeo(art?.slug || art?.title || '')
+      if (!aSlug) continue
+      const aExcerpt = String(art?.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 180)
+      lines.push(`- [${String(art?.title || aSlug).trim()}](${baseUrl}/bai-viet/${aSlug}/)${aExcerpt ? `: ${aExcerpt}` : ''}`)
+    }
+  }
   if (isBomocDomain) {
     lines.push('')
     lines.push('## Hướng dẫn Thủ công, Thư viện Ý tưởng & Nguyên liệu Tự làm')
@@ -1014,7 +1047,24 @@ export function buildSharedSubpageLayoutHtml({
     @media (min-width:820px) { .pd-grid { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); } }
     .main-img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; border:1px solid var(--line); background:var(--mist); display:block; }
     .main-img.is-raw { object-fit:contain; background:#f8f5ef; padding:8px; }
-    @media (max-width:720px) { .main-img { max-height:46vh; width:100%; aspect-ratio:auto; object-fit:contain; background:#f8f5ef; } }
+    .pd-lead { color:var(--muted); font-size:14.5px; }
+    @media (max-width:720px) {
+      .card { padding:13px; }
+      .pd-grid { gap:12px; margin:2px 0 18px; }
+      .main-img { max-height:31vh; width:100%; aspect-ratio:auto; object-fit:contain; background:#f8f5ef; }
+      .thumbs { grid-template-columns:repeat(auto-fill,minmax(50px,1fr)); gap:6px; margin-top:7px; }
+      .badge-row { margin-bottom:6px; gap:6px; font-size:11px; }
+      .pill { padding:3px 8px; }
+      .pd-grid h1 { font-size:clamp(18.5px,5vw,23px); line-height:1.24; margin-bottom:5px; }
+      .pd-lead { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; font-size:12.5px; margin-bottom:4px; }
+      .price-box { padding:10px 12px; margin:8px 0; border-radius:12px; }
+      .price-now { font-size:21px; }
+      .btn-row { margin:8px 0; gap:7px; }
+      .btn-row .btn { min-height:40px; font-size:13.5px; padding:0 14px; }
+      .btn-row .btn-pri { min-width:170px; }
+      .var-links { gap:6px; margin:6px 0 8px; }
+      .var-link { padding:4px 10px; font-size:12px; }
+    }
     .thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:8px; margin-top:10px; }
     .thumb-btn { padding:0; border:2px solid var(--line); border-radius:10px; overflow:hidden; background:#f8f5ef; cursor:pointer; display:block; aspect-ratio:1/1; }
     .thumb-btn.active, .thumb-btn:focus-visible { border-color:var(--brand); outline:none; }
@@ -1313,12 +1363,26 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
   const matchedHub = (allHubs || []).find((h) => h.products.some((x) => x.id === product.id))
 
   const allProds = Array.isArray(snapshot?.products) ? snapshot.products : []
+  const isProdRaw =
+    /^bm-nl-/i.test(String(product.sku || '')) ||
+    /bột thạch cao|xi măng trắng|phụ gia|vinnapas|metakaolin|calcium stearate|khuôn/i.test(
+      String(product.cleanTitle || product.name || '')
+    )
+  const isItemRaw = (x) =>
+    /^bm-nl-/i.test(String(x?.sku || '')) ||
+    /bột thạch cao|xi măng trắng|phụ gia|vinnapas|metakaolin|calcium stearate|khuôn/i.test(
+      String(x?.cleanTitle || x?.name || '')
+    )
   const siblings = product.parentSku
     ? allProds.filter((x) => x.parentSku && x.parentSku === product.parentSku)
     : []
-  const related = allProds
-    .filter((x) => x.id !== product.id && (!product.parentSku || x.parentSku !== product.parentSku))
-    .slice(0, 4)
+  const relatedPool = allProds.filter(
+    (x) =>
+      x.id !== product.id &&
+      (!product.parentSku || x.parentSku !== product.parentSku) &&
+      isItemRaw(x) === isProdRaw
+  )
+  const related = (relatedPool.length > 0 ? relatedPool : allProds.filter((x) => x.id !== product.id && (!product.parentSku || x.parentSku !== product.parentSku))).slice(0, 4)
 
   const availUrl =
     product.availableToOrder !== false
@@ -1466,11 +1530,9 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
         </section>`
       : ''
 
-  const isProdRaw =
-    /^bm-nl-/i.test(String(product.sku || '')) ||
-    /bột thạch cao|xi măng trắng|phụ gia|vinnapas|metakaolin|calcium stearate|khuôn/i.test(
-      String(product.cleanTitle || product.name || '')
-    )
+  const pdStockLabel = isProdRaw
+    ? 'Sẵn nguyên liệu xưởng'
+    : product.stockLabel || 'Sẵn sàng đặt hàng'
   const bodyContentHtml = `
     <article class="card">
       <div class="pd-grid">
@@ -1494,7 +1556,7 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
         <div>
           <div class="badge-row">
             <span class="pill">SKU: ${escapeHtmlSeo(product.sku)}</span>
-            <span class="pill ok">${escapeHtmlSeo(product.stockLabel || 'Sẵn sàng đặt hàng')}</span>
+            <span class="pill ok">${escapeHtmlSeo(pdStockLabel)}</span>
           </div>
           <h1>${escapeHtmlSeo(fullName)}</h1>
           ${(() => {
@@ -1506,7 +1568,7 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
               firstLead.length <= 140
             const displayLead = isCapsRepeat ? String(parsed.leads[1] || '').trim() : firstLead
             return displayLead
-              ? `<p style="color:var(--muted);font-size:14.5px;">${escapeHtmlSeo(displayLead)}</p>`
+              ? `<p class="pd-lead">${escapeHtmlSeo(displayLead)}</p>`
               : ''
           })()}
           ${siblingsHtml}
@@ -1923,6 +1985,164 @@ export function generateContactSeoPageHtml(snapshot) {
       { label: 'Liên hệ', href: '/lien-he/' },
     ],
     bodyContentHtml,
+    shopeeUrl: cfg.contact?.shopeeUrl || '',
+    facebookUrl: cfg.contact?.facebookUrl || '',
+    tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: safeZaloUrl,
+  })
+}
+
+export function generateArticlesIndexPageHtml(snapshot) {
+  const cfg = snapshot?.config || {}
+  const domain = String(cfg.customDomain || 'bomocdecor.vn').trim()
+  const brandName = String(snapshot?.brand?.brandName || 'Bơ Mộc Decor').trim()
+  const workshopName = String(snapshot?.brand?.workshopName || '').trim()
+  const wsAllowed = cfg.wholesaleEnabled !== false
+  const articles = Array.isArray(snapshot?.articles) ? snapshot.articles : []
+  const canonicalUrl = `https://${domain}/bai-viet/`
+  const safeZaloUrl = /^https:\/\//i.test(String(cfg.contact?.zaloUrl || '').trim())
+    ? String(cfg.contact.zaloUrl).trim()
+    : ''
+
+  const cardsHtml = articles
+    .map((art) => {
+      const aSlug = slugifyVietnameseSeo(art?.slug || art?.title || '')
+      if (!aSlug) return ''
+      const dateStr = art?.publishedAt ? new Date(art.publishedAt).toLocaleDateString('vi-VN') : ''
+      const cover = typeof art?.coverImage === 'string' && art.coverImage.startsWith('https://') ? art.coverImage : ''
+      return `<a class="p-card" href="/bai-viet/${escapeHtmlSeo(aSlug)}/">
+        ${cover ? `<img src="${escapeHtmlSeo(cover)}" alt="${escapeHtmlSeo(art.title || aSlug)}" width="400" height="260" loading="lazy" referrerpolicy="no-referrer" />` : ''}
+        <div class="p-card-b">
+          ${dateStr ? `<small style="color:var(--muted);font-size:11.5px;">${escapeHtmlSeo(dateStr)}</small>` : ''}
+          <div class="p-card-t">${escapeHtmlSeo(art.title || aSlug)}</div>
+          ${art.excerpt ? `<p style="color:var(--muted);font-size:13px;line-height:1.5;margin:0;">${escapeHtmlSeo(String(art.excerpt).slice(0, 140))}</p>` : ''}
+        </div>
+      </a>`
+    })
+    .filter(Boolean)
+    .join('')
+
+  return buildSharedSubpageLayoutHtml({
+    brandName,
+    workshopName,
+    shopLogoUrl: cfg.banners?.shopLogoUrl || '',
+    domain,
+    cmsInstanceId: snapshot?.cmsInstanceId || 'default',
+    pageTitle: `Hướng dẫn & Kinh nghiệm | ${brandName}`,
+    metaDescription: `Bài viết hướng dẫn, kinh nghiệm phối decor, làm nến thủ công và chăm sóc sản phẩm chính thức từ ${brandName}.`.slice(0, 165),
+    canonicalUrl,
+    ogImage: cfg.banners?.coverBannerUrl || '',
+    structuredDataObj: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `Hướng dẫn & Kinh nghiệm — ${brandName}`,
+      url: canonicalUrl,
+    },
+    counterDevId: cfg.counterDevId || '',
+    counterUtcOffset: cfg.counterUtcOffset ?? 7,
+    cmsBackendOrigin: cfg.cmsBackendOrigin,
+    wsAllowed,
+    activeNav: 'LIBRARY',
+    breadcrumbs: [
+      { label: 'Trang chủ', href: '/' },
+      { label: 'Hướng dẫn & Kinh nghiệm', href: '/bai-viet/' },
+    ],
+    bodyContentHtml: `<section class="card"><h1>Hướng dẫn &amp; Kinh nghiệm từ ${escapeHtmlSeo(brandName)}</h1><p style="color:var(--muted);font-size:14px;">Chia sẻ kinh nghiệm làm nến, bảo quản đồ thạch cao và phối quà tặng từ xưởng.</p><div class="grid-cards">${cardsHtml || '<p style="color:var(--muted);">Chưa có bài viết nào được xuất bản.</p>'}</div></section>`,
+    shopeeUrl: cfg.contact?.shopeeUrl || '',
+    facebookUrl: cfg.contact?.facebookUrl || '',
+    tiktokUrl: cfg.contact?.tiktokUrl || '',
+    zaloUrl: safeZaloUrl,
+  })
+}
+
+export function generateArticleSeoPageHtml(snapshot, article) {
+  const cfg = snapshot?.config || {}
+  const domain = String(cfg.customDomain || 'bomocdecor.vn').trim()
+  const brandName = String(snapshot?.brand?.brandName || 'Bơ Mộc Decor').trim()
+  const workshopName = String(snapshot?.brand?.workshopName || '').trim()
+  const wsAllowed = cfg.wholesaleEnabled !== false
+  const aSlug = slugifyVietnameseSeo(article?.slug || article?.title || '')
+  const canonicalUrl = `https://${domain}/bai-viet/${aSlug}/`
+  const title = String(article?.title || aSlug).trim()
+  const rawBody = String(article?.content || '').trim()
+  const excerpt = String(article?.excerpt || rawBody.replace(/\s+/g, ' ').slice(0, 160)).trim()
+  const cover = typeof article?.coverImage === 'string' && article.coverImage.startsWith('https://') ? article.coverImage : ''
+  const dateStr = article?.publishedAt ? new Date(article.publishedAt).toLocaleDateString('vi-VN') : ''
+  const safeZaloUrl = /^https:\/\//i.test(String(cfg.contact?.zaloUrl || '').trim())
+    ? String(cfg.contact.zaloUrl).trim()
+    : ''
+
+  const renderedBlocks = rawBody
+    .replace(/\r\n/g, '\n')
+    .split(/\n{2,}/)
+    .map((blk) => blk.trim())
+    .filter(Boolean)
+    .map((blk) => {
+      if (blk.startsWith('### ')) return `<h3>${escapeHtmlSeo(blk.slice(4).trim())}</h3>`
+      if (blk.startsWith('## ')) return `<h2>${escapeHtmlSeo(blk.slice(3).trim())}</h2>`
+      if (blk.startsWith('# ')) return `<h2>${escapeHtmlSeo(blk.slice(2).trim())}</h2>`
+      const lines = blk.split('\n').map((l) => l.trim()).filter(Boolean)
+      if (lines.every((l) => /^[-*•]\s+/.test(l))) {
+        return `<ul class="spec-list">${lines.map((l) => `<li>${escapeHtmlSeo(l.replace(/^[-*•]\s+/, ''))}</li>`).join('')}</ul>`
+      }
+      return `<p style="font-size:15px;line-height:1.72;color:var(--text);margin-bottom:12px;">${escapeHtmlSeo(lines.join(' '))}</p>`
+    })
+    .join('\n')
+
+  return buildSharedSubpageLayoutHtml({
+    brandName,
+    workshopName,
+    shopLogoUrl: cfg.banners?.shopLogoUrl || '',
+    domain,
+    cmsInstanceId: snapshot?.cmsInstanceId || 'default',
+    pageTitle: `${title} | ${brandName}`,
+    metaDescription: excerpt.slice(0, 165),
+    canonicalUrl,
+    ogType: 'article',
+    ogImage: cover || cfg.banners?.coverBannerUrl || '',
+    structuredDataObj: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `https://${domain}/` },
+            { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `https://${domain}/bai-viet/` },
+            { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'Article',
+          headline: title,
+          description: excerpt,
+          image: cover || undefined,
+          datePublished: article?.publishedAt || undefined,
+          author: { '@type': 'Organization', name: brandName },
+          publisher: { '@type': 'Organization', name: brandName },
+          mainEntityOfPage: canonicalUrl,
+        },
+      ],
+    },
+    counterDevId: cfg.counterDevId || '',
+    counterUtcOffset: cfg.counterUtcOffset ?? 7,
+    cmsBackendOrigin: cfg.cmsBackendOrigin,
+    wsAllowed,
+    activeNav: 'LIBRARY',
+    breadcrumbs: [
+      { label: 'Trang chủ', href: '/' },
+      { label: 'Bài viết', href: '/bai-viet/' },
+      { label: title, href: `/bai-viet/${aSlug}/` },
+    ],
+    bodyContentHtml: `<article class="card">
+      ${dateStr ? `<div class="badge-row"><span class="pill">Cập nhật ${escapeHtmlSeo(dateStr)}</span></div>` : ''}
+      <h1>${escapeHtmlSeo(title)}</h1>
+      ${cover ? `<img src="${escapeHtmlSeo(cover)}" alt="${escapeHtmlSeo(title)}" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin:12px 0 18px;" loading="eager" referrerpolicy="no-referrer" />` : ''}
+      ${renderedBlocks}
+      <div class="btn-row" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);">
+        <a class="btn btn-pri" href="/">Xem sản phẩm từ xưởng →</a>
+        ${safeZaloUrl ? `<a class="btn btn-zalo" href="${escapeHtmlSeo(safeZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo tư vấn ↗</a>` : ''}
+      </div>
+    </article>`,
     shopeeUrl: cfg.contact?.shopeeUrl || '',
     facebookUrl: cfg.contact?.facebookUrl || '',
     tiktokUrl: cfg.contact?.tiktokUrl || '',

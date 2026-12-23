@@ -22,6 +22,8 @@ import {
   buildMerchantOfferSubgraph,
   buildProductSeoSlug,
   buildStorefrontFaqEntries,
+  generateArticlesIndexPageHtml,
+  generateArticleSeoPageHtml,
   generateCollectionSeoPageHtml,
   generateContactSeoPageHtml,
   generateLlmsTxt,
@@ -41,6 +43,8 @@ import {
 
 export {
   buildProductSeoSlug,
+  generateArticlesIndexPageHtml,
+  generateArticleSeoPageHtml,
   generateCollectionSeoPageHtml,
   generateContactSeoPageHtml,
   generateCustomerShowcasePageHtml,
@@ -355,7 +359,7 @@ export function normalizeSnapshotBanners(rawBanners, isEnabled) {
 
 async function buildCmsStorefrontSnapshot() {
   const prisma = getPrisma()
-  const [webCred, shopeeCred, settingsRows, categories, webChannel, rawProducts] =
+  const [webCred, shopeeCred, settingsRows, categories, webChannel, rawProducts, publishedPosts] =
     await Promise.all([
       prisma.integrationCredential.findUnique({ where: { provider: 'WEBSITE' } }),
       prisma.integrationCredential.findUnique({ where: { provider: 'SHOPEE' } }),
@@ -408,6 +412,23 @@ async function buildCmsStorefrontSnapshot() {
           },
         },
       }),
+      prisma.socialPost
+        .findMany({
+          where: { channel: 'WEBSITE', status: 'PUBLISHED' },
+          orderBy: { publishedAt: 'desc' },
+          take: 30,
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            excerpt: true,
+            content: true,
+            mediaUrls: true,
+            publishedAt: true,
+            updatedAt: true,
+          },
+        })
+        .catch(() => []),
     ])
 
   const settings = Object.fromEntries(settingsRows.map((r) => [r.key, r.value]))
@@ -774,7 +795,31 @@ async function buildCmsStorefrontSnapshot() {
     bankTransfer: resolvedBankTransfer,
     categories,
     products,
-    articles: [],
+    articles: (publishedPosts || [])
+      .filter((post) => {
+        const t = String(post.title || '').trim()
+        const s = String(post.slug || '').trim()
+        return Boolean(t) && !/^(__|smoke|test\b)/i.test(t) && !/^(__|smoke|test-)/i.test(s)
+      })
+      .map((post) => {
+        let coverImage = ''
+        try {
+          const parsedUrls = post.mediaUrls ? JSON.parse(post.mediaUrls) : []
+          const first = Array.isArray(parsedUrls) ? String(parsedUrls[0] || '').trim() : ''
+          if (/^https:\/\//i.test(first)) coverImage = first
+        } catch {
+          coverImage = ''
+        }
+        return {
+          id: post.id,
+          title: String(post.title || '').trim(),
+          slug: String(post.slug || '').trim(),
+          excerpt: String(post.excerpt || '').trim(),
+          content: String(post.content || '').trim(),
+          coverImage,
+          publishedAt: (post.publishedAt || post.updatedAt || new Date()).toISOString(),
+        }
+      }),
   }
 }
 
@@ -6386,7 +6431,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
               var pillTxt = String(it.variantLabel || it.sku).replace(/^Trắng\s*,\s*/i, '').trim() || it.variantLabel || it.sku;
               return '<button type="button" class="gs-pill' + (isAct ? ' active' : '') + '" style="min-height:24px;padding:0 8px;font-size:11px;" onclick="selectV7Swatch(\\'' + jsAttr(g.key) + '\\',\\'' + jsAttr(it.id) + '\\')">' + esc(pillTxt) + '</button>';
             }).join('') + (useColorDots ? '<span class="v7-sw-lbl">' + esc(cur.variantLabel || '') + '</span>' : '') + '</div>'
-          : '<div class="v7-swatches"><span class="v7-sw-lbl" style="margin:0;">' + esc(cur.variantLabel || cur.stockLabel || 'Sẵn sàng đặt') + '</span></div>';
+          : '<div class="v7-swatches"><span class="v7-sw-lbl" style="margin:0;">' + esc(g.isRaw ? 'Sẵn nguyên liệu xưởng' : (cur.variantLabel || cur.stockLabel || 'Sẵn sàng đặt')) + '</span></div>';
         var swSeoLinks = g.items.length > 1
           ? '<span class="sr-only">' + g.items.map(function(it) { return '<a href="/san-pham/' + esc(it.seoSlug || it.sku || 'san-pham') + '/">' + esc(g.title + (it.variantLabel ? ' ' + it.variantLabel : '')) + '</a>'; }).join(' ') + '</span>'
           : '';
@@ -6617,6 +6662,29 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       renderGiftStudio();
     }
 
+    function gsShortPillLabel(p) {
+      var rawT = formatDisplayTitleClient(p.cleanTitle || p.name, '').trim();
+      var base = rawT;
+      if (/búp sen/i.test(rawT)) base = 'Hũ Búp Sen';
+      else if (/sọc đứng nắp phẳng/i.test(rawT)) base = 'Hũ Sọc Đứng';
+      else if (/trụ sọc cao/i.test(rawT)) base = 'Hũ Sọc Cao';
+      else if (/trụ sọc lùn/i.test(rawT)) base = 'Hũ Sọc Lùn';
+      else if (/trụ trơn nắp/i.test(rawT)) base = 'Hũ Trụ Trơn';
+      else if (/cốc thạch cao trụ trơn/i.test(rawT)) base = 'Cốc Trụ Trơn';
+      else if (/oval/i.test(rawT)) base = 'Khay Oval';
+      else if (/trái tim/i.test(rawT)) base = 'Khay Trái Tim';
+      else if (/chân nến hoa sen/i.test(rawT)) base = 'Chân Nến Sen';
+      else if (/đế hoa sen/i.test(rawT)) base = 'Đế Hoa Sen';
+      else if (/hũ & khay decor mini/i.test(rawT)) base = 'Hũ/Khay Mini';
+      var v = String(p.variantLabel || '').trim();
+      v = v
+        .replace(/Trắng\s*,\s*Chống thấm phủ keo/i, 'Phủ keo')
+        .replace(/Trắng\s*,\s*Chống thấm nhẹ/i, 'Thấm nhẹ')
+        .replace(/Hoa sen 9cm/i, '9cm')
+        .trim();
+      return v ? (base + ' · ' + v) : base;
+    }
+
     function renderGiftStudio() {
       var pairBtn = document.getElementById('gsTabPair');
       var budgetBtn = document.getElementById('gsTabBudget');
@@ -6672,15 +6740,11 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             '</div>' +
             '<div style="font-size:12px;font-weight:700;color:var(--muted);">Chọn món 1 (' + jars.length + ' mẫu)</div>' +
             '<div class="gs-pills">' + jars.slice(0, 12).map(function(j) {
-              var shortName = formatDisplayTitleClient(j.cleanTitle || j.name, '').replace(/^Hũ Thạch Cao\s+/i, '').replace(/^Cốc Thạch Cao\s+/i, '').slice(0, 16).trim();
-              var lbl = j.variantLabel ? (shortName + ' · ' + j.variantLabel).slice(0, 30) : shortName;
-              return '<button type="button" class="gs-pill' + (j.id === jar.id ? ' active' : '') + '" onclick="gsSetJar(\\'' + jsAttr(j.id) + '\\')">' + esc(lbl) + '</button>';
+              return '<button type="button" class="gs-pill' + (j.id === jar.id ? ' active' : '') + '" onclick="gsSetJar(\\'' + jsAttr(j.id) + '\\')">' + esc(gsShortPillLabel(j)) + '</button>';
             }).join('') + '</div>' +
             '<div style="font-size:12px;font-weight:700;color:var(--muted);">Chọn món 2 (' + trays.length + ' mẫu)</div>' +
             '<div class="gs-pills">' + trays.slice(0, 10).map(function(t) {
-              var shortName = formatDisplayTitleClient(t.cleanTitle || t.name, '').replace(/^Khay Thạch Cao\s+/i, '').replace(/^Đế Nến Thạch Cao\s+/i, '').slice(0, 16).trim();
-              var lbl = t.variantLabel ? (shortName + ' · ' + t.variantLabel).slice(0, 30) : shortName;
-              return '<button type="button" class="gs-pill' + (t.id === tray.id ? ' active' : '') + '" onclick="gsSetTray(\\'' + jsAttr(t.id) + '\\')">' + esc(lbl) + '</button>';
+              return '<button type="button" class="gs-pill' + (t.id === tray.id ? ' active' : '') + '" onclick="gsSetTray(\\'' + jsAttr(t.id) + '\\')">' + esc(gsShortPillLabel(t)) + '</button>';
             }).join('') + '</div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;">' +
               '<label for="gsBatchInput" style="font-size:13px;font-weight:700;">Số bộ quà</label>' +
@@ -6933,6 +6997,24 @@ async function main() {
         generateWholesaleSeoPageHtml(snapshot),
         'utf8'
       )
+    }
+    if (Array.isArray(snapshot.articles) && snapshot.articles.length > 0) {
+      const artIdxDir = path.join(stageDir, 'bai-viet')
+      fs.mkdirSync(artIdxDir, { recursive: true })
+      fs.writeFileSync(path.join(artIdxDir, 'index.html'), generateArticlesIndexPageHtml(snapshot), 'utf8')
+      for (const art of snapshot.articles) {
+        const aSlug = String(art.slug || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+        if (!aSlug) continue
+        const aDir = path.join(artIdxDir, aSlug)
+        fs.mkdirSync(aDir, { recursive: true })
+        fs.writeFileSync(path.join(aDir, 'index.html'), generateArticleSeoPageHtml(snapshot, { ...art, slug: aSlug }), 'utf8')
+      }
     }
     if (domain === 'bomocdecor.vn' || domain.endsWith('.bomocdecor.vn')) {
       const v7Pages = [
