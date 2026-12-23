@@ -2098,7 +2098,8 @@ async function main() {
         dedupedHeaderSub === 'Xưởng đúc thủ công Bơ Mộc' &&
         liveStandaloneHtml.includes('--accent: #8c4f1e;') &&
         !liveStandaloneHtml.toLowerCase().includes('#0066cc') &&
-        liveStandaloneHtml.includes('<span>Sản phẩm (<span id="prodCountNav">'),
+        liveStandaloneHtml.includes('<span>Sản phẩm') &&
+        liveStandaloneHtml.includes('id="prodCountNav"'),
       'S6-UX-F07-F09-F10-F11-CATALOG-TITLES-VARIANTS-AND-WABISABI',
       'Bộ lọc DIY khớp đúng 10/10 SKU nguyên liệu (0 hũ/cốc lẫn vào), 0/33 thẻ lệch màu "Trắng Mộc", gom đúng 3 phân loại anh em trong Quick-View, làm sạch hậu tố "· Showroom" đa CMS & áp màu Wabi-Sabi #8c4f1e'
     )

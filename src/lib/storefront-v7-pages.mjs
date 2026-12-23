@@ -393,7 +393,7 @@ export function generateDiyLotusCandlePageHtml(snapshot) {
       </div>
     </dialog>
 
-    <dialog id="buyCheckDlg" class="v7-dlg" aria-label="Danh sách hỏi mua nguyên liệu">
+    <dialog id="buyCheckDlg" class="v7-dlg" role="dialog" aria-modal="true" aria-label="Danh sách hỏi mua nguyên liệu">
       <div class="kit-head">
         <h2 style="font-size:24px;">Danh sách hỏi mua</h2>
         <button type="button" id="closeBuyCheck" class="v7-x-btn" aria-label="Đóng danh sách">✕</button>
@@ -1279,7 +1279,8 @@ export function generateLotusShowcasePageHtml(snapshot) {
           <button type="button" data-kind="sap" aria-pressed="false">Nến sáp</button>
           <button type="button" data-kind="decor" aria-pressed="false">Trang trí</button>
         </div>
-        <p style="font-size:14.5px;color:var(--muted);">Có hai tông màu vàng trắng và hồng trắng. Ba dòng sản phẩm dùng chung ảnh minh họa kiểu dáng từ xưởng.</p>
+        <p style="font-size:14.5px;color:var(--muted);">Có hai tông màu vàng trắng và hồng trắng. Giá bán được báo theo loại hoa (nến bơ, nến sáp hoặc trang trí) và số lượng đặt — nhắn Zalo để xem ảnh cận từng dòng và báo giá nhanh. Ba dòng sản phẩm dùng chung ảnh minh họa kiểu dáng từ xưởng.</p>
+        ${meta.zaloUrl ? `<p style="margin-top:8px;"><a href="${escapeHtmlSeo(meta.zaloUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#0068ff;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;">Hỏi giá &amp; ảnh thật qua Zalo ↗</a></p>` : ''}
         <a id="seeLessonBar" class="sen-lesson-bar" href="/huong-dan-lam-nen-sen/">
           <span>▶</span><span>Xem cách đúc nến sáp và chọn mua trọn bộ →</span>
         </a>

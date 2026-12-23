@@ -1422,7 +1422,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 
   const footerHotlineHtml = cleanHotlineLd
     ? `<p id="footerHotline">Hotline / Zalo: ${escapeHtml(cleanHotlineLd)}</p>`
-    : `<p id="footerHotline"><button type="button" class="link-btn" onclick="switchTab('CONTACT')">Nhắn tin tư vấn trực tuyến 24/7 →</button></p>`
+    : `<p id="footerHotline"><button type="button" class="link-btn" onclick="switchTab('CONTACT')">Gửi tin nhắn tư vấn →</button></p>`
 
   const sfCfg = snapshot.config || {}
   const rawCounterId =
@@ -1646,8 +1646,6 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         -webkit-mask-image: linear-gradient(#000 66%, transparent 100%);
       }
     }
-    body.v7-mode #tab-PRODUCTS > span { font-size: 0; }
-    body.v7-mode #tab-PRODUCTS > span::before { content: "Sản phẩm"; font-size: clamp(13.5px, 0.96vw, 16px); }
     footer .footer-brand-row .v7-mark { color: #fff9eb !important; }
     .v7-photo.side {
       width: 65%; left: auto; right: 0; object-position: 50% 48%;
@@ -1837,7 +1835,12 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     .v7-over::before { content: ""; width: 32px; height: 1px; background: currentColor; }
     .v7-cat-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px, 2.2vw, 42px); }
     .v7-cat-head h2 { font-family: var(--lora); font-size: clamp(30px, 3.1vw, 54px); font-weight: 500; color: var(--brand); letter-spacing: -0.035em; line-height: 1.15; }
-    .v7-types { display: flex; flex-wrap: wrap; gap: clamp(16px, 2vw, 30px); }
+    .v7-types { display: flex; flex-wrap: wrap; gap: clamp(16px, 2vw, 30px); max-width: 100%; }
+    @media (max-width: 640px) {
+      .v7-types { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 18px; padding-bottom: 4px; width: 100%; }
+      .v7-types::-webkit-scrollbar { display: none; }
+      .v7-types button { flex: 0 0 auto; white-space: nowrap; }
+    }
     .v7-types button {
       border: none; background: transparent; padding: 8px 0; min-height: 40px; cursor: pointer;
       font-size: clamp(13.5px, 0.98vw, 16px); font-weight: 500; color: #556157;
@@ -1850,6 +1853,13 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     .v7-item { display: flex; flex-direction: column; min-width: 0; }
     .v7-cardpic { display: block; overflow: hidden; border-radius: 12px; background: #f2eee4; aspect-ratio: 1 / 1; }
     .v7-cardpic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .v7-cardpic.is-raw { background: #f8f5ef; padding: 6px; }
+    .v7-cardpic.is-raw img { object-fit: contain; }
+    .prod-img-wrap.is-raw { background: #f8f5ef; padding: 6px; }
+    .prod-img-wrap.is-raw img { object-fit: contain; }
+    .gs-stage-card img.is-raw, .gs-b-imgs img.is-raw { object-fit: contain; background: #f8f5ef; padding: 4px; }
+    .gs-summary { margin-bottom: 18px; }
+    #sec-GIFT_STUDIO .panel { padding-bottom: 76px; }
     .v7-cardpic:hover img { transform: scale(1.04); }
     .v7-item h3 { font-family: var(--lora); font-size: clamp(17px, 1.38vw, 23px); font-weight: 500; color: var(--brand); letter-spacing: -0.02em; margin: 14px 0 4px; line-height: 1.3; }
     .v7-item h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -2341,6 +2351,19 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       width: 100%; height: 42px;
       border: 1px solid var(--line); border-radius: 11px; padding: 0 38px 0 14px; background: #fff; font-size: 13.5px;
     }
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+    .v7-missing-banner {
+      margin: 14px clamp(16px, 5.5vw, 112px) 0;
+      padding: 14px 18px; border-radius: 14px;
+      background: #f2f7ff; border: 1px solid #c9ddff; color: #1e3a5f;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+      font-size: 13.5px;
+    }
+    .v7-missing-banner a {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 999px; background: #0068ff; color: #fff; font-weight: 600; text-decoration: none;
+    }
     .search-clear {
       position: absolute; top: 50%; right: 5px; transform: translateY(-50%);
       width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent;
@@ -2731,19 +2754,20 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       .toast { left: 12px; right: 12px; bottom: 92px; max-width: none; }
     }
     .v7-zalo-fab {
-      position: fixed; right: 18px; bottom: 20px; z-index: 52;
-      width: 50px; height: 50px; border-radius: 50%;
+      position: fixed; right: 14px; bottom: 16px; z-index: 52;
+      width: 44px; height: 44px; border-radius: 50%;
       background: #0068ff; color: #fff;
       display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 22px rgba(0, 104, 255, 0.3); border: 2px solid #fff;
+      box-shadow: 0 6px 18px rgba(0, 104, 255, 0.28); border: 2px solid #fff;
       transition: transform 0.16s ease, background 0.16s ease;
     }
     .v7-zalo-fab:hover { background: #0052cc; transform: translateY(-2px); color: #fff; }
-    body.has-zalo-fab .toast { bottom: 82px; }
+    body.has-zalo-fab .toast { bottom: 72px; }
+    body.has-zalo-fab footer { padding-bottom: 92px; }
     @media (max-width: 640px) {
-      .v7-zalo-fab { right: 14px; bottom: 18px; width: 48px; height: 48px; }
-      body.has-mobile-bar .v7-zalo-fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
-      body.has-zalo-fab .toast { bottom: 152px; }
+      .v7-zalo-fab { right: 12px; bottom: 14px; width: 42px; height: 42px; }
+      body.has-mobile-bar .v7-zalo-fab { bottom: calc(92px + env(safe-area-inset-bottom)); }
+      body.has-zalo-fab .toast { bottom: 148px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .v7-zalo-fab { transition: none; }
@@ -2909,7 +2933,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
 
       <nav class="nav-tabs" id="mainNavTabs" aria-label="Điều hướng chính">
         <button type="button" class="tab-btn active" id="tab-PRODUCTS" aria-current="page" onclick="closeV7Menu();switchTab('PRODUCTS')">
-          <span>Sản phẩm (<span id="prodCountNav">${snapshot.products.length}</span>)</span>
+          <span>${isBomocV7 ? `Sản phẩm<span id="prodCountNav" class="sr-only">${snapshot.products.length}</span>` : `Sản phẩm (<span id="prodCountNav">${snapshot.products.length}</span>)`}</span>
         </button>
         ${
           isBomocV7 && !isClosedInit
@@ -3061,6 +3085,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
   </section>
 
   <main class="container" id="mainContent">
+    <div id="missingRouteBanner" class="v7-missing-banner hidden" role="status">
+      <span id="missingRouteMsg">Không tìm thấy đường dẫn bạn vừa mở — mời bạn xem danh mục sản phẩm chính thức bên dưới.</span>
+      ${safeInitZaloUrl ? `<a href="${escapeHtml(safeInitZaloUrl)}" target="_blank" rel="noopener noreferrer">Nhắn Zalo báo giá ↗</a>` : ''}
+    </div>
     <!-- TAB 1: PRODUCTS -->
     <section id="sec-PRODUCTS" aria-labelledby="catalogSectionTitle">
       <h2 id="catalogSectionTitle" class="sr-only">Danh mục sản phẩm chính thức</h2>
@@ -3103,6 +3131,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
                 </div>
               </div>
               <div id="v7EditorialGrid" class="v7-tiles"></div>
+              <div class="prod-grid hidden" id="productGrid" style="margin-top:16px;">${ssrProductCardsHtml}</div>
               <div style="text-align:center;margin-top:34px;">
                 <button type="button" class="v7-more-btn" id="v7ToggleAllBtn" onclick="toggleV7FullCatalog()">Xem tất cả ${snapshot.products.length} phân loại <span aria-hidden="true">→</span></button>
               </div>
@@ -3190,7 +3219,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             </div>`
           : ''
       }
-      <div class="prod-grid${isBomocV7 && !isClosedInit ? ' hidden' : ''}" id="productGrid">${ssrProductCardsHtml}</div>
+      ${isBomocV7 && !isClosedInit ? '' : `<div class="prod-grid" id="productGrid">${ssrProductCardsHtml}</div>`}
       ${seoFaqSectionHtml}
     </section>
 
@@ -3277,7 +3306,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       <div class="two-col">
         <div class="panel">
           <h2>Thông Tin Liên Hệ &amp; Xưởng Sản Xuất</h2>
-          <p class="desc">Kết nối trực tiếp với xưởng chế tác và bộ phận chăm sóc khách hàng lẻ / đại lý sỉ.</p>
+          <p class="desc">${wsAllowedInit ? 'Kết nối trực tiếp với xưởng chế tác và bộ phận chăm sóc khách hàng lẻ / đại lý sỉ.' : 'Kết nối trực tiếp với xưởng chế tác để được tư vấn chọn mẫu và đặt hàng số lượng lớn (08:30 – 21:00).'}</p>
           <div id="contactDetailsList"></div>
         </div>
         <div class="panel">
@@ -3297,7 +3326,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
               <label for="ctTopic">Chủ đề cần hỗ trợ</label>
               <select id="ctTopic" name="contactTopic" class="select-box" style="height:40px;width:100%;">
                 <option value="Tư vấn mua lẻ & chọn mẫu">Tư vấn mua lẻ &amp; chọn mẫu</option>
-                <option value="Báo giá sỉ đại lý / Spa">Báo giá sỉ đại lý / Spa</option>
+                <option value="${wsAllowedInit ? 'Báo giá sỉ đại lý / Spa' : 'Báo giá số lượng lớn / Spa'}">${wsAllowedInit ? 'Báo giá sỉ đại lý / Spa' : 'Báo giá số lượng lớn / Spa'}</option>
                 <option value="Đặt gia công quà tặng doanh nghiệp (OEM)">Đặt gia công quà tặng doanh nghiệp (OEM)</option>
                 <option value="Hỗ trợ đơn hàng & đổi trả">Hỗ trợ đơn hàng &amp; đổi trả</option>
               </select>
@@ -4985,7 +5014,8 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         return qTokens.every(function(tk) { return hay.indexOf(tk) >= 0; });
       });
       if (sort === 'PRICE_ASC') list.sort(function(a, b) { return a.retailPrice - b.retailPrice; });
-      if (sort === 'PRICE_DESC') list.sort(function(a, b) { return b.retailPrice - a.retailPrice; });
+      else if (sort === 'PRICE_DESC') list.sort(function(a, b) { return b.retailPrice - a.retailPrice; });
+      else list.sort(function(a, b) { return (v7IsRawMaterial(a) ? 1 : 0) - (v7IsRawMaterial(b) ? 1 : 0); });
 
       if (!list.length) {
         grid.innerHTML = '<div class="panel" style="grid-column:1/-1;text-align:center;padding:40px;">' +
@@ -5013,16 +5043,17 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             (firstWs ? '<div class="ws-hint">Giá sỉ từ ' + firstWs.minQty + ' SP: <strong class="money">' + fmtVND(firstWs.unitPrice) + '</strong></div>' : '');
         }
         var addQty = (STATE.priceMode === 'WHOLESALE' && firstWs) ? firstWs.minQty : 1;
+        var isRawCard = v7IsRawMaterial(p);
         var pHref = '/san-pham/' + esc(p.seoSlug || p.sku || 'san-pham') + '/';
         return '<article class="prod-card">' +
-          '<a href="' + pHref + '" class="prod-img-wrap" aria-label="Xem nhanh ' + esc(cardTitle) + '" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(p.id) + '\\');}">' +
+          '<a href="' + pHref + '" class="prod-img-wrap' + (isRawCard ? ' is-raw' : '') + '" aria-label="Xem nhanh ' + esc(cardTitle) + '" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(p.id) + '\\');}">' +
             (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(cardTitle) + '" width="360" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' : '') +
             (p.variantLabel ? '<span class="badge-var">' + esc(p.variantLabel) + '</span>' : '') +
             (bestWs ? '<span class="badge-ws">Sỉ từ ' + fmtVND(bestWs.unitPrice) + '</span>' : '') +
           '</a>' +
           '<div class="prod-body">' +
             '<div>' +
-              '<div class="sku-line"><span class="stock-ok">' + esc(p.stockLabel || 'Sẵn sàng đặt') + '</span></div>' +
+              '<div class="sku-line"><span class="stock-ok">' + esc(isRawCard ? ('Nguyên liệu DIY · ' + (p.unit || 'túi')) : (p.stockLabel || 'Sẵn sàng đặt')) + '</span></div>' +
               '<h3 class="prod-title"><a href="' + pHref + '" class="prod-title-btn" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(p.id) + '\\');}">' + esc(cardTitle) + '</a></h3>' +
               (p.variantLabel ? '<div class="prod-var-txt">Phân loại: ' + esc(p.variantLabel) + '</div>' : '') +
             '</div>' +
@@ -5148,7 +5179,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           html: '<a href="' + esc(safeZalo) + '" target="_blank" rel="noopener noreferrer" style="color:#0068ff;text-decoration:underline;text-underline-offset:2px;">Nhắn Zalo ngay ↗</a>' +
             (isV7 ? '<div class="contact-zalo-qr"><img src="/sf-v7/img/zalo-qr.jpg" alt="Mã QR Zalo Thái Mỹ — Bơ Mộc Decor" width="112" height="141" loading="lazy" /><div style="flex:1;min-width:150px;font-size:12.5px;color:#2b4368;"><strong>Quét mã trên điện thoại</strong><br/>Mở Zalo quét QR hoặc nhấn link bên trên để gặp trực tiếp xưởng.</div></div>' : '')
         } : null,
-        (!c.hotline && !safeZalo) ? { highlight: true, label: 'Tư vấn trực tuyến 24/7 cùng ' + bName, html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng ' + esc(bName) + ' tiếp nhận ngay và phản hồi trực tiếp cho bạn.</span>' } : null,
+        (!c.hotline && !safeZalo) ? { highlight: true, label: 'Tư vấn trực tuyến (08:30 – 21:00) cùng ' + bName, html: '<span style="font-size:12.5px;color:#57534e;display:block;margin-top:2px;">Để lại SĐT/Zalo tại biểu mẫu bên cạnh — đội ngũ CSKH &amp; xưởng ' + esc(bName) + ' tiếp nhận ngay và phản hồi trong giờ làm việc.</span>' } : null,
         c.shopeeUrl ? { label: 'Gian hàng Shopee Chính hãng', html: '<a href="' + esc(c.shopeeUrl) + '" target="_blank" rel="noopener" style="color:#c2410c">' + esc(c.shopeeUrl) + ' ↗</a>' } : null,
         c.facebookUrl ? { label: 'Fanpage Facebook Chính thức', html: '<a href="' + esc(c.facebookUrl) + '" target="_blank" rel="noopener" style="color:#1d4ed8">' + esc(c.facebookUrl) + ' ↗</a>' } : null,
         c.tiktokUrl ? { label: 'Kênh TikTok Chính thức', html: '<a href="' + esc(c.tiktokUrl) + '" target="_blank" rel="noopener" style="color:#1c1917">' + esc(c.tiktokUrl) + ' ↗</a>' } : null,
@@ -6120,7 +6151,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             if (live.config.contact.hotline) {
               ftHot.textContent = 'Hotline / Zalo: ' + live.config.contact.hotline;
             } else {
-              ftHot.innerHTML = '<button type="button" class="link-btn" onclick="switchTab(\\'CONTACT\\')">Nhắn tin tư vấn trực tuyến 24/7 →</button>';
+              ftHot.innerHTML = '<button type="button" class="link-btn" onclick="switchTab(\\'CONTACT\\')">Gửi tin nhắn tư vấn →</button>';
             }
           }
         }
@@ -6273,6 +6304,14 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (pg) pg.classList.toggle('hidden', !STATE.v7ShowAll);
       if (tb) tb.classList.toggle('v7-collapsed', !STATE.v7ShowAll);
       if (btn) btn.innerHTML = STATE.v7ShowAll ? 'Thu gọn về dạng bộ sưu tập ↑' : ('Xem tất cả ' + total + ' phân loại <span aria-hidden="true">→</span>');
+      if (STATE.v7ShowAll && tb && typeof tb.scrollIntoView === 'function') {
+        try { tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+    }
+    function v7IsRawMaterial(p) {
+      var t = String((p && (p.cleanTitle || p.name)) || '').toLowerCase();
+      var sku = String((p && p.sku) || '').toLowerCase();
+      return sku.indexOf('bm-nl-') === 0 || sku.indexOf('vinnapas') >= 0 || /bột thạch cao|xi măng trắng|phụ gia|bột tăng kết dính|bột kháng nước|metakaolin|calcium stearate|khuôn silicone/.test(t);
     }
     function v7SwatchColorHex(lbl) {
       var s = String(lbl || '').toLowerCase();
@@ -6290,7 +6329,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (!activeType || activeType === 'all') return true;
       var t = String((p && (p.cleanTitle || p.name)) || '').toLowerCase();
       var sku = String((p && p.sku) || '').toLowerCase();
-      var isRaw = sku.indexOf('bm-nl-') === 0 || sku.indexOf('vinnapas') >= 0 || /bột thạch cao|xi măng trắng|phụ gia|bột tăng kết dính|bột kháng nước|metakaolin/.test(t);
+      var isRaw = v7IsRawMaterial(p);
       if (activeType === 'nl') return isRaw;
       if (activeType === 'nen') return !isRaw && (/nến bơ|tealight|nến sáp/.test(t) || sku.indexOf('-tea-') >= 0);
       if (activeType === 'khay') return !isRaw && /khay|đế nến|đế hoa sen|chân nến/.test(t);
@@ -6308,12 +6347,19 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       var prods = ((STATE.data && STATE.data.products) || []).filter(function(p) { return Number(p.retailPrice) > 0; });
       var activeType = STATE.v7CatType || 'all';
       var filtered = prods.filter(function(p) { return v7MatchesType(p, activeType); });
+      if (activeType === 'all') {
+        filtered.sort(function(a, b) {
+          var ar = v7IsRawMaterial(a) ? 1 : 0;
+          var br = v7IsRawMaterial(b) ? 1 : 0;
+          return ar - br;
+        });
+      }
       var groups = [];
       var gMap = {};
       filtered.forEach(function(p) {
         var key = String(p.parentSku || formatDisplayTitleClient(p.cleanTitle || p.name, p.variantLabel) || p.sku);
         if (!gMap[key]) {
-          gMap[key] = { key: key, title: formatDisplayTitleClient(p.cleanTitle || p.name, p.variantLabel) || p.cleanTitle || p.name, items: [] };
+          gMap[key] = { key: key, title: formatDisplayTitleClient(p.cleanTitle || p.name, p.variantLabel) || p.cleanTitle || p.name, items: [], isRaw: v7IsRawMaterial(p) };
           groups.push(gMap[key]);
         }
         gMap[key].items.push(p);
@@ -6326,7 +6372,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         var selId = STATE.v7SwatchSel[g.key];
         var cur = g.items.find(function(x) { return x.id === selId; }) || g.items[0];
         var pHref = '/san-pham/' + esc(cur.seoSlug || cur.sku || 'san-pham') + '/';
-        var subLine = cur.dimensionsLabel || (cur.unit ? ('Đơn vị: ' + cur.unit) : 'Chế tác thủ công');
+        var subLine = g.isRaw ? ('Nguyên liệu DIY · ' + (cur.unit || 'túi')) : (cur.dimensionsLabel || (cur.unit ? ('Đơn vị: ' + cur.unit) : 'Chế tác thủ công'));
         var swHexes = g.items.map(function(it) { return v7SwatchColorHex(it.variantLabel); });
         var uniqueHexCount = new Set(swHexes.filter(Boolean)).size;
         var useColorDots = swHexes.every(Boolean) && uniqueHexCount === g.items.length;
@@ -6345,7 +6391,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
           ? '<span class="sr-only">' + g.items.map(function(it) { return '<a href="/san-pham/' + esc(it.seoSlug || it.sku || 'san-pham') + '/">' + esc(g.title + (it.variantLabel ? ' ' + it.variantLabel : '')) + '</a>'; }).join(' ') + '</span>'
           : '';
         return '<article class="v7-item">' + swSeoLinks +
-          '<a href="' + pHref + '" class="v7-cardpic" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(cur.id) + '\\');}">' +
+          '<a href="' + pHref + '" class="v7-cardpic' + (g.isRaw ? ' is-raw' : '') + '" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(cur.id) + '\\');}">' +
             (cur.image ? '<img src="' + esc(cur.image) + '" alt="' + esc(g.title) + '" width="420" height="420" loading="lazy" referrerpolicy="no-referrer" />' : '') +
           '</a>' +
           '<h3><a href="' + pHref + '" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();openProdModal(\\'' + jsAttr(cur.id) + '\\');}">' + esc(g.title) + '</a></h3>' +
@@ -6583,7 +6629,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       pairPane.classList.toggle('hidden', !isPair);
       budgetPane.classList.toggle('hidden', isPair);
 
-      var prods = ((STATE.data && STATE.data.products) || []).filter(function(p) { return p.availableToOrder !== false && Number(p.retailPrice) > 0; });
+      // Loại trừ nguyên liệu thô DIY (xi măng trắng, bột thạch cao, phụ gia) khỏi gợi ý phối quà thành phẩm
+      var prods = ((STATE.data && STATE.data.products) || []).filter(function(p) {
+        return p.availableToOrder !== false && Number(p.retailPrice) > 0 && !v7IsRawMaterial(p);
+      });
       if (!prods.length) {
         pairPane.innerHTML = '<p style="color:var(--muted);">Hiện chưa có sản phẩm mở bán để phối quà.</p>';
         budgetPane.innerHTML = pairPane.innerHTML;
@@ -6623,12 +6672,14 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             '</div>' +
             '<div style="font-size:12px;font-weight:700;color:var(--muted);">Chọn món 1 (' + jars.length + ' mẫu)</div>' +
             '<div class="gs-pills">' + jars.slice(0, 12).map(function(j) {
-              var lbl = (j.variantLabel || formatDisplayTitleClient(j.cleanTitle || j.name, '')).slice(0, 22);
+              var shortName = formatDisplayTitleClient(j.cleanTitle || j.name, '').replace(/^Hũ Thạch Cao\s+/i, '').replace(/^Cốc Thạch Cao\s+/i, '').slice(0, 16).trim();
+              var lbl = j.variantLabel ? (shortName + ' · ' + j.variantLabel).slice(0, 30) : shortName;
               return '<button type="button" class="gs-pill' + (j.id === jar.id ? ' active' : '') + '" onclick="gsSetJar(\\'' + jsAttr(j.id) + '\\')">' + esc(lbl) + '</button>';
             }).join('') + '</div>' +
             '<div style="font-size:12px;font-weight:700;color:var(--muted);">Chọn món 2 (' + trays.length + ' mẫu)</div>' +
             '<div class="gs-pills">' + trays.slice(0, 10).map(function(t) {
-              var lbl = (t.variantLabel || formatDisplayTitleClient(t.cleanTitle || t.name, '')).slice(0, 22);
+              var shortName = formatDisplayTitleClient(t.cleanTitle || t.name, '').replace(/^Khay Thạch Cao\s+/i, '').replace(/^Đế Nến Thạch Cao\s+/i, '').slice(0, 16).trim();
+              var lbl = t.variantLabel ? (shortName + ' · ' + t.variantLabel).slice(0, 30) : shortName;
               return '<button type="button" class="gs-pill' + (t.id === tray.id ? ' active' : '') + '" onclick="gsSetTray(\\'' + jsAttr(t.id) + '\\')">' + esc(lbl) + '</button>';
             }).join('') + '</div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;">' +
@@ -6716,6 +6767,24 @@ export function generateStandaloneStorefrontHtml(snapshot) {
         '</div>';
       }
     }
+
+    // Hiển thị thông báo rõ ràng khi truy cập /bang-gia-si/ (đã ẩn giá sỉ) hoặc URL không tồn tại qua 404.html
+    (function() {
+      try {
+        var b = document.getElementById('missingRouteBanner');
+        var msg = document.getElementById('missingRouteMsg');
+        var p = (location && location.pathname || '/').replace(/\\/+$/, '');
+        if (!b || !msg || !p || p === '/index.html') return;
+        var wsOn = !(STATE.data && STATE.data.config && STATE.data.config.wholesaleEnabled === false);
+        if (p === '/bang-gia-si' && !wsOn) {
+          msg.textContent = 'Bảng giá sỉ không còn hiển thị công khai — vui lòng nhắn Zalo để nhận tư vấn và báo giá theo số lượng.';
+          b.classList.remove('hidden');
+        } else if (!/^\\/(san-pham|danh-muc|lien-he|huong-dan-lam-nen-sen|thu-vien|hoa-sen|goc-thanh-pham|nguyen-lieu|bang-gia-si)(\\/|$)/.test(p)) {
+          msg.textContent = 'Trang "' + p + '" không tồn tại hoặc đã được di chuyển — mời bạn xem danh mục sản phẩm chính thức.';
+          b.classList.remove('hidden');
+        }
+      } catch (e) {}
+    })();
 
     // Touch swipe support for v7 editorial hero stage
     (function() {
