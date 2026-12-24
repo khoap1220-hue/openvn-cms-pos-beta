@@ -1053,8 +1053,8 @@ export function buildSharedSubpageLayoutHtml({
       .pd-grid { gap:12px; margin:2px 0 18px; }
       .main-img { max-height:31vh; width:100%; aspect-ratio:auto; object-fit:contain; background:#f8f5ef; }
       .thumbs { grid-template-columns:repeat(auto-fill,minmax(50px,1fr)); gap:6px; margin-top:7px; }
-      .badge-row { margin-bottom:6px; gap:6px; font-size:11px; }
-      .pill { padding:3px 8px; }
+      .badge-row { margin-bottom:5px; gap:4px 10px; font-size:11.5px; }
+      .pill { padding:0; }
       .pd-grid h1 { font-size:clamp(18.5px,5vw,23px); line-height:1.24; margin-bottom:5px; }
       .pd-lead { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; font-size:12.5px; margin-bottom:4px; }
       .price-box { padding:10px 12px; margin:8px 0; border-radius:12px; }
@@ -1069,9 +1069,16 @@ export function buildSharedSubpageLayoutHtml({
     .thumb-btn { padding:0; border:2px solid var(--line); border-radius:10px; overflow:hidden; background:#f8f5ef; cursor:pointer; display:block; aspect-ratio:1/1; }
     .thumb-btn.active, .thumb-btn:focus-visible { border-color:var(--brand); outline:none; }
     .thumb-btn img { width:100%; height:100%; object-fit:cover; display:block; }
-    .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:12px; font-weight:650; }
-    .pill { padding:4px 10px; border-radius:999px; background:var(--brand-soft); color:var(--brand); border:1px solid #c6d3c4; }
-    .pill.ok { background:#f8efe6; color:var(--accent); border-color:#e5cbb0; }
+    .badge-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:8px; font-size:12px; line-height:1.4; color:#5e665c; }
+    .meta-sku { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; font-weight:600; letter-spacing:.02em; color:#5c635a; background:transparent; border:none; padding:0; }
+    .meta-sep { color:#c9c1b2; user-select:none; }
+    .meta-status { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#7c4a1d; background:transparent; border:none; padding:0; }
+    .meta-status::before { content:""; width:6px; height:6px; border-radius:50%; background:#b86b28; flex-shrink:0; }
+    .meta-status.ready { color:#235742; }
+    .meta-status.ready::before { background:#2e7d5b; }
+    .pill { display:inline-flex; align-items:center; gap:9px; padding:0; border:none; border-radius:0; background:transparent; color:var(--brown); font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+    .pill::before { content:""; width:22px; height:1px; background:currentColor; flex-shrink:0; }
+    .pill.ok { color:var(--brand); background:transparent; border:none; }
     h1 { font-family:var(--lora); font-size:clamp(24px,3.1vw,34px); line-height:1.22; margin-bottom:10px; color:var(--brand); font-weight:500; letter-spacing:-0.025em; }
     h2 { font-family:var(--lora); font-size:clamp(19px,2vw,26px); margin:22px 0 10px; color:var(--brand); font-weight:500; letter-spacing:-0.02em; }
     .over-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); margin-bottom:8px; }
@@ -1554,9 +1561,10 @@ export function generateProductSeoPageHtml(snapshot, product, allHubs) {
           }
         </div>
         <div>
-          <div class="badge-row">
-            <span class="pill">SKU: ${escapeHtmlSeo(product.sku)}</span>
-            <span class="pill ok">${escapeHtmlSeo(pdStockLabel)}</span>
+          <div class="badge-row" aria-label="Thông tin mã và tình trạng sản phẩm">
+            <span class="meta-sku">Mã SKU: ${escapeHtmlSeo(product.sku)}</span>
+            <span class="meta-sep" aria-hidden="true">|</span>
+            <span class="meta-status${isProdRaw ? ' ready' : ''}">${escapeHtmlSeo(pdStockLabel)}</span>
           </div>
           <h1>${escapeHtmlSeo(fullName)}</h1>
           ${(() => {
@@ -1688,8 +1696,8 @@ export function generateCollectionSeoPageHtml(snapshot, hub) {
 
   const bodyContentHtml = `
     <section class="card" style="margin-bottom:20px;">
-      <span class="pill">Danh mục chính hãng · ${hub.products.length} sản phẩm</span>
-      <h1 style="margin-top:10px;">${escapeHtmlSeo(hub.title)}</h1>
+      <span class="pill" style="margin-bottom:2px;">Danh mục chính hãng · ${hub.products.length} sản phẩm</span>
+      <h1 style="margin-top:6px;">${escapeHtmlSeo(hub.title)}</h1>
       <p style="color:var(--muted);max-width:780px;">${escapeHtmlSeo(hub.description)}</p>
     </section>
     <div class="grid-cards">${cardsHtml}</div>
@@ -1919,8 +1927,8 @@ export function generateContactSeoPageHtml(snapshot) {
 
   const bodyContentHtml = `
     <section class="card" style="margin-bottom:22px;">
-      <span class="pill">Hỗ trợ trực tuyến · ${escapeHtmlSeo(cfg.contact?.workingHours || '08:30 – 21:00')}</span>
-      <h1 style="margin-top:10px;">Thông Tin Liên Hệ &amp; Xưởng Chế Tác — ${escapeHtmlSeo(brandName)}</h1>
+      <span class="pill" style="margin-bottom:2px;">Hỗ trợ trực tuyến · ${escapeHtmlSeo(cfg.contact?.workingHours || '08:30 – 21:00')}</span>
+      <h1 style="margin-top:6px;">Thông Tin Liên Hệ &amp; Xưởng Chế Tác — ${escapeHtmlSeo(brandName)}</h1>
       <p style="color:var(--muted);font-size:14px;">${wsAllowed ? 'Hỗ trợ tư vấn chọn mẫu bán lẻ, báo giá sỉ đại lý / spa và thiết kế gia công hộp quà tặng doanh nghiệp (OEM) trên toàn quốc.' : 'Hỗ trợ tư vấn chọn mẫu, đặt hàng số lượng lớn và gia công quà tặng theo yêu cầu trên toàn quốc.'}</p>
       <div class="info-grid">${infoCards}</div>
       <div class="btn-row">

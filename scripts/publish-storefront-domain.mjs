@@ -2622,20 +2622,27 @@ export function generateStandaloneStorefrontHtml(snapshot) {
     .pd-spec-chip small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 1px; }
     .pd-spec-chip strong { display: block; font-size: 12px; color: var(--text); font-weight: 700; line-height: 1.35; }
     .pd-trust-badge {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 650;
-      color: var(--ok); background: var(--ok-soft); border: 1px solid #99f6e4; border-radius: 999px; padding: 4px 10px;
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600;
+      color: var(--ok); background: transparent; border: none; border-radius: 0; padding: 2px 0;
     }
     .pd-meta-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 6px;
+      font-size: 12px; line-height: 1.4; color: #5e665c;
     }
     .pd-sku-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700;
-      background: #f5f2ec; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 2px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.02em; background: transparent; color: #5c635a; border: none; border-radius: 0; padding: 0;
     }
+    .pd-meta-sep { color: #c9c1b2; user-select: none; }
     .pd-stock-pill {
-      font-size: 11.5px; font-weight: 700; color: var(--ok); background: var(--ok-soft);
-      border: 1px solid #99f6e4; border-radius: 7px; padding: 2px 8px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+      color: #7c4a1d; background: transparent; border: none; border-radius: 0; padding: 0;
     }
+    .pd-stock-pill::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: #b86b28; flex-shrink: 0;
+    }
+    .pd-stock-pill.ready { color: #235742; }
+    .pd-stock-pill.ready::before { background: #2e7d5b; }
     .pd-title { font-size: 20px; font-weight: 850; line-height: 1.28; color: var(--text); margin: 2px 0 6px; }
     .pd-lead { font-size: 13px; line-height: 1.55; color: var(--muted); margin-bottom: 10px; }
     .pd-price-panel {
@@ -5540,9 +5547,10 @@ export function generateStandaloneStorefrontHtml(snapshot) {
             '<div class="pd-gallery-extra">' + quickSpecsHtml + trustStripHtml + '</div>' +
           '</div>' +
           '<div class="pd-right-col" style="min-width:0;">' +
-            '<div class="pd-meta-row">' +
-              '<span class="pd-sku-pill">SKU: ' + esc(p.sku) + '</span>' +
-              '<span class="pd-stock-pill">' + esc(p.stockLabel || 'Sẵn sàng đặt') + '</span>' +
+            '<div class="pd-meta-row" aria-label="Thông tin mã và tình trạng sản phẩm">' +
+              '<span class="pd-sku-pill">Mã SKU: ' + esc(p.sku) + '</span>' +
+              '<span class="pd-meta-sep" aria-hidden="true">|</span>' +
+              '<span class="pd-stock-pill' + (v7IsRawMaterial(p) ? ' ready' : '') + '">' + esc(v7IsRawMaterial(p) ? 'Sẵn nguyên liệu xưởng' : (p.stockLabel || 'Sẵn sàng đặt')) + '</span>' +
             '</div>' +
             '<h2 id="prodModalTitle" class="pd-title">' + esc(mTitle) + '</h2>' +
             (leadDisplay ? '<p class="pd-lead">' + esc(leadDisplay) + '</p>' : '') +
@@ -6668,7 +6676,7 @@ export function generateStandaloneStorefrontHtml(snapshot) {
       if (/búp sen/i.test(rawT)) base = 'Hũ Búp Sen';
       else if (/sọc đứng nắp phẳng/i.test(rawT)) base = 'Hũ Sọc Đứng';
       else if (/trụ sọc cao/i.test(rawT)) base = 'Hũ Sọc Cao';
-      else if (/trụ sọc lùn/i.test(rawT)) base = 'Hũ Sọc Lùn';
+      else if (/sọc lùn/i.test(rawT)) base = 'Hũ Sọc Lùn';
       else if (/trụ trơn nắp/i.test(rawT)) base = 'Hũ Trụ Trơn';
       else if (/cốc thạch cao trụ trơn/i.test(rawT)) base = 'Cốc Trụ Trơn';
       else if (/oval/i.test(rawT)) base = 'Khay Oval';
